@@ -710,6 +710,147 @@ body.site-locked{overflow:hidden}
 .site-lock-card input:focus{border-color:#a3e635;box-shadow:0 0 0 3px rgba(163,230,53,.18)}
 .site-lock-card button{width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:999px;background:#a3e635;color:#111827;font-weight:800;font-size:16px;cursor:pointer}
 .site-lock-error{min-height:22px;margin-top:12px;color:#fca5a5;font-weight:700;font-size:14px}
+
+/* ===== Cross Guild — compacto e adaptativo (24/12/2026) =====
+   Camada final de layout: reduz respiros/tamanhos e impede sobreposição
+   sem mudar dados, sincronização ou identidade visual. */
+:root{--radius:12px}
+html,body{max-width:100%;overflow-x:hidden}
+body{line-height:1.42}
+.wrap{padding-left:clamp(8px,1.25vw,20px);padding-right:clamp(8px,1.25vw,20px)}
+.topbar-inner{flex-wrap:wrap;gap:8px 12px;padding-top:8px;padding-bottom:8px}
+.logo{gap:8px;font-size:16px;min-width:0}
+.logo-mark{width:32px;height:32px;border-radius:9px;font-size:16px;flex:0 0 auto}
+.global-search-wrap{flex:1 1 190px;min-width:0;max-width:300px}
+.global-search{padding-top:8px;padding-bottom:8px;font-size:13.5px}
+.nav{flex:1 1 430px;justify-content:flex-end;gap:2px;padding:0}
+.nav a{padding:6px 9px;font-size:12.5px}
+.hero{padding:14px 0 2px}
+.hero h1{font-size:clamp(24px,3.4vw,36px)}
+.hero p{font-size:13.5px;line-height:1.42;margin-top:5px;max-width:760px}
+.stats-row{gap:6px;margin-top:9px}
+.stat{padding:6px 9px;border-radius:10px;min-width:0}
+.stat b{font-size:15px}.stat span{font-size:9.5px}
+section.tab-section{padding:12px 0 8px}
+.sec-head{gap:8px 12px;margin-bottom:9px}
+.sec-head h2,.tab-section .sec-head h2{font-size:21px}
+.sec-head p,.tab-section .sec-head p{font-size:13px;margin-top:3px;line-height:1.4}
+.edit-hint{font-size:11.5px;margin-bottom:7px;line-height:1.4}
+.card{padding:12px;border-radius:12px;min-width:0}
+.card h3{font-size:15px;margin-bottom:8px}
+.grid2,.kpi-row{gap:10px}
+.face{width:40px;height:26px;border-radius:6px}
+.face.lg{width:54px;height:36px}.face.sm{width:30px;height:20px}
+.chip,.auto-counter-chip,.suggest-chip{max-width:100%;flex-wrap:wrap;gap:5px;font-size:12px;padding:3px 7px 3px 3px;border-radius:8px}
+.chip .cname,.auto-counter-chip span{min-width:0;overflow-wrap:anywhere}
+.tag{min-width:16px;height:16px;margin-left:3px;padding:0 3px;font-size:9px;flex:0 0 auto;vertical-align:1px}
+.tier-legend{gap:5px;margin-bottom:8px}
+.tier-legend span{font-size:11px;padding:3px 8px}
+.sheet-layout{grid-template-columns:minmax(0,1fr) 282px;gap:10px}
+.sheet-scroll{border-radius:10px;max-width:100%}
+.sheet-table{grid-template-columns:72px repeat(5,minmax(112px,1fr));min-width:632px}
+.sheet-head-cell{font-size:12px;padding:6px 3px}
+.sheet-tier-label{font-size:12.5px;padding:6px 4px;overflow-wrap:anywhere}
+.sheet-line{min-height:29px;padding:2px 4px;gap:4px;flex-wrap:wrap}
+.sheet-line .chip{font-size:11.5px;gap:5px;flex:1 1 auto}
+.sheet-line .face{width:30px;height:20px}
+.sheet-cell .addbtn{margin:4px;padding:5px 7px;font-size:11.5px}
+.sheet-side{gap:10px}
+.sheet-side-block{border-radius:10px;min-width:0}
+.sheet-side-title{font-size:12.5px;padding:6px 4px}
+.sheet-side-block>.addbtn{margin:7px;width:calc(100% - 14px);padding:6px 8px}
+#autoFlexWrap,#flexWrap,#combosWrap{overflow-x:auto;max-width:100%;scrollbar-width:thin}
+.sheet-mini-head{font-size:11.5px;padding:4px 3px;overflow-wrap:anywhere}
+.sheet-mini-cell{min-height:31px;padding:1px 3px;min-width:0}
+.sheet-mini-cell .sheet-line{padding:1px}
+.sheet-sub{font-size:10px;margin-left:36px}
+.flex-auto-empty{font-size:11.5px;padding:6px 8px}
+.sheet-edit{gap:6px;padding:6px 8px}
+.addbtn{margin-top:7px;padding:6px 8px;font-size:12px}
+.editbar{margin:9px 0 2px;padding:9px 11px;gap:7px;border-radius:12px}
+.editbar .ebtn,.meta-btn,.draft-btn,.team-tab{padding:7px 11px;font-size:12.5px;min-height:33px;white-space:normal;text-align:center}
+.counters-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,272px),1fr));gap:9px}
+.counter-card{padding:11px;border-radius:12px;min-width:0}
+.counter-card h3{font-size:14px;margin-bottom:7px;gap:7px;flex-wrap:wrap}
+.counter-tools{gap:6px;margin-bottom:9px}
+.counter-status{flex:1 1 210px;font-size:12px}
+.counter-subhead{margin:10px 0 5px}
+.sandbox-paste{padding:14px;margin-bottom:10px;border-radius:12px}
+.sandbox-paste b{font-size:14.5px}.sandbox-paste p{font-size:12px;margin-top:4px}
+.sandbox-actions{gap:6px;margin-bottom:10px}
+.sandbox-blocks{gap:10px}
+.sandbox-block{grid-template-columns:minmax(0,1.25fr) minmax(228px,.75fr);border-radius:12px;min-width:0}
+.sandbox-media{min-height:176px;min-width:0}
+.sandbox-media img{width:100%;height:auto;max-height:500px}
+.sandbox-empty{padding:22px 14px;font-size:12.5px}
+.sandbox-side{padding:11px;gap:7px}
+.sandbox-title{padding:7px 9px;font-size:14px}
+.sandbox-note{min-height:148px;padding:8px 9px;font-size:13px;line-height:1.45}
+.sandbox-block-actions{gap:6px}.sandbox-block-actions .meta-btn{padding:6px 9px;font-size:11.5px}
+.team-grid,.tier-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.team-col,.role-col{padding:10px;min-width:0}
+.team-col h4,.role-col h4{margin-bottom:7px}
+.pick{flex-wrap:wrap;gap:6px;font-size:12.5px;padding:4px 0;min-width:0}
+.pick .pname{min-width:0;overflow-wrap:anywhere}
+.meta-box,.kpi{padding:10px 12px;margin-top:9px;font-size:13px}
+.meta-high-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:9px 0 10px}
+.meta-high{padding:10px}.meta-high .mh-row{font-size:12.5px;padding:3px 0;flex-wrap:wrap}
+.draft-board{padding:13px;border-radius:14px}
+.draft-head,.draft-topline{gap:8px;margin-bottom:10px}
+.draft-cols,.draft-layout{gap:10px}
+.profile-card{padding:12px 14px;margin-bottom:10px}
+.profile-bars{gap:6px 16px}
+.sync-card{padding:11px 13px;margin-top:10px}
+.sync-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:7px}
+.picker{padding:14px;gap:9px;border-radius:14px;max-height:88vh}
+.picker-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,138px),1fr));gap:6px}
+.picker-hero{padding:6px 7px;font-size:12px;gap:6px;min-width:0;overflow-wrap:anywhere}
+input,select,textarea,button{max-width:100%}
+img{max-width:100%}
+@media(max-width:1080px){
+  .sheet-layout{grid-template-columns:minmax(0,1fr)}
+  .sheet-side{flex-direction:row;flex-wrap:wrap}
+  .sheet-side-block{flex:1 1 260px;min-width:min(100%,260px)}
+}
+@media(max-width:900px){
+  .topbar-inner{flex-direction:column;align-items:stretch}
+  .global-search-wrap{max-width:none;width:100%}
+  .hero{padding-top:9px}
+  .stats-row{flex-wrap:wrap}
+  .stat{flex:1 1 96px}
+  .tier-grid,.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .counters-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+  .grid2,.kpi-row,.draft-cols{grid-template-columns:minmax(0,1fr)}
+  .sandbox-block{grid-template-columns:minmax(0,1fr)}
+  .sandbox-media{min-height:150px}
+  .sandbox-note{min-height:128px}
+  .bottom-nav{gap:1px;padding-left:2px;padding-right:2px}
+  .bottom-nav a{min-width:0;min-height:50px;padding:4px 1px;font-size:9.5px;line-height:1.05;overflow-wrap:anywhere}
+  .bottom-nav a span{font-size:16px}
+  body{padding-bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:640px){
+  .wrap{padding-left:8px;padding-right:8px}
+  .hero h1{font-size:24px}
+  .hero p{font-size:13px}
+  .sec-head h2,.tab-section .sec-head h2{font-size:19px}
+  .sheet-side{flex-direction:column}
+  .sheet-side-block{flex:0 0 auto;width:100%;min-width:0}
+  .sheet-table{grid-template-columns:62px repeat(5,minmax(104px,1fr));min-width:582px}
+  .sheet-tier-label{font-size:11.5px}
+  .sandbox-paste{padding:11px}
+  .sandbox-media{min-height:132px}
+  .sandbox-side{padding:9px}
+  .sandbox-note{min-height:112px}
+  .meta-high-grid{grid-template-columns:minmax(0,1fr)}
+  .profile-bars{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .tier-grid,.team-grid{grid-template-columns:minmax(0,1fr)}
+  .counters-grid{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:10px 0 2px}
+  .stat{flex-basis:84px;padding:5px 8px}
+}
 </style>
 </head>
 <body>
@@ -758,7 +899,7 @@ body.site-locked{overflow:hidden}
 
   <section id="hero-pool" class="tab-section active" data-tab="hero-pool">
     <div class="sec-head"><div><h2>Hero Pool</h2><p>No formato da planilha: funções nas colunas, tiers nas linhas. Tier S é o núcleo do draft; Tier A completa as opções.</p></div></div>
-    <p class="edit-hint">✎ Planilha editável: clique num <strong>herói</strong> para trocar, remover, marcar Blind ou mover de tier/função — o <strong>Flex é automático</strong>: herói em 2+ posições aparece sozinho ao lado, com as posições (ex.: Flex 1/4) • clique num <strong>espaço vazio</strong> para adicionar • ✕ remove direto. Salva na hora.</p>
+    <p class="edit-hint">✎ Planilha editável: clique num <strong>herói</strong> para trocar, remover ou mover de tier/função — os símbolos <strong>F</strong> (Flex) e <strong>B</strong> (Blind) aparecem sozinhos aqui conforme as listas ao lado; o Flex é automático para herói em 2+ posições (ex.: Flex 1/4) • clique num <strong>espaço vazio</strong> para adicionar • ✕ remove direto. Salva na hora.</p>
     <div class="tier-legend" aria-label="Legenda de tiers e tags"><span class="lg-s">S — Verde</span><span class="lg-a">A — Amarelo</span><span class="lg-b">B — Vermelho</span><span class="lg-p">Treinar — Azul</span><span style="background:var(--surface2);color:var(--text);border:1px solid var(--line)">B = Blind <span class="tag tag-b">B</span></span><span style="background:var(--surface2);color:var(--text);border:1px solid var(--line)">F = Flex <span class="tag tag-f">F</span></span></div>
     <div class="sheet-layout">
       <div class="sheet-main"><div id="poolWrap"></div></div>
@@ -1256,12 +1397,13 @@ document.getElementById("confirmNo").addEventListener("click",function(){documen
 document.getElementById("confirmYes").addEventListener("click",function(){document.getElementById("confirmOverlay").classList.remove("open");if(confirmCb)confirmCb();confirmCb=null;});
 
 // ============ Shared chip builders ============
-function tagHTML(t){if(t==="B")return '<span class="tag tag-b">B</span>';if(t==="F")return '<span class="tag tag-f">F</span>';return "";}
+function tagHTML(t){if(t==="B")return '<span class="tag tag-b" title="Blind" aria-label="Blind">B</span>';if(t==="F")return '<span class="tag tag-f" title="Flex" aria-label="Flex">F</span>';return "";}
 function tagSelHTML(cur){return '<select class="tagsel ed" data-act="tag" aria-label="Tag Blind/Flex"><option value=""'+(cur===""?" selected":"")+'>sem tag</option><option value="B"'+(cur==="B"?" selected":"")+'>B • Blind</option><option value="F"'+(cur==="F"?" selected":"")+'>F • Flex</option></select>';}
 function heroChip(h,attrs,opts){
   opts=opts||{};
   // Linha compacta: só fotinha + nome + ✕. Tag e "mover p/…" ficam no menu que abre ao clicar no herói (picker), para não estourar a célula no celular.
-  return '<span class="chip" data-hero="'+esc(norm(canon(h.n)))+'" '+attrs+'>'+faceHTML(h.n)+'<span class="cname">'+esc(h.n)+tagHTML(h.t)+'</span>'
+  var tagMarkup=Object.prototype.hasOwnProperty.call(opts,"markers")?((opts.markers&&opts.markers.F?tagHTML("F"):"")+(opts.markers&&opts.markers.B?tagHTML("B"):"")):tagHTML(h.t);
+  return '<span class="chip" data-hero="'+esc(norm(canon(h.n)))+'" '+attrs+'>'+faceHTML(h.n)+'<span class="cname">'+esc(h.n)+tagMarkup+'</span>'
   +'<button type="button" class="xbtn ed" data-act="del" title="Remover">✕</button></span>';
 }
 function moveSelHTML(kind,curVal,options){
@@ -1273,7 +1415,7 @@ function poolMoveOptions(){var out=[];DATA.pool.forEach(function(t,ti){t.roles.f
 function flexMoveOptions(){return DATA.flex.map(function(g,gi){return {v:String(gi),label:g.title};});}
 
 // ============ Render: Hero Pool (layout de planilha) ============
-var SHEET_PAD={S:7,A:7,B:5,Treinar:5,Polir:5};
+var SHEET_PAD={S:6,A:6,B:4,Treinar:4,Polir:4};
 function shortRole(role){return (role||"").split("•")[0].trim();}
 function flexShortTitle(title){var p=(title||"").split("—")[0].trim();if(/^sup/i.test(p))return "Sup";return p||"Grupo";}
 function flexSubText(h,g){
@@ -1305,7 +1447,31 @@ function autoFlexHeroes(){
   });
   return out;
 }
+// Marcadores F/B do Hero Pool: derivados na hora das listas reais.
+// F = Flex automático (2+ posições) ou herói marcado/grupo manual de Flex.
+// B = herói em algum grupo Blind. Um herói pode ter F e B ao mesmo tempo;
+// nenhuma lista esconde o herói por causa da outra e nada novo é salvo.
+function heroFlexBlindMarkers(){
+  var markers={};
+  function mark(name,kind){
+    var k=norm(canon(name));
+    if(!markers[k])markers[k]={F:false,B:false};
+    markers[k][kind]=true;
+  }
+  autoFlexHeroes().forEach(function(a){mark(a.name,"F");});
+  (DATA.flex||[]).forEach(function(g){
+    var title=g.title||"";
+    var flexGroup=/flex/i.test(title);
+    var blindGroup=/blind/i.test(title)||!flexGroup;
+    (g.heroes||[]).forEach(function(h){
+      if(blindGroup||h.t==="B")mark(h.n,"B");
+      if(flexGroup||h.t==="F")mark(h.n,"F");
+    });
+  });
+  return markers;
+}
 function renderPool(){
+  var fbMarkers=heroFlexBlindMarkers();
   var wrap=document.getElementById("poolWrap");var html="";
   html+='<div class="sheet-scroll"><div class="sheet-table">';
   html+='<div class="sheet-corner"></div>';
@@ -1319,7 +1485,7 @@ function renderPool(){
       html+='<div class="sheet-cell sheet-cell-'+tier.cls+'">';
       for(var li=0;li<rows;li++){
         var h=role.heroes[li];
-        if(h){html+='<div class="sheet-line shade'+(li%2)+'">'+heroChip(h,'data-loc="pool" data-ti="'+ti+'" data-ri="'+ri+'" data-idx="'+li+'"',{tag:true,move:moveSelHTML("pool",ti+":"+ri,poolMoveOptions())})+'</div>';}
+        if(h){html+='<div class="sheet-line shade'+(li%2)+'">'+heroChip(h,'data-loc="pool" data-ti="'+ti+'" data-ri="'+ri+'" data-idx="'+li+'"',{tag:true,markers:fbMarkers[norm(canon(h.n))]||{},move:moveSelHTML("pool",ti+":"+ri,poolMoveOptions())})+'</div>';}
         else{html+='<div class="sheet-line shade'+(li%2)+' sheet-blank sheet-blank-add" data-act="add" data-loc="pool" data-ti="'+ti+'" data-ri="'+ri+'" title="Adicionar herói aqui" role="button" tabindex="0"><span class="blank-plus ed">+ herói</span></div>';}
       }
       html+='<button type="button" class="addbtn ed" data-act="add" data-loc="pool" data-ti="'+ti+'" data-ri="'+ri+'">+ Adicionar herói</button></div>';
@@ -1349,8 +1515,8 @@ function renderPool(){
   var fw=document.getElementById("flexWrap");var fh="";
   if(DATA.flex.length){
     var maxFlex=0;DATA.flex.forEach(function(g){if(g.heroes.length>maxFlex)maxFlex=g.heroes.length;});
-    var fRows=Math.max(10,maxFlex);
-    fh+='<div class="sheet-mini" style="grid-template-columns:repeat('+DATA.flex.length+',minmax(0,1fr))">';
+    var fRows=Math.max(6,maxFlex+1);
+    fh+='<div class="sheet-mini" style="grid-template-columns:repeat('+DATA.flex.length+',minmax(132px,1fr))">';
     DATA.flex.forEach(function(g){fh+='<div class="sheet-mini-head">'+esc(flexShortTitle(g.title))+'</div>';});
     for(var fi=0;fi<fRows;fi++){
       var fCls=(fi<7||fi<maxFlex)?("g"+(fi%2)):("y"+(fi%2));
@@ -1377,8 +1543,8 @@ function renderPool(){
   fw.innerHTML=fh;
   // Combos — pares em duas colunas como na planilha
   var cw=document.getElementById("combosWrap");var ch="";
-  var cRows=Math.max(8,DATA.combos.length);
-  ch+='<div class="sheet-mini" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="sheet-mini-head">&nbsp;</div><div class="sheet-mini-head">&nbsp;</div>';
+  var cRows=Math.max(5,DATA.combos.length+1);
+  ch+='<div class="sheet-mini" style="grid-template-columns:repeat(2,minmax(132px,1fr))"><div class="sheet-mini-head">&nbsp;</div><div class="sheet-mini-head">&nbsp;</div>';
   for(var ci2=0;ci2<cRows;ci2++){
     var combo=DATA.combos[ci2];
     var cCls=(ci2>=6&&ci2>=DATA.combos.length)?("y"+(ci2%2)):("g"+(ci2%2));
