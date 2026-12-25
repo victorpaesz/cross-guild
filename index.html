@@ -1392,6 +1392,147 @@ body.editing .combo-note-text{display:none}
   field-sizing:content;max-height:96px;line-height:1.35}
 .combo-note-row .xbtn{flex:0 0 auto}
 
+/* ===== Largura estática, sem rolagem horizontal (25/12/2026) =====
+   Pedido do Victor: tirar a barra de rolagem horizontal debaixo da
+   tabela do Hero Pool e deixar a largura fixa. A tabela agora ocupa
+   exatamente a largura disponível e as cinco colunas dividem o
+   espaço de forma proporcional, sem largura mínima que estoure a
+   tela. No celular foto, nome e botões compactam (nome embaixo da
+   foto) pra HC, MID, OFF, SUP 4 e SUP 5 caberem lado a lado.
+   O mesmo tratamento vale pras outras tabelas que tinham a mesma
+   barra: Funções, Meta, ficha do herói e scouting. Só visual. */
+.sheet-main,#poolWrap{min-width:0;max-width:100%}
+.sheet-scroll{overflow:hidden;max-width:100%}
+.sheet-table{width:100%;min-width:0;
+  grid-template-columns:64px repeat(5,minmax(0,1fr))}
+.sheet-cell,.sheet-head-cell,.sheet-tier-label{min-width:0}
+.sheet-tier-label{font-size:12px;letter-spacing:.02em;white-space:nowrap;
+  overflow:hidden}
+.sheet-head-cell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-cell .addbtn{min-width:0;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+@media(max-width:1280px){
+  .sheet-table .sheet-line{padding:0 5px}
+  .sheet-table .sheet-line .face{width:30px;height:21px;flex-basis:30px}
+  .sheet-table .sheet-line .chip{gap:4px}
+  .sheet-table .sheet-line .cname{font-size:10px}
+  .sheet-table .sheet-line .cname .tag{left:21px}
+  .sheet-table .sheet-line .info-btn,.sheet-table .sheet-line .xbtn{
+    width:14px;height:14px;min-height:14px;flex-basis:14px}
+}
+@media(max-width:900px){
+  .sheet-table{grid-template-columns:40px repeat(5,minmax(0,1fr))}
+  .sheet-corner,.sheet-head-cell{height:34px}
+  .sheet-head-cell{font-size:10px;padding:0 2px;letter-spacing:.02em}
+  .sheet-tier-label{font-size:10px;letter-spacing:.08em;padding:6px 2px;
+    writing-mode:vertical-rl;transform:rotate(180deg)}
+  .sheet-table .sheet-line{height:56px;min-height:56px;max-height:56px;
+    padding:4px 3px;align-items:stretch}
+  .sheet-table .sheet-line .chip{display:grid;width:100%;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-rows:24px 18px;column-gap:2px;align-content:center}
+  .sheet-table .sheet-line .face{grid-column:1;grid-row:1;
+    width:30px;height:21px;flex-basis:30px;justify-self:start}
+  .sheet-table .sheet-line .cname{grid-column:1/-1;grid-row:2;
+    font-size:10px;padding-right:0;align-self:center}
+  .sheet-table .sheet-line .cname .tag{left:23px;width:11px;min-width:11px;
+    height:11px;font-size:7px}
+  .sheet-table .sheet-line .cname .tag-f{top:0}
+  .sheet-table .sheet-line .cname .tag-b{top:12px}
+  .sheet-table .sheet-line .info-btn{grid-column:2;grid-row:1}
+  .sheet-table .sheet-line .xbtn{grid-column:3;grid-row:1;margin-left:0}
+  .sheet-table .sheet-line .info-btn,.sheet-table .sheet-line .xbtn{
+    width:15px;height:15px;min-height:15px;flex-basis:15px;font-size:9px}
+  .sheet-table .sheet-blank-add{align-items:center}
+  .sheet-table .sheet-blank-add .blank-plus{font-size:10px}
+  .sheet-cell .addbtn{height:38px;margin:4px 3px;padding:2px;
+    font-size:10px;line-height:1.15;white-space:normal}
+}
+@media(min-width:701px) and (max-width:900px){
+  .sheet-table{grid-template-columns:48px repeat(5,minmax(0,1fr))}
+  .sheet-head-cell{font-size:11px}
+  .sheet-table .sheet-line .face{width:36px;height:25px;flex-basis:36px}
+  .sheet-table .sheet-line .cname{font-size:11px}
+  .sheet-table .sheet-line .cname .tag{left:27px}
+  .sheet-table .sheet-line .info-btn,.sheet-table .sheet-line .xbtn{
+    width:17px;height:17px;min-height:17px;flex-basis:17px}
+  .sheet-cell .addbtn{font-size:11px;white-space:nowrap}
+}
+@media(max-width:430px){
+  .sheet-table{grid-template-columns:34px repeat(5,minmax(0,1fr))}
+  .sheet-head-cell{font-size:9.5px}
+  .sheet-table .sheet-line .face{width:26px;height:18px;flex-basis:26px}
+  .sheet-table .sheet-line .cname{font-size:9.5px}
+  .sheet-table .sheet-line .cname .tag{left:20px}
+  .sheet-table .sheet-line .info-btn,.sheet-table .sheet-line .xbtn{
+    width:14px;height:14px;min-height:14px;flex-basis:14px}
+  .sheet-cell .addbtn{font-size:9.5px}
+}
+@media(max-width:360px){
+  .sheet-table{grid-template-columns:30px repeat(5,minmax(0,1fr))}
+  .sheet-head-cell{font-size:9px}
+  .sheet-table .sheet-line{padding:4px 2px}
+  .sheet-table .sheet-line .face{width:23px;height:16px;flex-basis:23px}
+  .sheet-table .sheet-line .cname{font-size:9px}
+  .sheet-table .sheet-line .cname .tag{left:17px}
+  .sheet-table .sheet-line .info-btn,.sheet-table .sheet-line .xbtn{
+    width:13px;height:13px;min-height:13px;flex-basis:13px;font-size:8px}
+  .sheet-cell .addbtn{font-size:9px;margin:4px 2px}
+}
+
+/* Funções: 14 colunas cabendo na largura, sem barra horizontal */
+.func-scroll{overflow-x:hidden;overflow-y:auto}
+.func-table{min-width:0;table-layout:fixed;width:100%}
+.func-table th,.func-table td{padding:5px 3px;overflow:hidden;
+  text-overflow:ellipsis}
+.func-table thead th{white-space:normal;overflow-wrap:anywhere}
+.func-table th.hero-col,.func-table td.hero-col{position:static;
+  width:19%;min-width:0;max-width:none;box-shadow:none}
+.func-table td.total-col,.func-table thead th.total-col{position:static;
+  box-shadow:none}
+.func-hero{min-width:0}
+.func-hero>span:last-child{min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.cat-input{width:100%;max-width:46px;min-width:0;padding:4px 1px}
+@media(max-width:700px){
+  .func-table{font-size:11px}
+  .func-table th,.func-table td{padding:3px 1px}
+  .func-table thead th{font-size:7.5px;padding:6px 1px;letter-spacing:0}
+  .func-table th.hero-col,.func-table td.hero-col{width:88px}
+  .func-hero{gap:4px;font-size:10.5px}
+  .func-hero .face{width:26px;height:18px;flex:0 0 26px}
+  .scell{width:17px;height:22px;font-size:10px}
+  .cat-input{font-size:11px;min-height:26px}
+}
+
+/* Meta, ficha do herói e scouting: mesmo tratamento */
+.meta-scroll{overflow-x:hidden;overflow-y:auto}
+.meta-table{min-width:0;table-layout:fixed;width:100%}
+.meta-table th,.meta-table td{padding:6px 5px;overflow:hidden;
+  text-overflow:ellipsis}
+.meta-table th:first-child,.meta-table td:first-child{width:34px}
+.meta-table th:nth-child(2),.meta-table td:nth-child(2){width:34%}
+.meta-hero{min-width:0}
+.meta-hero .face{flex:0 0 auto}
+.meta-hero a{min-width:0;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap}
+.hs-scroll{overflow:hidden;max-width:100%}
+.hs-table,.scout-table{min-width:0;table-layout:fixed;width:100%}
+.hs-table th,.hs-table td,.scout-table th,.scout-table td{
+  padding:5px 4px;overflow:hidden;text-overflow:ellipsis}
+.scout-table th:first-child,.scout-table td:first-child{width:38%}
+@media(max-width:560px){
+  .meta-table{font-size:11.5px}
+  .meta-table th,.meta-table td{padding:5px 3px}
+  .meta-table th:first-child,.meta-table td:first-child{width:26px}
+  .meta-table th:nth-child(2),.meta-table td:nth-child(2){width:32%}
+  .meta-hero{gap:5px}
+  .meta-hero .face{width:26px;height:18px;flex-basis:26px}
+  .hs-table,.scout-table{font-size:11px}
+  .hs-table th,.hs-table td,.scout-table th,.scout-table td{
+    padding:4px 3px}
+}
+
 </style>
 </head>
 <body>
