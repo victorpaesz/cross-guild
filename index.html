@@ -1685,6 +1685,103 @@ body{background:radial-gradient(1100px 520px at 50% -180px,rgba(62,111,145,.28),
 @media(max-width:430px){.opp-pick{min-height:52px}.opp-col{padding:11px 9px}.opp-pick{gap:5px}.opp-pick .face{width:30px;height:22px}.opp-pick .pname{font-size:12px}.opp-pick .xbtn,.opp-pick .info-btn{width:18px;height:18px;min-height:18px;font-size:10px}.opp-paste{padding:14px 11px}.opp-print-media{min-height:150px}.opp-name{font-size:21px}}
 @media(max-width:360px){.opp-positions{grid-template-columns:minmax(0,1fr)}.opp-col{border-right:0}.opp-col:nth-child(n+2){border-top:1px solid var(--line)}}
 
+/* ===== Anotações do time: quadro livre no header (25/12/2026) =====
+   Pedido do Victor: tirar descrição longa e contadores do header e usar
+   todo o espaço para as anotações, em várias colunas, meio livre para
+   colocar outras coisas. Blocos de tarefas ou nota de texto livre. */
+.hero{display:block;padding:14px 0 4px}
+.team-board{background:linear-gradient(180deg,rgba(127,168,201,.08),rgba(127,168,201,.03)),#141F2A;
+  border:1px solid rgba(148,184,201,.22);border-radius:16px;box-shadow:var(--shadow-card);
+  padding:12px 14px 14px;min-width:0;overflow:hidden}
+.team-board-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}
+.team-board-head h2{font-size:17px;line-height:1.15;color:#F2F7FA;letter-spacing:-.01em;margin:0}
+.team-board-head p{margin:3px 0 0;color:var(--muted);font-size:12.5px;line-height:1.4}
+.team-board-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+body:not(.editing) .team-board-actions .team-board-add-btn{display:none!important}
+.team-board-count{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;margin-right:2px}
+.team-board-add-btn{height:34px;min-height:34px;padding:6px 12px;border:1px solid rgba(127,168,201,.42);
+  border-radius:9px;background:rgba(127,168,201,.14);color:#DCE9F2;font-family:inherit;font-size:12.5px;
+  font-weight:750;cursor:pointer;white-space:nowrap}
+.team-board-add-btn:hover{background:rgba(127,168,201,.24);color:#fff}
+.team-board-add-btn:disabled{opacity:.45;cursor:not-allowed}
+.team-board-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;align-items:start;
+  max-height:372px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.team-board-empty{grid-column:1/-1;border:1.5px dashed rgba(127,168,201,.35);border-radius:13px;
+  padding:22px 16px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.55}
+.team-board-empty b{color:#EAF2F7}
+.team-block{background:rgba(255,255,255,.028);border:1px solid rgba(148,184,201,.18);border-radius:13px;
+  padding:10px 11px 11px;min-width:0;display:flex;flex-direction:column;gap:7px}
+.team-block-head{display:flex;align-items:center;gap:6px;min-width:0}
+.team-block-title,.team-block-title-label{flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box;
+  font-family:"Sora",sans-serif;font-size:14px;font-weight:800;line-height:1.2;color:#F2F7FA}
+.team-block-title{height:30px;min-height:30px;padding:4px 7px;border:1px solid transparent;border-radius:8px;
+  background:transparent}
+.team-block-title:hover{border-color:rgba(148,184,201,.2);background:rgba(255,255,255,.025)}
+.team-block-title:focus{border-color:rgba(127,168,201,.65);background:#101923;outline:none;
+  box-shadow:0 0 0 2px rgba(127,168,201,.18)}
+.team-block-title::placeholder{color:#7E8B99;font-weight:700}
+.team-block-title-label{padding:5px 7px;overflow-wrap:anywhere}
+.team-block-badge{flex:0 0 auto;border:1px solid rgba(148,184,201,.25);border-radius:999px;padding:2px 8px;
+  color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.team-block-delete{flex:0 0 auto;width:26px;height:26px;min-height:26px;padding:0;border:0;border-radius:7px;
+  background:transparent;color:#C99A9A;font-size:16px;line-height:1;cursor:pointer}
+.team-block-delete:hover{background:rgba(206,154,154,.16);color:#fff}
+.team-block-list{display:flex;flex-direction:column;gap:2px;min-height:34px;max-height:158px;
+  overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.team-note{display:grid;grid-template-columns:18px minmax(0,1fr) 24px;align-items:center;gap:6px;min-height:29px;
+  padding:1px 2px;border-bottom:1px solid rgba(148,184,201,.09);border-radius:7px}
+.team-note:last-child{border-bottom-color:transparent}
+.team-note:hover{background:rgba(127,168,201,.07)}
+.team-note-check{width:16px;height:16px;min-height:16px;margin:0;accent-color:#7FA8C9;cursor:pointer}
+.team-note-check:disabled{cursor:default;opacity:.75}
+.team-note-text,.team-note-label{min-width:0;width:100%;box-sizing:border-box;font-size:13px;line-height:1.25;color:var(--text)}
+.team-note-text{height:27px;min-height:27px;padding:3px 6px;border:1px solid transparent;border-radius:7px;background:transparent;font-family:inherit}
+.team-note-text:hover{border-color:rgba(148,184,201,.18);background:rgba(255,255,255,.025)}
+.team-note-text:focus{border-color:rgba(127,168,201,.65);background:#101923;outline:none;box-shadow:0 0 0 2px rgba(127,168,201,.18)}
+.team-note-label{padding:4px 6px;overflow-wrap:anywhere}
+.team-note.done .team-note-text,.team-note.done .team-note-label{color:#8E9AA8;text-decoration:line-through;text-decoration-thickness:1px}
+.team-note-delete{width:24px;height:24px;min-height:24px;padding:0;border:0;border-radius:7px;background:transparent;color:#C99A9A;
+  font-size:15px;line-height:1;cursor:pointer}
+.team-note-delete:hover{background:rgba(206,154,154,.16);color:#fff}
+.team-block-empty{margin:4px 2px;color:var(--muted);font-size:12.5px;line-height:1.4}
+.team-block-add{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+body:not(.editing) .team-block-add{display:none!important}
+.team-block-add input{min-width:0;flex:1 1 auto;height:33px;min-height:33px;padding:6px 9px;
+  border:1px solid rgba(148,184,201,.24);border-radius:9px;background:#101923;color:var(--text);
+  font-family:inherit;font-size:13px}
+.team-block-add input::placeholder{color:#7E8B99}
+.team-block-add input:focus{border-color:rgba(127,168,201,.7);outline:none;box-shadow:0 0 0 2px rgba(127,168,201,.2)}
+.team-block-add button{flex:0 0 auto;width:33px;height:33px;min-height:33px;padding:0;
+  border:1px solid rgba(127,168,201,.42);border-radius:9px;background:rgba(127,168,201,.14);
+  color:#DCE9F2;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;line-height:1}
+.team-block-add button:hover{background:rgba(127,168,201,.24);color:#fff}
+.team-block-add button:disabled,.team-block-add input:disabled{opacity:.45;cursor:not-allowed}
+.team-block-text{width:100%;box-sizing:border-box;height:158px;min-height:96px;max-height:220px;resize:vertical;
+  padding:9px 10px;border:1px solid rgba(148,184,201,.2);border-radius:10px;background:#101923;
+  color:var(--text);font:inherit;font-size:13.5px;line-height:1.55}
+.team-block-text::placeholder{color:#7E8B99}
+.team-block-text:focus{border-color:rgba(127,168,201,.65);outline:none;box-shadow:0 0 0 2px rgba(127,168,201,.18)}
+.team-block-text-view{height:158px;overflow-y:auto;overscroll-behavior:contain;padding:9px 10px;
+  border:1px solid rgba(148,184,201,.14);border-radius:10px;background:rgba(255,255,255,.02);
+  color:var(--text);font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box}
+.team-block-text-view.empty{color:var(--muted)}
+@media(max-width:1100px){.team-board-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.team-board-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:560px}}
+@media(max-width:640px){
+  .hero{padding-top:10px}
+  .team-board{padding:11px 11px 12px}
+  .team-board-grid{grid-template-columns:minmax(0,1fr);max-height:540px}
+  .team-board-head h2{font-size:16px}
+  .team-board-actions{margin-left:0;width:100%}
+  .team-board-add-btn{flex:1 1 auto;height:38px;min-height:38px}
+  .team-note{min-height:34px}
+  .team-note-text{height:32px;min-height:32px;font-size:13.5px}
+  .team-block-add input,.team-block-add button{height:38px;min-height:38px}
+  .team-block-add button{width:38px}
+  .team-block-list{max-height:190px}
+  .team-block-text,.team-block-text-view{height:140px}
+}
+
 </style>
 </head>
 <body>
@@ -1726,9 +1823,20 @@ body{background:radial-gradient(1100px 520px at 50% -180px,rgba(62,111,145,.28),
 
 <div class="wrap">
   <div class="hero">
-    <h1>Cross Guild <span>— Dota 2</span></h1>
-    <p>Hero pool, scouting, counters, notas por função, picks e o meta ao vivo — tudo <strong>editável direto, estilo planilha</strong>: clique num herói para trocar, num espaço vazio para adicionar, e digite as notas nas células. Toda mudança aparece na hora nas outras abas e <strong>salva automaticamente</strong>.</p>
-    <div class="stats-row" id="statsRow"></div>
+   <section class="team-board" aria-labelledby="teamNotesTitle">
+     <div class="team-board-head">
+       <div>
+         <h2 id="teamNotesTitle">Anotações do time</h2>
+         <p>Quadro livre do time: tarefas, ideias e lembretes — tudo editável direto e sincronizado.</p>
+       </div>
+       <div class="team-board-actions">
+         <span class="team-board-count" id="teamNotesCount"></span>
+         <button class="team-board-add-btn" id="addTeamTaskBlock" type="button">+ Lista de tarefas</button>
+         <button class="team-board-add-btn" id="addTeamTextBlock" type="button">+ Nota livre</button>
+       </div>
+     </div>
+     <div class="team-board-grid" id="teamBoardGrid"></div>
+   </section>
   </div>
 
   <section id="hero-pool" class="tab-section active" data-tab="hero-pool">
@@ -2160,7 +2268,9 @@ players:[
   {name:"Ori",role:"Sup 4",heroes:["Lion","Tusk","Ringmaster"]},
   {name:"Jhocam",role:"Sup 4",heroes:["Shadow Shaman","Tusk"]}]}
 ],
-sandbox:[]
+sandbox:[],
+teamNotes:[],
+teamBoard:[]
 };
 
 // ============ State / persistence (this browser only) ============
@@ -2286,7 +2396,89 @@ function preserveOpponentData(incoming,local){
   });
   return incoming;
 }
-function migrateTierNames(d){if(!d||!Array.isArray(d.pool))return d;normalizeBlindList(d);normalizeOpponentData(d);d.pool.forEach(function(t){if(t.id==="Polir")t.id="Treinar";if(t.label)t.label=String(t.label).replace(/Polir/g,"Treinar");});if(!Array.isArray(d.players))d.players=clone(DEFAULT_DATA.players);if(Array.isArray(d.combos))d.combos=d.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});if(!Array.isArray(d.sandbox))d.sandbox=[];d.sandbox=d.sandbox.filter(function(b){return b&&typeof b==="object";}).map(function(b,i){return {id:String(b.id||("sb-"+i+"-"+Date.now())),title:String(b.title||""),note:String(b.note||""),image:(typeof b.image==="string"&&b.image.indexOf("data:image/")===0)?b.image:"",createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};});return d;}
+
+// Anotações do time (25/12/2026): quadro livre no header, em várias
+// colunas de blocos (lista de tarefas ou nota de texto livre),
+// sincronizado junto com o restante de DATA. A lista única anterior
+// (DATA.teamNotes) migra para um bloco de tarefas, sem perder nada,
+// e continua espelhada no payload para rollback compatível.
+// Limites para não pesar na sincronização.
+var TEAM_NOTES_MAX=50,TEAM_NOTE_TEXT_MAX=240;
+var TEAM_BOARD_MAX=12,TEAM_BLOCK_ITEMS_MAX=50,TEAM_BLOCK_TITLE_MAX=60,TEAM_BLOCK_TEXT_MAX=2000;
+function normalizeTeamNoteItems(list){
+  var seen={};
+  return (Array.isArray(list)?list:[]).filter(function(n){
+    return n&&typeof n==="object";
+  }).map(function(n,i){
+    var id=String(n.id||("note-"+i+"-"+Date.now()));
+    if(seen[id])id=id+"-"+i;
+    seen[id]=true;
+    return {id:id,text:String(n.text||"").slice(0,TEAM_NOTE_TEXT_MAX),done:!!n.done,
+      createdAt:n.createdAt||Date.now(),updatedAt:n.updatedAt||n.createdAt||Date.now()};
+  }).slice(0,TEAM_BLOCK_ITEMS_MAX);
+}
+function normalizeTeamBoard(d){
+  if(!d||typeof d!=="object")return d;
+  var legacy=normalizeTeamNoteItems(d.teamNotes);
+  if(Array.isArray(d.teamBoard)){
+    var seenBlocks={};
+    d.teamBoard=d.teamBoard.filter(function(b){return b&&typeof b==="object";}).map(function(b,i){
+      var id=String(b.id||("board-"+i+"-"+Date.now()));
+      if(seenBlocks[id])id=id+"-"+i;
+      seenBlocks[id]=true;
+      var type=(b.type==="text")?"text":"tasks";
+      return {id:id,title:String(b.title||"").slice(0,TEAM_BLOCK_TITLE_MAX),type:type,
+        items:type==="tasks"?normalizeTeamNoteItems(b.items):[],
+        text:String(b.text||"").slice(0,TEAM_BLOCK_TEXT_MAX),
+        createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};
+    }).slice(0,TEAM_BOARD_MAX);
+  }else if(legacy.length){
+    d.teamBoard=[{id:"board-melhorar-como-time",title:"Melhorar como time",type:"tasks",
+      items:legacy,text:"",createdAt:Date.now(),updatedAt:Date.now()}];
+  }else{
+    d.teamBoard=[];
+  }
+  // Espelho da lista antiga: tarefas de todos os blocos, para uma
+  // versão anterior do site ainda enxergar as anotações.
+  var flat=[];
+  d.teamBoard.forEach(function(b){
+    if(b.type==="tasks")b.items.forEach(function(n){flat.push(clone(n));});
+  });
+  d.teamNotes=flat.slice(0,TEAM_NOTES_MAX);
+  return d;
+}
+function normalizeTeamNotes(d){return normalizeTeamBoard(d);}
+function preserveTeamNotes(incoming,local){
+  if(!incoming||typeof incoming!=="object")return incoming;
+  var localBoard=(local&&Array.isArray(local.teamBoard))?local.teamBoard:null;
+  if(!Array.isArray(incoming.teamBoard)&&localBoard){
+    incoming.teamBoard=clone(localBoard);
+    // Payload de versão antiga, só com a lista única: itens que ainda
+    // não estão no quadro entram no primeiro bloco de tarefas.
+    if(Array.isArray(incoming.teamNotes)&&incoming.teamNotes.length){
+      var known={};
+      incoming.teamBoard.forEach(function(b){
+        (b.items||[]).forEach(function(n){known[n.id]=true;});
+      });
+      var extra=incoming.teamNotes.filter(function(n){return n&&n.id&&!known[n.id];});
+      if(extra.length){
+        var target=null;
+        incoming.teamBoard.forEach(function(b){if(!target&&b.type==="tasks")target=b;});
+        if(!target&&incoming.teamBoard.length<TEAM_BOARD_MAX){
+          target={id:"board-melhorar-como-time",title:"Melhorar como time",type:"tasks",
+            items:[],text:"",createdAt:Date.now(),updatedAt:Date.now()};
+          incoming.teamBoard.push(target);
+        }
+        if(target)target.items=target.items.concat(clone(extra)).slice(0,TEAM_BLOCK_ITEMS_MAX);
+      }
+    }
+  }
+  if(!Array.isArray(incoming.teamNotes)&&local&&Array.isArray(local.teamNotes)){
+    incoming.teamNotes=clone(local.teamNotes);
+  }
+  return incoming;
+}
+function migrateTierNames(d){if(!d||!Array.isArray(d.pool))return d;normalizeBlindList(d);normalizeOpponentData(d);normalizeTeamNotes(d);d.pool.forEach(function(t){if(t.id==="Polir")t.id="Treinar";if(t.label)t.label=String(t.label).replace(/Polir/g,"Treinar");});if(!Array.isArray(d.players))d.players=clone(DEFAULT_DATA.players);if(Array.isArray(d.combos))d.combos=d.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});if(!Array.isArray(d.sandbox))d.sandbox=[];d.sandbox=d.sandbox.filter(function(b){return b&&typeof b==="object";}).map(function(b,i){return {id:String(b.id||("sb-"+i+"-"+Date.now())),title:String(b.title||""),note:String(b.note||""),image:(typeof b.image==="string"&&b.image.indexOf("data:image/")===0)?b.image:"",createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};});return d;}
 var DATA=clone(DEFAULT_DATA);
 try{
   var savedRaw=localStorage.getItem(LS_KEY);
@@ -2332,13 +2524,13 @@ function markSaved(){
   el.classList.remove("saved-flash");void el.offsetWidth;el.classList.add("saved-flash");
 }
 function pruneEmptyCombos(){if(Array.isArray(DATA.combos))DATA.combos=DATA.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});}
-function saveData(msg){pruneEmptyCombos();normalizeBlindList(DATA);normalizeOpponentData(DATA);
+function saveData(msg){pruneEmptyCombos();normalizeBlindList(DATA);normalizeOpponentData(DATA);normalizeTeamNotes(DATA);
   try{localStorage.setItem(LS_KEY,JSON.stringify(DATA));}catch(e){}
   markSaved();
   if(msg)toast(msg);
 }
 function saveSilent(){ // digitação: grava na hora, sem toast e sem re-render (não perde o foco)
-  pruneEmptyCombos();normalizeBlindList(DATA);normalizeOpponentData(DATA);
+  pruneEmptyCombos();normalizeBlindList(DATA);normalizeOpponentData(DATA);normalizeTeamNotes(DATA);
   try{localStorage.setItem(LS_KEY,JSON.stringify(DATA));}catch(e){}
   markSaved();buildIndexes();
 }
@@ -3049,16 +3241,190 @@ function initSandbox(){
     if(holder)sandboxActiveId=holder.getAttribute("data-sandbox-id");
   });
 }
-// ============ Stats ============
-function renderStats(){
-  var poolCount=0;DATA.pool.forEach(function(t){t.roles.forEach(function(r){poolCount+=r.heroes.length;});});
-  document.getElementById("statsRow").innerHTML=
-   '<div class="stat"><b>'+poolCount+' heróis</b><span>na hero pool</span></div>'
-  +'<div class="stat"><b>'+DATA.teams.length+' adversários</b><span>dossiês</span></div>'
-  +'<div class="stat"><b>'+DATA.counters.length+' heróis</b><span>com counters</span></div>'
-  +'<div class="stat"><b>'+DATA.ranking.length+' heróis</b><span>avaliados por função</span></div>';
+
+// ============ Anotações do time (quadro no header) ============
+var teamNotesBound=false;
+function teamBlockFind(id){
+  normalizeTeamBoard(DATA);
+  for(var i=0;i<DATA.teamBoard.length;i++)if(DATA.teamBoard[i].id===id)return DATA.teamBoard[i];
+  return null;
 }
-function renderAll(){renderPool();renderTeams();renderCounters();renderRanking();renderSandbox();renderStats();buildIndexes();applyUnavailable();}
+function teamBoardNewId(prefix){
+  return prefix+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+function renderTeamNotes(){
+  var grid=document.getElementById("teamBoardGrid");
+  var count=document.getElementById("teamNotesCount");
+  if(!grid)return;
+  normalizeTeamBoard(DATA);
+  var blocks=DATA.teamBoard;
+  var totalTasks=0,doneTasks=0;
+  blocks.forEach(function(b){
+    if(b.type!=="tasks")return;
+    totalTasks+=b.items.length;
+    doneTasks+=b.items.filter(function(n){return n.done;}).length;
+  });
+  if(count){
+    count.textContent=blocks.length
+      ? blocks.length+(blocks.length===1?" bloco":" blocos")+(totalTasks?" • "+doneTasks+" de "+totalTasks+" tarefas feitas":"")
+      : "";
+  }
+  ["addTeamTaskBlock","addTeamTextBlock"].forEach(function(id){
+    var btn=document.getElementById(id);
+    if(btn)btn.disabled=blocks.length>=TEAM_BOARD_MAX;
+  });
+  if(!blocks.length){
+    grid.innerHTML='<div class="team-board-empty"><b>Nenhum bloco ainda.</b><br>'
+      +(editing?'Use “+ Lista de tarefas” ou “+ Nota livre” acima para montar o quadro do time.':'')
+      +'</div>';
+  }else{
+    grid.innerHTML=blocks.map(function(b){
+      var titleLabel=esc(b.title||(b.type==="text"?"Nota livre":"Lista de tarefas"));
+      var head=editing
+        ? '<input class="team-block-title" type="text" maxlength="'+TEAM_BLOCK_TITLE_MAX+'" value="'+esc(b.title)+'" placeholder="Título do bloco…" data-team-block-title="'+esc(b.id)+'" aria-label="Título do bloco">'
+        : '<span class="team-block-title-label">'+titleLabel+'</span>';
+      var body="";
+      if(b.type==="text"){
+        body=editing
+          ? '<textarea class="team-block-text" maxlength="'+TEAM_BLOCK_TEXT_MAX+'" placeholder="Escreva livre aqui: ideias, lembretes, combinados do time…" data-team-block-text="'+esc(b.id)+'" aria-label="Texto da nota livre">'+esc(b.text)+'</textarea>'
+          : '<div class="team-block-text-view'+(b.text?"":" empty")+'">'+esc(b.text||"Nota vazia.")+'</div>';
+      }else{
+        var items=b.items.length?b.items.map(function(n){
+          var text=editing
+            ? '<input class="team-note-text" type="text" maxlength="'+TEAM_NOTE_TEXT_MAX+'" value="'+esc(n.text)+'" title="'+esc(n.text)+'" data-team-note-text="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" aria-label="Editar tarefa">'
+            : '<span class="team-note-label">'+esc(n.text||"Tarefa sem texto")+'</span>';
+          return '<div class="team-note'+(n.done?' done':'')+'" data-team-note-id="'+esc(n.id)+'">'
+            +'<input class="team-note-check" type="checkbox" data-team-note-done="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" '+(n.done?'checked ':'')+(editing?'':'disabled ')+'aria-label="Marcar tarefa como feita">'
+            +text
+            +(editing?'<button class="team-note-delete" type="button" data-team-note-delete="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" aria-label="Remover tarefa" title="Remover tarefa">×</button>':'<span></span>')
+            +'</div>';
+        }).join(""):'<p class="team-block-empty">Nenhuma tarefa ainda.'+(editing?' Adicione abaixo.':'')+'</p>';
+        var full=b.items.length>=TEAM_BLOCK_ITEMS_MAX;
+        body='<div class="team-block-list" data-team-block-list="'+esc(b.id)+'">'+items+'</div>'
+          +(editing
+            ? '<form class="team-block-add" data-team-block-add="'+esc(b.id)+'">'
+              +'<input type="text" maxlength="'+TEAM_NOTE_TEXT_MAX+'" placeholder="'+(full?'Limite de '+TEAM_BLOCK_ITEMS_MAX+' tarefas atingido':'Nova tarefa…')+'" autocomplete="off" aria-label="Nova tarefa" '+(full?'disabled':'')+'>'
+              +'<button type="submit" aria-label="Adicionar tarefa" title="Adicionar tarefa" '+(full?'disabled':'')+'>+</button>'
+              +'</form>'
+            : '');
+      }
+      return '<article class="team-block" data-team-block="'+esc(b.id)+'">'
+        +'<div class="team-block-head">'+head
+        +'<span class="team-block-badge">'+(b.type==="text"?"Nota":"Tarefas")+'</span>'
+        +(editing?'<button class="team-block-delete" type="button" data-team-block-delete="'+esc(b.id)+'" aria-label="Excluir bloco" title="Excluir bloco">×</button>':'')
+        +'</div>'+body+'</article>';
+    }).join("");
+  }
+  if(teamNotesBound)return;
+  teamNotesBound=true;
+  function addBlock(type){
+    if(!editing)return;
+    normalizeTeamBoard(DATA);
+    if(DATA.teamBoard.length>=TEAM_BOARD_MAX){toast("Limite de "+TEAM_BOARD_MAX+" blocos atingido");return;}
+    var block={id:teamBoardNewId("board"),title:"",type:type,items:[],text:"",
+      createdAt:Date.now(),updatedAt:Date.now()};
+    DATA.teamBoard.push(block);
+    saveData(type==="text"?"Nota livre criada":"Lista de tarefas criada");
+    renderTeamNotes();
+    var title=document.querySelector('[data-team-block-title="'+block.id+'"]');
+    if(title){title.focus();title.select();}
+    var card=document.querySelector('[data-team-block="'+block.id+'"]');
+    if(card&&card.scrollIntoView)card.scrollIntoView({block:"nearest"});
+  }
+  var addTasks=document.getElementById("addTeamTaskBlock");
+  var addText=document.getElementById("addTeamTextBlock");
+  if(addTasks)addTasks.addEventListener("click",function(){addBlock("tasks");});
+  if(addText)addText.addEventListener("click",function(){addBlock("text");});
+  grid.addEventListener("submit",function(e){
+    var form=e.target.closest("[data-team-block-add]");if(!form)return;
+    e.preventDefault();
+    if(!editing)return;
+    var block=teamBlockFind(form.getAttribute("data-team-block-add"));if(!block)return;
+    var field=form.querySelector("input");
+    var text=field?field.value.trim().slice(0,TEAM_NOTE_TEXT_MAX):"";
+    if(!text){if(field)field.focus();return;}
+    if(block.items.length>=TEAM_BLOCK_ITEMS_MAX){toast("Limite de "+TEAM_BLOCK_ITEMS_MAX+" tarefas neste bloco");return;}
+    block.items.push({id:teamBoardNewId("note"),text:text,done:false,createdAt:Date.now(),updatedAt:Date.now()});
+    block.updatedAt=Date.now();
+    saveData("Tarefa adicionada");
+    renderTeamNotes();
+    var next=document.querySelector('[data-team-block-add="'+block.id+'"] input');
+    if(next)next.focus();
+    var list=document.querySelector('[data-team-block-list="'+block.id+'"]');
+    if(list)list.scrollTop=list.scrollHeight;
+  });
+  grid.addEventListener("input",function(e){
+    if(!editing)return;
+    var title=e.target.closest("[data-team-block-title]");
+    if(title){
+      var b1=teamBlockFind(title.getAttribute("data-team-block-title"));if(!b1)return;
+      b1.title=title.value.slice(0,TEAM_BLOCK_TITLE_MAX);b1.updatedAt=Date.now();saveSilent();return;
+    }
+    var free=e.target.closest("[data-team-block-text]");
+    if(free){
+      var b2=teamBlockFind(free.getAttribute("data-team-block-text"));if(!b2)return;
+      b2.text=free.value.slice(0,TEAM_BLOCK_TEXT_MAX);b2.updatedAt=Date.now();saveSilent();return;
+    }
+    var field=e.target.closest("[data-team-note-text]");if(!field)return;
+    var block=teamBlockFind(field.getAttribute("data-team-block-id"));if(!block)return;
+    var id=field.getAttribute("data-team-note-text");
+    block.items.forEach(function(n){
+      if(n.id===id){n.text=field.value.slice(0,TEAM_NOTE_TEXT_MAX);n.updatedAt=Date.now();}
+    });
+    block.updatedAt=Date.now();saveSilent();
+  });
+  grid.addEventListener("change",function(e){
+    if(!editing)return;
+    var check=e.target.closest("[data-team-note-done]");
+    if(check){
+      var block=teamBlockFind(check.getAttribute("data-team-block-id"));if(!block)return;
+      var cid=check.getAttribute("data-team-note-done");
+      block.items.forEach(function(n){
+        if(n.id===cid){n.done=!!check.checked;n.updatedAt=Date.now();}
+      });
+      block.updatedAt=Date.now();
+      saveData();renderTeamNotes();return;
+    }
+    var title=e.target.closest("[data-team-block-title]");
+    if(title){
+      var b1=teamBlockFind(title.getAttribute("data-team-block-title"));if(!b1)return;
+      b1.title=title.value.trim().slice(0,TEAM_BLOCK_TITLE_MAX);b1.updatedAt=Date.now();
+      saveData();renderTeamNotes();return;
+    }
+    var field=e.target.closest("[data-team-note-text]");if(!field)return;
+    var blk=teamBlockFind(field.getAttribute("data-team-block-id"));if(!blk)return;
+    var id=field.getAttribute("data-team-note-text");
+    var text=field.value.trim().slice(0,TEAM_NOTE_TEXT_MAX);
+    blk.items.forEach(function(n){
+      if(n.id===id){n.text=text;n.updatedAt=Date.now();}
+    });
+    if(!text)blk.items=blk.items.filter(function(n){return n.id!==id;});
+    blk.updatedAt=Date.now();
+    saveData();renderTeamNotes();
+  });
+  grid.addEventListener("click",function(e){
+    if(!editing)return;
+    var delBlock=e.target.closest("[data-team-block-delete]");
+    if(delBlock){
+      var block=teamBlockFind(delBlock.getAttribute("data-team-block-delete"));if(!block)return;
+      var name=block.title||(block.type==="text"?"Nota livre":"Lista de tarefas");
+      askConfirm("Excluir bloco?",
+        "O bloco “"+name+"” será apagado para todo mundo na sincronização. Essa ação não tem desfazer.",
+        function(){
+          DATA.teamBoard=DATA.teamBoard.filter(function(b){return b.id!==block.id;});
+          saveData("Bloco excluído");renderTeamNotes();
+        });
+      return;
+    }
+    var btn=e.target.closest("[data-team-note-delete]");if(!btn)return;
+    var blk=teamBlockFind(btn.getAttribute("data-team-block-id"));if(!blk)return;
+    var id=btn.getAttribute("data-team-note-delete");
+    blk.items=blk.items.filter(function(n){return n.id!==id;});
+    blk.updatedAt=Date.now();
+    saveData("Tarefa removida");renderTeamNotes();
+  });
+}
+function renderAll(){renderPool();renderTeams();renderCounters();renderRanking();renderSandbox();renderTeamNotes();buildIndexes();applyUnavailable();}
 
 // ============ Indexes (search / draft) ============
 var POOL_INDEX=[],TEAM_INDEX=[],PLAYER_INDEX=[],ALL_SITE_HEROES=[];
@@ -3343,7 +3709,7 @@ document.getElementById("importBtn").addEventListener("click",function(){documen
 document.getElementById("importFile").addEventListener("change",function(){
   var f=this.files&&this.files[0];if(!f)return;
   var reader=new FileReader();
-  reader.onload=function(){try{var parsed=JSON.parse(reader.result);if(!parsed||!parsed.pool||!parsed.counters||!parsed.ranking||!parsed.players)throw new Error("formato");preserveOpponentData(parsed,DATA);if(parsed.ranking.some(function(r){return !r||!Array.isArray(r.s);})){parsed.ranking=clone(DEFAULT_DATA.ranking);}var _keepSandbox=Array.isArray(parsed.sandbox)?null:clone(DATA.sandbox||[]);DATA=migrateTierNames(parsed);if(_keepSandbox)DATA.sandbox=_keepSandbox;saveData("Dados importados e salvos neste navegador");renderAll();}catch(e){toast("Arquivo inválido — nada foi alterado");}};
+  reader.onload=function(){try{var parsed=JSON.parse(reader.result);if(!parsed||!parsed.pool||!parsed.counters||!parsed.ranking||!parsed.players)throw new Error("formato");preserveOpponentData(parsed,DATA);preserveTeamNotes(parsed,DATA);if(parsed.ranking.some(function(r){return !r||!Array.isArray(r.s);})){parsed.ranking=clone(DEFAULT_DATA.ranking);}var _keepSandbox=Array.isArray(parsed.sandbox)?null:clone(DATA.sandbox||[]);DATA=migrateTierNames(parsed);if(_keepSandbox)DATA.sandbox=_keepSandbox;saveData("Dados importados e salvos neste navegador");renderAll();}catch(e){toast("Arquivo inválido — nada foi alterado");}};
   reader.readAsText(f);this.value="";
 });
 document.getElementById("resetBtn").addEventListener("click",function(){
@@ -4406,7 +4772,7 @@ function downloadJSON(obj,filename){
 function applyRemoteData(remote){
   syncApplying=true;
   var keepSandbox=Array.isArray(remote&&remote.sandbox)?null:clone(DATA.sandbox||[]);
-  preserveOpponentData(remote,DATA);
+  preserveOpponentData(remote,DATA);preserveTeamNotes(remote,DATA);
   DATA=migrateTierNames(remote);
   if(keepSandbox)DATA.sandbox=keepSandbox;
   try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }catch(e){}
@@ -4761,7 +5127,7 @@ function applyFirebaseRemote(remote){
   backupLocalData("antes de aplicar versão do Firebase");
   firebaseApplying=true;
   var keepSandboxFb=Array.isArray(parsed.sandbox)?null:clone(DATA.sandbox||[]);
-  preserveOpponentData(parsed,DATA);
+  preserveOpponentData(parsed,DATA);preserveTeamNotes(parsed,DATA);
   DATA=migrateTierNames(parsed);
   if(keepSandboxFb)DATA.sandbox=keepSandboxFb;
   try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }catch(e){}
