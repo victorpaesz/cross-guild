@@ -1307,29 +1307,44 @@ footer{color:var(--muted)}
   .sheet-line .chip{font-size:12px}
 }
 
-/* ===== Flex + Blind juntos numa lista só (25/12/2026) =====
-   Pedido do Victor: "Junta flex com blind". Uma lista única na
-   lateral, na mesma largura de antes (318px no desktop): herói
-   que está nos dois entra uma vez só, com os selinhos F e B.
-   Flex continua automático (derivado das posições da pool) e
-   Blind continua sendo os grupos manuais salvos por trás; a
-   junção é só visual. Combos embaixo, como antes. */
+/* ===== Flex e Blind em duas colunas na mesma seção (25/12/2026) =====
+   Pedido do Victor: separar Flex de Blind em duas colunas dentro
+   da mesma seção lateral, sem alargar a lateral (318px no desktop).
+   Coluna da esquerda só Flex, coluna da direita só Blind; herói
+   que está nos dois aparece nas duas. Flex continua automático
+   (derivado das posições da pool) e Blind continua sendo os
+   grupos manuais salvos por trás. Combos embaixo, como antes. */
 .sheet-side{display:flex;flex-direction:column;gap:10px;align-items:stretch}
 .side-flexblind,.side-combos{min-width:0;width:100%}
 #flexBlindWrap{overflow-x:hidden;max-width:100%}
-.flexblind-note{padding:7px 10px;font-size:10.5px;line-height:1.45;color:#9AA1AF;
+.flexblind-note{padding:6px 9px;font-size:10px;line-height:1.4;color:#9AA1AF;
   border-bottom:1px solid var(--line);background:rgba(163,170,184,.04)}
 .flexblind-note b{color:#C9CDD6}
+.flexblind-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.flexblind-col{min-width:0;display:flex;flex-direction:column}
+.flexblind-col:first-child{border-right:1px solid var(--line)}
+.flexblind-head{font-size:11px;letter-spacing:.1em}
 .side-flexblind .sheet-mini{grid-template-columns:minmax(0,1fr)}
-.side-flexblind .sheet-mini-cell{padding:3px 5px}
-.side-flexblind .sheet-sub{margin-left:36px}
+.side-flexblind .sheet-mini>*{border-right:0}
+.side-flexblind .sheet-mini-cell{padding:3px 4px}
+.side-flexblind .sheet-line{padding:0 2px}
+.side-flexblind .sheet-line .chip{gap:3px}
+.side-flexblind .sheet-line .face{width:26px;height:19px;flex-basis:26px}
+.side-flexblind .sheet-line .cname{font-size:10px}
+.side-flexblind .sheet-line .cname .tag{left:14px;top:-1px}
+.side-flexblind .sheet-line .info-btn,.side-flexblind .sheet-line .xbtn{
+  width:14px;height:14px;min-height:14px;flex-basis:14px;font-size:8.5px}
+.side-flexblind .sheet-sub{margin-left:31px;font-size:9.5px}
+.flexblind-empty{font-size:10.5px;line-height:1.35;color:#9AA1AF;padding:4px 2px}
+.flexblind-blank{background:rgba(163,170,184,.025)}
 @media(max-width:1080px){
-  /* Lateral vira faixa abaixo da tabela, lista única continua */
+  /* Lateral vira faixa abaixo da tabela; as duas colunas continuam */
   .sheet-side{flex-direction:row;flex-wrap:wrap}
   .sheet-side-block{flex:1 1 300px;min-width:min(100%,300px)}
 }
 @media(max-width:640px){
-  /* Celular: Flex+Blind e Combos empilham, legível, sem overflow */
+  /* Celular: seção em largura cheia, Flex e Blind seguem lado a lado
+     (cada coluna fica até mais larga que no desktop), Combos embaixo */
   .sheet-side{flex-direction:column}
   .sheet-side-block{flex:0 0 auto;width:100%;min-width:0}
 }
@@ -1964,66 +1979,82 @@ function renderPool(){
   });
   html+='</div></div>';
   wrap.innerHTML=html;
-  // Flex + Blind JUNTOS numa lista só (25/12/2026, pedido do Victor:
-  // "Junta flex com blind"). Junção só visual: o Flex continua
-  // automático (derivado das posições da pool, nada é salvo por
-  // causa dele) e o Blind continua sendo os grupos manuais salvos
-  // em DATA.flex, com TODOS os heróis visíveis. Herói que está nos
-  // dois entra uma vez só, com os selinhos F e B. Ordem estável:
-  // primeiro o Flex automático (na ordem da pool), depois quem só
-  // está no Blind (na ordem dos grupos). Edição: clicar num herói
-  // que está no Blind troca/move ele de grupo e o ✕ tira só do
-  // Blind; herói só-Flex não tem ✕ porque o Flex muda mexendo nas
-  // posições dele na pool. Adicionar ao Blind é pelo "+ herói" de
-  // cada grupo, logo abaixo da lista.
+  // Flex e Blind em DUAS COLUNAS na mesma seção (25/12/2026, pedido
+  // do Victor: "separe flex de blind em duas colunas na mesma seção").
+  // Esquerda só Flex, direita só Blind; herói que está nos dois
+  // aparece nas duas colunas. O Flex continua automático (derivado
+  // das posições da pool, nada é salvo por causa dele, sem ✕) e o
+  // Blind continua sendo os grupos manuais salvos em DATA.flex, com
+  // TODOS os heróis visíveis e editáveis: clicar troca/move de
+  // grupo e o ✕ tira só do Blind. Adicionar ao Blind é pelo
+  // "+ herói" de cada grupo, logo abaixo das colunas.
   var fbw=document.getElementById("flexBlindWrap");var fh="";
-  var fbEntries=[],fbByKey={};
-  function fbEntry(name){
-    var k=norm(canon(name));
-    if(!fbByKey[k]){fbByKey[k]={name:canon(name),F:false,B:false,subs:[],manual:null};fbEntries.push(fbByKey[k]);}
-    return fbByKey[k];
-  }
-  function fbSub(e,txt){if(txt&&e.subs.indexOf(txt)===-1)e.subs.push(txt);}
+  var flexEntries=[],flexSeen={},blindEntries=[];
   autoFlexHeroes().forEach(function(a){
-    var e=fbEntry(a.name);e.F=true;fbSub(e,a.label);
+    flexSeen[norm(canon(a.name))]=true;
+    flexEntries.push({name:a.name,sub:a.pos.join("/"),manual:null});
   });
   (DATA.flex||[]).forEach(function(g,gi){
     var title=g.title||"";
     var flexGroup=/flex/i.test(title)&&!/blind/i.test(title);
-    var groupKind=flexGroup?"Flex":"Blind";
-    var cleanTitle=title.replace(/\s*[\u2014-]\s*(blind|flex)\s*$/i,"").replace(/\s*[\u2014-]\s*Pos\s*/i," ").replace(/\s*\/\s*/g,"/").replace(/\s+/g," ").trim();
+    var cleanTitle=title.replace(/^\s*(blind|flex)\s*[\u2014-]\s*/i,"").replace(/\s*[\u2014-]\s*(blind|flex)\s*$/i,"").replace(/\s*[\u2014-]\s*Pos\s*/i," ").replace(/\s*\/\s*/g,"/").replace(/\s+/g," ").trim();
+    var shortGroup=/^sup/i.test(cleanTitle)?"Sup":(cleanTitle||"Blind");
     (g.heroes||[]).forEach(function(h,fi){
-      var e=fbEntry(h.n);
-      if(flexGroup||h.t==="F")e.F=true;
-      if(!flexGroup||h.t==="B")e.B=true;
-      fbSub(e,groupKind+(cleanTitle?" \u2022 "+cleanTitle:""));
-      if(!e.manual)e.manual={g:gi,idx:fi,h:h,groupTitle:title};
+      if(!flexGroup||h.t==="B"){
+        blindEntries.push({h:h,g:gi,idx:fi,groupTitle:title,sub:shortGroup});
+      }
+      // Grupo manual de Flex (legado): se o herói já não estiver no
+      // Flex automático, ele continua visível e editável na coluna
+      // do Flex, pra nenhum dado sumir da tela.
+      if((flexGroup||h.t==="F")&&!flexSeen[norm(canon(h.n))]){
+        flexSeen[norm(canon(h.n))]=true;
+        var pm=title.match(/Pos\s*(\d+\s*\/\s*\d+)/i);
+        flexEntries.push({name:canon(h.n),sub:pm?pm[1].replace(/\s+/g,""):(flexGroup?shortGroup:"Manual"),
+          manual:{g:gi,idx:fi,h:h,groupTitle:title}});
+      }
     });
   });
-  fh+='<div class="flexblind-note ed"><b>F</b> = Flex automático (2+ posições na pool) \u2022 <b>B</b> = Blind. Clique num herói do Blind para trocar/mover de grupo; o \u2715 tira só do Blind. Para mudar o Flex, mexa nas posições dele na pool.</div>';
-  fh+='<div class="sheet-mini flexblind-list">';
-  if(fbEntries.length){
-    fbEntries.forEach(function(e,ei){
-      fh+='<div class="sheet-mini-cell mini-line g'+(ei%2)+'">';
-      fh+='<div class="sheet-line">';
-      if(e.manual){
-        var chip=heroChip(e.manual.h,'data-loc="flex" data-g="'+e.manual.g+'" data-idx="'+e.manual.idx+'" title="Blind: '+esc(e.manual.groupTitle)+' — clique para trocar ou mover de grupo"',{tag:true,markers:{F:e.F,B:e.B},move:moveSelHTML("flex",String(e.manual.g),flexMoveOptions())});
-        chip=chip.replace('title="Remover"','title="Remover só do Blind ('+esc(e.manual.groupTitle)+')"');
-        fh+=chip;
-      }else{
-        fh+='<span class="chip" data-hero="'+esc(norm(e.name))+'" title="Flex automático — muda mexendo nas posições dele na pool">'+faceHTML(e.name)+'<span class="cname">'+esc(e.name)+(e.F?tagHTML("F"):"")+(e.B?tagHTML("B"):"")+'</span>'
-          +'<button type="button" class="info-btn" data-heroinfo="'+esc(e.name)+'" title="Ficha completa de '+esc(e.name)+'" aria-label="Ficha completa de '+esc(e.name)+'">i</button></span>';
-      }
-      fh+='</div>';
-      if(e.subs.length)fh+='<div class="sheet-sub">'+esc(e.subs.join(" \u2022 "))+'</div>';
-      fh+='</div>';
-    });
-  }else{
-    fh+='<div class="sheet-mini-cell mini-line g0"><div class="flex-auto-empty">Nenhum herói Flex (2+ posições na pool) nem no Blind ainda.</div></div>';
+  function flexCell(e,ei){
+    var out='<div class="sheet-mini-cell mini-line g'+(ei%2)+'"><div class="sheet-line">';
+    if(e.manual){
+      var chip=heroChip(e.manual.h,'data-loc="flex" data-g="'+e.manual.g+'" data-idx="'+e.manual.idx+'" title="Flex manual: '+esc(e.manual.groupTitle)+' — clique para trocar ou mover de grupo"',{tag:true,markers:{F:true},move:moveSelHTML("flex",String(e.manual.g),flexMoveOptions())});
+      chip=chip.replace('title="Remover"','title="Remover do Flex manual ('+esc(e.manual.groupTitle)+')"');
+      chip=chip.replace('<span class="cname">','<span class="cname" title="'+esc(e.name)+'">');
+      out+=chip;
+    }else{
+      out+='<span class="chip" data-hero="'+esc(norm(e.name))+'" title="Flex automático — muda mexendo nas posições dele na pool">'+faceHTML(e.name)
+        +'<span class="cname" title="'+esc(e.name)+'">'+esc(e.name)+tagHTML("F")+'</span>'
+        +'<button type="button" class="info-btn" data-heroinfo="'+esc(e.name)+'" title="Ficha completa de '+esc(e.name)+'" aria-label="Ficha completa de '+esc(e.name)+'">i</button></span>';
+    }
+    out+='</div><div class="sheet-sub">'+esc(e.sub||"")+'</div></div>';
+    return out;
   }
-  fh+='</div>';
+  function blindCell(e,ei){
+    var chip=heroChip(e.h,'data-loc="flex" data-g="'+e.g+'" data-idx="'+e.idx+'" title="Blind: '+esc(e.groupTitle)+' — clique para trocar ou mover de grupo"',{tag:true,markers:{B:true},move:moveSelHTML("flex",String(e.g),flexMoveOptions())});
+    chip=chip.replace('title="Remover"','title="Remover só do Blind ('+esc(e.groupTitle)+')"');
+    chip=chip.replace('<span class="cname">','<span class="cname" title="'+esc(canon(e.h.n))+'">');
+    return '<div class="sheet-mini-cell mini-line g'+(ei%2)+'"><div class="sheet-line">'+chip
+      +'</div><div class="sheet-sub">'+esc(e.sub||"")+'</div></div>';
+  }
+  var fbRows=Math.max(flexEntries.length,blindEntries.length,1);
+  fh+='<div class="flexblind-note ed"><b>Flex</b> é automático (2+ posições na pool). No <b>Blind</b>, clique pra trocar/mover de grupo; o \u2715 tira só do Blind.</div>';
+  fh+='<div class="flexblind-cols">';
+  fh+='<div class="flexblind-col"><div class="sheet-mini-head flexblind-head">Flex</div><div class="sheet-mini flexblind-list">';
+  for(var fri=0;fri<fbRows;fri++){
+    if(flexEntries[fri])fh+=flexCell(flexEntries[fri],fri);
+    else if(!flexEntries.length&&fri===0)fh+='<div class="sheet-mini-cell mini-line g0"><div class="flexblind-empty">Nenhum Flex ainda.</div></div>';
+    else fh+='<div class="sheet-mini-cell mini-line g'+(fri%2)+' flexblind-blank" aria-hidden="true"></div>';
+  }
+  fh+='</div></div>';
+  fh+='<div class="flexblind-col"><div class="sheet-mini-head flexblind-head">Blind</div><div class="sheet-mini flexblind-list">';
+  for(var bri=0;bri<fbRows;bri++){
+    if(blindEntries[bri])fh+=blindCell(blindEntries[bri],bri);
+    else if(!blindEntries.length&&bri===0)fh+='<div class="sheet-mini-cell mini-line g0"><div class="flexblind-empty">Nenhum Blind ainda.</div></div>';
+    else fh+='<div class="sheet-mini-cell mini-line g'+(bri%2)+' flexblind-blank" aria-hidden="true"></div>';
+  }
+  fh+='</div></div></div>';
   // Edição dos grupos do Blind: renomear, excluir e + herói por grupo,
-  // logo abaixo da lista junta (o dado continua separado por grupo).
+  // logo abaixo das duas colunas (o dado continua separado por grupo).
   (DATA.flex||[]).forEach(function(g,gi){
     fh+='<div class="sheet-edit ed"><input class="nameedit" style="margin:0;flex:1 1 120px" data-act="flextitle" data-g="'+gi+'" value="'+esc(g.title)+'" aria-label="Nome do grupo Blind"><button type="button" class="xbtn ed" data-act="delflexgroup" data-g="'+gi+'" title="Excluir grupo">\u2715</button><button type="button" class="addbtn ed" data-act="add" data-loc="flex" data-g="'+gi+'" style="width:auto;margin:0">+ herói</button></div>';
   });
