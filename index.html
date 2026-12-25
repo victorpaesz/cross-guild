@@ -1311,9 +1311,9 @@ footer{color:var(--muted)}
    Pedido do Victor: separar Flex de Blind em duas colunas dentro
    da mesma seção lateral, sem alargar a lateral (318px no desktop).
    Coluna da esquerda só Flex, coluna da direita só Blind; herói
-   que está nos dois aparece nas duas. Flex continua automático
-   (derivado das posições da pool) e Blind continua sendo os
-   grupos manuais salvos por trás. Combos embaixo, como antes. */
+   que está nos dois aparece nas duas. Flex é automático (derivado
+   das posições da pool) e Blind é uma lista única e simples, sem
+   grupos (pedido do Victor em 25/12/2026). Combos embaixo. */
 .sheet-side{display:flex;flex-direction:column;gap:10px;align-items:stretch}
 .side-flexblind,.side-combos{min-width:0;width:100%}
 #flexBlindWrap{overflow-x:hidden;max-width:100%}
@@ -1337,6 +1337,11 @@ footer{color:var(--muted)}
 .side-flexblind .sheet-sub{margin-left:31px;font-size:9.5px}
 .flexblind-empty{font-size:10.5px;line-height:1.35;color:#9AA1AF;padding:4px 2px}
 .flexblind-blank{background:rgba(163,170,184,.025)}
+.blind-add-cell{height:60px;min-height:60px;max-height:60px;box-sizing:border-box;padding:6px}
+.blind-add{width:100%;height:48px;margin:0;padding:0 8px;border-radius:9px;
+  border:1px dashed rgba(163,170,184,.35);color:#A6ACB9;background:transparent;
+  font-size:12px;font-weight:700;cursor:pointer}
+.blind-add:hover{background:rgba(143,166,194,.1);border-color:#8FA6C2;color:#DFE2E8}
 @media(max-width:1080px){
   /* Lateral vira faixa abaixo da tabela; as duas colunas continuam */
   .sheet-side{flex-direction:row;flex-wrap:wrap}
@@ -1348,6 +1353,44 @@ footer{color:var(--muted)}
   .sheet-side{flex-direction:column}
   .sheet-side-block{flex:0 0 auto;width:100%;min-width:0}
 }
+
+/* ===== Combos simplificados (25/12/2026) =====
+   Aprovado pelo Victor depois da análise: uma linha por combo que
+   existe, heróis + nota + ✕ juntos no mesmo bloco, sem linhas
+   fantasmas, sem cabeçalho vazio e sem botão escondido no hover.
+   Combo com mais de 2 heróis cresce e mostra todos. */
+#combosWrap{overflow-x:hidden;max-width:100%}
+.combo-empty{padding:10px;font-size:11.5px;line-height:1.4;color:#9AA1AF}
+.combo-item{border-bottom:1px solid var(--line)}
+.combo-item:last-child{border-bottom:0}
+.combo-item.g0{background:rgba(143,174,139,.05)}
+.combo-item.g1{background:rgba(143,174,139,.1)}
+.combo-heroes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.combo-hero{height:60px;min-height:60px;box-sizing:border-box;min-width:0;
+  display:flex;align-items:center;padding:3px 4px}
+.combo-hero:nth-child(odd){border-right:1px solid rgba(148,163,184,.12)}
+.side-combos .sheet-line{width:100%;min-width:0;padding:0 2px;border-bottom:0}
+.side-combos .sheet-line .chip{gap:3px;min-width:0}
+.side-combos .sheet-line .face{width:26px;height:19px;flex-basis:26px}
+.side-combos .sheet-line .cname{font-size:10px}
+.side-combos .sheet-line .cname .tag{left:14px}
+.side-combos .sheet-line .info-btn,.side-combos .sheet-line .xbtn{
+  width:14px;height:14px;min-height:14px;flex-basis:14px;font-size:8.5px}
+.combo-add{height:48px;box-sizing:border-box;margin:6px;padding:0 8px;border-radius:9px;
+  border:1px dashed rgba(163,170,184,.35);color:#A6ACB9;background:transparent;
+  font-size:12px;cursor:pointer;align-self:center;min-width:0}
+.combo-add:hover{background:rgba(143,166,194,.1);border-color:#8FA6C2;color:#DFE2E8}
+.combo-add-wide{grid-column:1/-1}
+.combo-note-text{padding:6px 9px;font-size:11px;line-height:1.4;color:#9AA1AF;
+  border-top:1px dashed rgba(148,163,184,.18);overflow-wrap:anywhere}
+body.editing .combo-note-text{display:none}
+.combo-note-row{gap:6px;align-items:center;padding:6px 7px;
+  border-top:1px dashed rgba(148,163,184,.18)}
+.combo-num{font-size:11px;font-weight:700;color:#9AA1AF;flex:0 0 auto}
+.combo-note-row .nameedit{margin:0;flex:1 1 auto;min-width:0;font-size:12px;
+  font-weight:500;padding:6px 8px;min-height:30px;resize:vertical;
+  field-sizing:content;max-height:96px;line-height:1.35}
+.combo-note-row .xbtn{flex:0 0 auto}
 
 </style>
 </head>
@@ -1405,7 +1448,6 @@ footer{color:var(--muted)}
         <div class="sheet-side-block side-flexblind">
           <div class="sheet-side-title">Flex + Blind</div>
           <div id="flexBlindWrap"></div>
-          <button class="addbtn ed" id="addFlexGroup" type="button">+ Novo grupo Blind</button>
         </div>
         <div class="sheet-side-block side-combos">
           <div class="sheet-side-title">Combos</div>
@@ -1749,8 +1791,7 @@ pool:[
  {id:"Treinar",label:"Treinar — Precisam de treino",sub:"Em âmbar/laranja: dominar antes de usar em jogo oficial",cls:"polir",roles:emptyRoles()}
 ],
 flex:[
- {title:"Suporte — Blind",heroes:[H("Dark Willow","B"),H("Rubick","B")]},
- {title:"Core — Pos 1 / 4",heroes:[H("Windranger","F")]}
+ {title:"Blind",heroes:[H("Dark Willow","B"),H("Rubick","B")]}
 ],
 combos:[
  {heroes:[H("Magnus"),H("Death Prophet")],note:""},
@@ -1821,7 +1862,35 @@ function clone(o){return JSON.parse(JSON.stringify(o));}
 // Migração 23/12/2026: tier "Polir" virou "Treinar" (pedido do Victor).
 // Roda em toda entrada de dados (localStorage, importação, GitHub e Firebase)
 // para não perder os heróis já salvos/sincronizados com o nome antigo.
-function migrateTierNames(d){if(!d||!Array.isArray(d.pool))return d;d.pool.forEach(function(t){if(t.id==="Polir")t.id="Treinar";if(t.label)t.label=String(t.label).replace(/Polir/g,"Treinar");});if(!Array.isArray(d.players))d.players=clone(DEFAULT_DATA.players);if(!Array.isArray(d.sandbox))d.sandbox=[];d.sandbox=d.sandbox.filter(function(b){return b&&typeof b==="object";}).map(function(b,i){return {id:String(b.id||("sb-"+i+"-"+Date.now())),title:String(b.title||""),note:String(b.note||""),image:(typeof b.image==="string"&&b.image.indexOf("data:image/")===0)?b.image:"",createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};});return d;}
+// Blind sem grupos (25/12/2026, pedido do Victor: "não quero que
+// tenha esse negocio de grupo mais"). Payloads antigos trazem o
+// Blind dividido em grupos (Sup, Core...) dentro de DATA.flex;
+// aqui todos os grupos viram UMA lista só, sem duplicar herói que
+// estava em dois grupos e sem perder ninguém do Blind. Herói com
+// tag "F" era Flex manual legado e não entra no Blind (o Flex
+// agora é só o automático, pelas posições na pool). O formato
+// salvo continua sendo DATA.flex com um único item "Blind", pra
+// sincronização e rollback seguirem compatíveis.
+function normalizeBlindList(d){
+  if(!d)return d;
+  var seen={},heroes=[];
+  (Array.isArray(d.flex)?d.flex:[]).forEach(function(g){
+    if(!g||!Array.isArray(g.heroes))return;
+    var flexGroup=/flex/i.test(g.title||"")&&!/blind/i.test(g.title||"");
+    g.heroes.forEach(function(h){
+      var name=(typeof h==="string")?h:(h&&h.n);if(!name)return;
+      var t=(h&&typeof h==="object")?h.t:"";
+      var isBlind=(t==="B")||(t!=="F"&&!flexGroup);
+      if(!isBlind)return;
+      var k=norm(canon(name));if(seen[k])return;seen[k]=true;
+      heroes.push({n:canon(name),t:"B"});
+    });
+  });
+  d.flex=[{title:"Blind",heroes:heroes}];
+  return d;
+}
+function blindHeroes(){normalizeBlindList(DATA);return DATA.flex[0].heroes;}
+function migrateTierNames(d){if(!d||!Array.isArray(d.pool))return d;normalizeBlindList(d);d.pool.forEach(function(t){if(t.id==="Polir")t.id="Treinar";if(t.label)t.label=String(t.label).replace(/Polir/g,"Treinar");});if(!Array.isArray(d.players))d.players=clone(DEFAULT_DATA.players);if(Array.isArray(d.combos))d.combos=d.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});if(!Array.isArray(d.sandbox))d.sandbox=[];d.sandbox=d.sandbox.filter(function(b){return b&&typeof b==="object";}).map(function(b,i){return {id:String(b.id||("sb-"+i+"-"+Date.now())),title:String(b.title||""),note:String(b.note||""),image:(typeof b.image==="string"&&b.image.indexOf("data:image/")===0)?b.image:"",createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};});return d;}
 var DATA=clone(DEFAULT_DATA);
 try{
   var savedRaw=localStorage.getItem(LS_KEY);
@@ -1866,12 +1935,14 @@ function markSaved(){
   el.textContent="✓ Salvo às "+saveStamp()+" — salva automaticamente neste navegador, sem precisar confirmar";
   el.classList.remove("saved-flash");void el.offsetWidth;el.classList.add("saved-flash");
 }
-function saveData(msg){
+function pruneEmptyCombos(){if(Array.isArray(DATA.combos))DATA.combos=DATA.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});}
+function saveData(msg){pruneEmptyCombos();normalizeBlindList(DATA);
   try{localStorage.setItem(LS_KEY,JSON.stringify(DATA));}catch(e){}
   markSaved();
   if(msg)toast(msg);
 }
 function saveSilent(){ // digitação: grava na hora, sem toast e sem re-render (não perde o foco)
+  pruneEmptyCombos();normalizeBlindList(DATA);
   try{localStorage.setItem(LS_KEY,JSON.stringify(DATA));}catch(e){}
   markSaved();buildIndexes();
 }
@@ -1898,19 +1969,10 @@ function moveSelHTML(kind,curVal,options){
   return s+"</select>";
 }
 function poolMoveOptions(){var out=[];DATA.pool.forEach(function(t,ti){t.roles.forEach(function(r,ri){out.push({v:ti+":"+ri,label:t.id+" • "+r.role});});});return out;}
-function flexMoveOptions(){return DATA.flex.map(function(g,gi){return {v:String(gi),label:g.title};});}
 
 // ============ Render: Hero Pool (layout de planilha) ============
 var SHEET_PAD={S:6,A:6,B:4,Treinar:4,Polir:4};
 function shortRole(role){return (role||"").split("•")[0].trim();}
-function flexShortTitle(title){var p=(title||"").split("—")[0].trim();if(/^sup/i.test(p))return "Sup";return p||"Grupo";}
-function flexSubText(h,g){
-  if(h.t==="B")return "Blind";
-  var m=(g.title||"").match(/Pos\s*\d+\s*\/\s*\d+/i);
-  if(m)return m[0].replace(/\s+/g," ");
-  if(h.t==="F")return "Flex";
-  return "";
-}
 // Flex automático (23/12/2026, pedido do Victor): derivado só da exibição,
 // a partir do Hero Pool. Herói em 2+ posições distintas (HC=1, MID=2, OFF=3,
 // SUP 4=4, SUP 5=5) aparece sozinho no Flex, ex.: Windranger 1/4.
@@ -1934,9 +1996,9 @@ function autoFlexHeroes(){
   return out;
 }
 // Marcadores F/B do Hero Pool: derivados na hora das listas reais.
-// F = Flex automático (2+ posições) ou herói marcado/grupo manual de Flex.
-// B = herói em algum grupo Blind. Um herói pode ter F e B ao mesmo tempo;
-// nenhuma lista esconde o herói por causa da outra e nada novo é salvo.
+// F = Flex automático (2+ posições na pool). B = herói na lista
+// única do Blind. Um herói pode ter F e B ao mesmo tempo; nenhuma
+// lista esconde o herói por causa da outra e nada novo é salvo.
 function heroFlexBlindMarkers(){
   var markers={};
   function mark(name,kind){
@@ -1945,15 +2007,7 @@ function heroFlexBlindMarkers(){
     markers[k][kind]=true;
   }
   autoFlexHeroes().forEach(function(a){mark(a.name,"F");});
-  (DATA.flex||[]).forEach(function(g){
-    var title=g.title||"";
-    var flexGroup=/flex/i.test(title);
-    var blindGroup=/blind/i.test(title)||!flexGroup;
-    (g.heroes||[]).forEach(function(h){
-      if(blindGroup||h.t==="B")mark(h.n,"B");
-      if(flexGroup||h.t==="F")mark(h.n,"F");
-    });
-  });
+  blindHeroes().forEach(function(h){mark(h.n,"B");});
   return markers;
 }
 function renderPool(){
@@ -1980,64 +2034,37 @@ function renderPool(){
   html+='</div></div>';
   wrap.innerHTML=html;
   // Flex e Blind em DUAS COLUNAS na mesma seção (25/12/2026, pedido
-  // do Victor: "separe flex de blind em duas colunas na mesma seção").
-  // Esquerda só Flex, direita só Blind; herói que está nos dois
-  // aparece nas duas colunas. O Flex continua automático (derivado
-  // das posições da pool, nada é salvo por causa dele, sem ✕) e o
-  // Blind continua sendo os grupos manuais salvos em DATA.flex, com
-  // TODOS os heróis visíveis e editáveis: clicar troca/move de
-  // grupo e o ✕ tira só do Blind. Adicionar ao Blind é pelo
-  // "+ herói" de cada grupo, logo abaixo das colunas.
+  // do Victor: "separe flex de blind em duas colunas na mesma seção"
+  // e depois "não quero que tenha esse negocio de grupo mais. é só
+  // pra add flex e blind, nao precisa ter grupos"). Esquerda só
+  // Flex, direita só Blind; herói que está nos dois aparece nas
+  // duas colunas. Flex é automático (derivado das posições da pool,
+  // nada é salvo por causa dele, sem ✕). Blind é uma lista única e
+  // simples: "+ herói" na coluna adiciona, clicar no herói troca e
+  // o ✕ tira só do Blind. Sem grupo, sem renomear, sem excluir grupo.
   var fbw=document.getElementById("flexBlindWrap");var fh="";
-  var flexEntries=[],flexSeen={},blindEntries=[];
-  autoFlexHeroes().forEach(function(a){
-    flexSeen[norm(canon(a.name))]=true;
-    flexEntries.push({name:a.name,sub:a.pos.join("/"),manual:null});
+  var flexEntries=autoFlexHeroes().map(function(a){
+    return {name:a.name,sub:a.pos.join("/")};
   });
-  (DATA.flex||[]).forEach(function(g,gi){
-    var title=g.title||"";
-    var flexGroup=/flex/i.test(title)&&!/blind/i.test(title);
-    var cleanTitle=title.replace(/^\s*(blind|flex)\s*[\u2014-]\s*/i,"").replace(/\s*[\u2014-]\s*(blind|flex)\s*$/i,"").replace(/\s*[\u2014-]\s*Pos\s*/i," ").replace(/\s*\/\s*/g,"/").replace(/\s+/g," ").trim();
-    var shortGroup=/^sup/i.test(cleanTitle)?"Sup":(cleanTitle||"Blind");
-    (g.heroes||[]).forEach(function(h,fi){
-      if(!flexGroup||h.t==="B"){
-        blindEntries.push({h:h,g:gi,idx:fi,groupTitle:title,sub:shortGroup});
-      }
-      // Grupo manual de Flex (legado): se o herói já não estiver no
-      // Flex automático, ele continua visível e editável na coluna
-      // do Flex, pra nenhum dado sumir da tela.
-      if((flexGroup||h.t==="F")&&!flexSeen[norm(canon(h.n))]){
-        flexSeen[norm(canon(h.n))]=true;
-        var pm=title.match(/Pos\s*(\d+\s*\/\s*\d+)/i);
-        flexEntries.push({name:canon(h.n),sub:pm?pm[1].replace(/\s+/g,""):(flexGroup?shortGroup:"Manual"),
-          manual:{g:gi,idx:fi,h:h,groupTitle:title}});
-      }
-    });
-  });
+  var blindEntries=blindHeroes().map(function(h,idx){return {h:h,idx:idx};});
   function flexCell(e,ei){
-    var out='<div class="sheet-mini-cell mini-line g'+(ei%2)+'"><div class="sheet-line">';
-    if(e.manual){
-      var chip=heroChip(e.manual.h,'data-loc="flex" data-g="'+e.manual.g+'" data-idx="'+e.manual.idx+'" title="Flex manual: '+esc(e.manual.groupTitle)+' — clique para trocar ou mover de grupo"',{tag:true,markers:{F:true},move:moveSelHTML("flex",String(e.manual.g),flexMoveOptions())});
-      chip=chip.replace('title="Remover"','title="Remover do Flex manual ('+esc(e.manual.groupTitle)+')"');
-      chip=chip.replace('<span class="cname">','<span class="cname" title="'+esc(e.name)+'">');
-      out+=chip;
-    }else{
-      out+='<span class="chip" data-hero="'+esc(norm(e.name))+'" title="Flex automático — muda mexendo nas posições dele na pool">'+faceHTML(e.name)
-        +'<span class="cname" title="'+esc(e.name)+'">'+esc(e.name)+tagHTML("F")+'</span>'
-        +'<button type="button" class="info-btn" data-heroinfo="'+esc(e.name)+'" title="Ficha completa de '+esc(e.name)+'" aria-label="Ficha completa de '+esc(e.name)+'">i</button></span>';
-    }
-    out+='</div><div class="sheet-sub">'+esc(e.sub||"")+'</div></div>';
-    return out;
-  }
-  function blindCell(e,ei){
-    var chip=heroChip(e.h,'data-loc="flex" data-g="'+e.g+'" data-idx="'+e.idx+'" title="Blind: '+esc(e.groupTitle)+' — clique para trocar ou mover de grupo"',{tag:true,markers:{B:true},move:moveSelHTML("flex",String(e.g),flexMoveOptions())});
-    chip=chip.replace('title="Remover"','title="Remover só do Blind ('+esc(e.groupTitle)+')"');
-    chip=chip.replace('<span class="cname">','<span class="cname" title="'+esc(canon(e.h.n))+'">');
-    return '<div class="sheet-mini-cell mini-line g'+(ei%2)+'"><div class="sheet-line">'+chip
+    return '<div class="sheet-mini-cell mini-line g'+(ei%2)+'"><div class="sheet-line">'
+      +'<span class="chip" data-hero="'+esc(norm(e.name))+'" title="Flex automático — muda mexendo nas posições dele na pool">'+faceHTML(e.name)
+      +'<span class="cname" title="'+esc(e.name)+'">'+esc(e.name)+tagHTML("F")+'</span>'
+      +'<button type="button" class="info-btn" data-heroinfo="'+esc(e.name)+'" title="Ficha completa de '+esc(e.name)+'" aria-label="Ficha completa de '+esc(e.name)+'">i</button></span>'
       +'</div><div class="sheet-sub">'+esc(e.sub||"")+'</div></div>';
   }
-  var fbRows=Math.max(flexEntries.length,blindEntries.length,1);
-  fh+='<div class="flexblind-note ed"><b>Flex</b> é automático (2+ posições na pool). No <b>Blind</b>, clique pra trocar/mover de grupo; o \u2715 tira só do Blind.</div>';
+  function blindCell(e,ei){
+    var chip=heroChip(e.h,'data-loc="blind" data-idx="'+e.idx+'" title="Blind — clique para trocar"',{tag:true,markers:{B:true}});
+    chip=chip.replace('title="Remover"','title="Remover só do Blind"');
+    chip=chip.replace('<span class="cname">','<span class="cname" title="'+esc(canon(e.h.n))+'">');
+    return '<div class="sheet-mini-cell mini-line g'+(ei%2)+'"><div class="sheet-line">'+chip
+      +'</div><div class="sheet-sub"></div></div>';
+  }
+  // Linhas totais alinham as duas colunas; a coluna do Blind tem
+  // ainda a célula do "+ herói" logo abaixo do último herói.
+  var fbRows=Math.max(flexEntries.length,blindEntries.length+1,1);
+  fh+='<div class="flexblind-note ed"><b>Flex</b> é automático (2+ posições na pool). No <b>Blind</b>, use <b>+ herói</b> pra adicionar; clique num herói pra trocar e o \u2715 tira só do Blind.</div>';
   fh+='<div class="flexblind-cols">';
   fh+='<div class="flexblind-col"><div class="sheet-mini-head flexblind-head">Flex</div><div class="sheet-mini flexblind-list">';
   for(var fri=0;fri<fbRows;fri++){
@@ -2047,48 +2074,44 @@ function renderPool(){
   }
   fh+='</div></div>';
   fh+='<div class="flexblind-col"><div class="sheet-mini-head flexblind-head">Blind</div><div class="sheet-mini flexblind-list">';
-  for(var bri=0;bri<fbRows;bri++){
-    if(blindEntries[bri])fh+=blindCell(blindEntries[bri],bri);
-    else if(!blindEntries.length&&bri===0)fh+='<div class="sheet-mini-cell mini-line g0"><div class="flexblind-empty">Nenhum Blind ainda.</div></div>';
-    else fh+='<div class="sheet-mini-cell mini-line g'+(bri%2)+' flexblind-blank" aria-hidden="true"></div>';
+  blindEntries.forEach(function(e,bri){fh+=blindCell(e,bri);});
+  if(!blindEntries.length)fh+='<div class="sheet-mini-cell mini-line g0"><div class="flexblind-empty">Nenhum Blind ainda.</div></div>';
+  fh+='<div class="blind-add-cell ed"><button type="button" class="blind-add" data-act="add" data-loc="blind" title="Adicionar herói no Blind">+ herói</button></div>';
+  var blindShown=blindEntries.length+(blindEntries.length?0:1)+1;
+  for(var bri2=blindShown;bri2<fbRows;bri2++){
+    fh+='<div class="sheet-mini-cell mini-line g'+(bri2%2)+' flexblind-blank" aria-hidden="true"></div>';
   }
   fh+='</div></div></div>';
-  // Edição dos grupos do Blind: renomear, excluir e + herói por grupo,
-  // logo abaixo das duas colunas (o dado continua separado por grupo).
-  (DATA.flex||[]).forEach(function(g,gi){
-    fh+='<div class="sheet-edit ed"><input class="nameedit" style="margin:0;flex:1 1 120px" data-act="flextitle" data-g="'+gi+'" value="'+esc(g.title)+'" aria-label="Nome do grupo Blind"><button type="button" class="xbtn ed" data-act="delflexgroup" data-g="'+gi+'" title="Excluir grupo">\u2715</button><button type="button" class="addbtn ed" data-act="add" data-loc="flex" data-g="'+gi+'" style="width:auto;margin:0">+ herói</button></div>';
-  });
-  if(!(DATA.flex||[]).length){
-    fh+='<div class="flex-auto-empty">Nenhum grupo Blind. Use \u201c+ Novo grupo Blind\u201d abaixo para criar.</div>';
-  }
   fbw.innerHTML=fh;
-  // Combos — pares em duas colunas como na planilha
+  // Combos simplificados (25/12/2026, aprovado pelo Victor): um
+  // bloco por combo que existe, heróis em duas colunas dentro do
+  // bloco (a linha cresce e mostra todos, mesmo com 3+ heróis),
+  // nota e ✕ de excluir juntos logo abaixo dos heróis. Sem linhas
+  // fantasmas, sem cabeçalho vazio, sem botão escondido. A tag F/B
+  // é derivada da pool na hora de desenhar, igual ao Hero Pool.
+  pruneEmptyCombos();
   var cw=document.getElementById("combosWrap");var ch="";
-  var cRows=Math.max(5,DATA.combos.length+1);
-  ch+='<div class="sheet-mini" style="grid-template-columns:repeat(2,minmax(132px,1fr))"><div class="sheet-mini-head">&nbsp;</div><div class="sheet-mini-head">&nbsp;</div>';
-  for(var ci2=0;ci2<cRows;ci2++){
-    var combo=DATA.combos[ci2];
-    var cCls=(ci2>=6&&ci2>=DATA.combos.length)?("y"+(ci2%2)):("g"+(ci2%2));
-    for(var col=0;col<2;col++){
-      var cellHas=false;
-      if(combo){for(var hc2=col;hc2<combo.heroes.length;hc2+=2){cellHas=true;break;}}
-      if(cellHas){
-        ch+='<div class="sheet-mini-cell mini-line '+cCls+'">';
-        for(var hi2=col;hi2<combo.heroes.length;hi2+=2){
-          ch+='<div class="sheet-line">'+heroChip(combo.heroes[hi2],'data-loc="combo" data-c="'+ci2+'" data-idx="'+hi2+'"',{tag:true})+'</div>';
-          if(hi2===0&&combo.note)ch+='<div class="sheet-sub">'+esc(combo.note)+'</div>';
-        }
-        ch+='</div>';
-      }else if(combo){
-        ch+='<div class="sheet-mini-cell mini-line '+cCls+' mini-blank-add" data-act="add" data-loc="combo" data-c="'+ci2+'" title="Adicionar herói neste combo" role="button" tabindex="0"><span class="blank-plus ed">+ herói</span></div>';
-      }else{
-        ch+='<div class="sheet-mini-cell mini-line '+cCls+' mini-blank-add" data-act="addnewcombo" title="Criar combo com um herói" role="button" tabindex="0"><span class="blank-plus ed">+ combo</span></div>';
-      }
-    }
+  if(!DATA.combos.length){
+    ch+='<div class="combo-empty">Nenhum combo ainda. Use \u201c+ Novo combo\u201d abaixo para criar.</div>';
   }
-  ch+='</div>';
   DATA.combos.forEach(function(c,ci){
-    ch+='<div class="sheet-edit ed"><span style="font-size:12px;font-weight:700;white-space:nowrap">Combo '+(ci+1)+'</span><input class="nameedit" style="margin:0;flex:1 1 100px" data-act="combonote" data-c="'+ci+'" value="'+esc(c.note||"")+'" placeholder="Nota (opcional)"><button type="button" class="xbtn ed" data-act="delcombo" data-c="'+ci+'" title="Excluir combo">✕</button><button type="button" class="addbtn ed" data-act="add" data-loc="combo" data-c="'+ci+'" style="width:auto;margin:0">+ herói</button></div>';
+    var heroes=c.heroes||[];
+    ch+='<div class="combo-item g'+(ci%2)+'"><div class="combo-heroes">';
+    heroes.forEach(function(h,hi){
+      var chip=heroChip(h,'data-loc="combo" data-c="'+ci+'" data-idx="'+hi+'" title="Combo '+(ci+1)+' — clique para trocar ou remover"',
+        {tag:true,markers:fbMarkers[norm(canon(h.n))]||{}});
+      chip=chip.replace('title="Remover"','title="Remover '+esc(canon(h.n))+' do combo"');
+      chip=chip.replace('<span class="cname">','<span class="cname" title="'+esc(canon(h.n))+'">');
+      ch+='<div class="combo-hero"><div class="sheet-line">'+chip+'</div></div>';
+    });
+    ch+='<button type="button" class="combo-add ed'+(heroes.length%2===0?' combo-add-wide':'')
+      +'" data-act="add" data-loc="combo" data-c="'+ci+'" title="Adicionar herói neste combo">+ herói</button>';
+    ch+='</div>';
+    if(c.note)ch+='<div class="combo-note-text">'+esc(c.note)+'</div>';
+    ch+='<div class="combo-note-row ed ed-flex"><span class="combo-num" title="Combo '+(ci+1)+'">'+(ci+1)+'</span>'
+      +'<textarea class="nameedit" rows="1" data-act="combonote" data-c="'+ci+'" placeholder="Nota (opcional)" aria-label="Nota do combo '+(ci+1)+'">'+esc(c.note||"")+'</textarea>'
+      +'<button type="button" class="xbtn ed" data-act="delcombo" data-c="'+ci+'" title="Excluir combo '+(ci+1)+'">\u2715</button></div>';
+    ch+='</div>';
   });
   cw.innerHTML=ch;
 }
@@ -2511,7 +2534,7 @@ function renderPickerList(q){
   src.filter(function(h){return !q||norm(h).indexOf(q)>-1||norm(canon(h)).indexOf(q)>-1;}).forEach(function(h){
     var b=document.createElement("button");b.type="button";b.className="picker-hero";
     b.innerHTML=faceHTML(h,"sm")+"<span>"+esc(h)+"</span>";
-    if(disabled[norm(h)]){b.disabled=true;b.innerHTML+= '<span style="color:var(--muted)">• já usado</span>';}
+    if(disabled[norm(h)]||disabled[norm(canon(h))]){b.disabled=true;b.innerHTML+= '<span style="color:var(--muted)">• já usado</span>';}
     b.addEventListener("click",function(){var cb=pickerCfg&&pickerCfg.onPick;closePicker();if(cb)cb(h);});
     pickerList.appendChild(b);
   });
@@ -2526,7 +2549,7 @@ overlay.addEventListener("click",function(e){if(e.target===overlay)closePicker()
 function getList(el){
   var loc=el.getAttribute("data-loc");
   if(loc==="pool")return DATA.pool[+el.getAttribute("data-ti")].roles[+el.getAttribute("data-ri")].heroes;
-  if(loc==="flex")return DATA.flex[+el.getAttribute("data-g")].heroes;
+  if(loc==="blind"||loc==="flex")return blindHeroes();
   if(loc==="combo")return DATA.combos[+el.getAttribute("data-c")].heroes;
   if(loc==="team")return DATA.teams[+el.getAttribute("data-t")].cols[+el.getAttribute("data-col")].picks;
   if(loc==="counter")return null;
@@ -2537,8 +2560,8 @@ function getList(el){
 function addTarget(el,name){
   var loc=el.getAttribute("data-loc");
   if(loc==="pool")DATA.pool[+el.getAttribute("data-ti")].roles[+el.getAttribute("data-ri")].heroes.push(H(name));
-  else if(loc==="flex")DATA.flex[+el.getAttribute("data-g")].heroes.push(H(name));
-  else if(loc==="combo")DATA.combos[+el.getAttribute("data-c")].heroes.push(H(name));
+  else if(loc==="blind"||loc==="flex"){var _blind=blindHeroes();if(_blind.some(function(x){return norm(canon(x.n))===norm(canon(name));})){toast(name+" já está no Blind");return;}_blind.push(H(name,"B"));}
+  else if(loc==="combo"){var _combo=DATA.combos[+el.getAttribute("data-c")];if(_combo.heroes.some(function(x){return norm(canon(x.n))===norm(canon(name));})){toast(name+" já está neste combo");return;}_combo.heroes.push(H(name));}
   else if(loc==="team")DATA.teams[+el.getAttribute("data-t")].cols[+el.getAttribute("data-col")].picks.push({n:name});
   else if(loc==="counter")DATA.counters[+el.getAttribute("data-c")].list.push(name);
   else if(loc==="player")DATA.players[+el.getAttribute("data-g")].players[+el.getAttribute("data-p")].heroes.push(name);
@@ -2548,8 +2571,10 @@ function addTarget(el,name){
 document.addEventListener("click",function(e){
   var btn=e.target.closest("[data-act]");if(!btn)return;
   var act=btn.getAttribute("data-act");
-  if(act==="addnewcombo"){if(!editing)return;openHeroPicker({title:"Novo combo",sub:"Escolha o primeiro herói do combo — depois adicione o parceiro com + herói.",source:"full",onPick:function(name){DATA.combos.push({heroes:[H(name)],note:""});saveData("Combo criado com "+name);renderAll();}});return;}
-  if(act==="add"){if(!editing&&(btn.classList.contains("sheet-blank-add")||btn.classList.contains("mini-blank-add")))return;var el=btn;openHeroPicker({title:"Adicionar herói",sub:"Lista completa de heróis do Dota 2 — busque e toque para adicionar.",source:"full",onPick:function(name){addTarget(el,name);}});return;}
+  if(act==="add"){if(!editing&&(btn.classList.contains("sheet-blank-add")||btn.classList.contains("mini-blank-add")))return;var el=btn;var _disabled={};
+    if(el.getAttribute("data-loc")==="combo"){var _cb=DATA.combos[+el.getAttribute("data-c")];if(_cb)(_cb.heroes||[]).forEach(function(x){_disabled[norm(canon(x.n))]=true;});}
+    if(el.getAttribute("data-loc")==="blind")blindHeroes().forEach(function(x){_disabled[norm(canon(x.n))]=true;});
+    openHeroPicker({title:"Adicionar herói",sub:"Lista completa de heróis do Dota 2 — busque e toque para adicionar.",source:"full",disabled:_disabled,onPick:function(name){addTarget(el,name);}});return;}
   if(act==="pinautocounter"){var card=DATA.counters[+btn.getAttribute("data-c")];var heroName=btn.getAttribute("data-hero");if(card&&heroName&&!card.list.some(function(x){return norm(canon(x))===norm(canon(heroName));})){card.list.push(heroName);saveData(heroName+" adicionado aos counters anotados");renderAll();}return;}
   if(act==="sandbox-expand"){var sb=sandboxFind(btn.getAttribute("data-id"));if(sb){sb.expanded=!sb.expanded;renderSandbox();}return;}
   if(act==="sandbox-paste-here"){sandboxActiveId=btn.getAttribute("data-id");var pz=document.getElementById("sandboxPaste");if(pz)pz.focus();toast("Agora aperte Ctrl+V para colar a imagem neste bloco");return;}
@@ -2562,13 +2587,13 @@ document.addEventListener("click",function(e){
     if(loc==="counter")DATA.counters[+holder.getAttribute("data-c")].list.splice(idx,1);
     else if(loc==="rank")DATA.ranking.splice(idx,1);
     else{var list=getList(holder);if(list)list.splice(idx,1);}
+    if(loc==="combo")pruneEmptyCombos();
     saveData("Removido");renderAll();return;
   }
   if(act==="hot"&&holder){var p=DATA.teams[+holder.getAttribute("data-t")].cols[+holder.getAttribute("data-col")].picks[+holder.getAttribute("data-idx")];p.hot=p.hot?0:1;saveData();renderAll();return;}
   if(act==="delteam"){askConfirm("Excluir esta equipe?","A equipe \""+(DATA.teams[activeTeam]?DATA.teams[activeTeam].name:"")+"\" e todos os seus picks e notas serão removidos deste navegador.",function(){DATA.teams.splice(activeTeam,1);activeTeam=0;saveData("Equipe removida");renderAll();});return;}
   if(act==="delcountercard"){DATA.counters.splice(+btn.getAttribute("data-c"),1);saveData("Card removido");renderAll();return;}
-  if(act==="delflexgroup"){DATA.flex.splice(+btn.getAttribute("data-g"),1);saveData("Grupo removido");renderAll();return;}
-  if(act==="delcombo"){DATA.combos.splice(+btn.getAttribute("data-c"),1);saveData("Combo removido");renderAll();return;}
+  if(act==="delcombo"){var _dc=+btn.getAttribute("data-c");var _comboDel=DATA.combos[_dc];var _names=_comboDel?(_comboDel.heroes||[]).map(function(x){return canon(x.n);}).join(" + "):"";askConfirm("Excluir este combo?","O combo "+(_dc+1)+(_names?" ("+_names+")":"")+" e a nota dele serão removidos para todo mundo na sincronização.",function(){DATA.combos.splice(_dc,1);saveData("Combo removido");renderAll();});return;}
   if(act==="delplayer"){DATA.players[+btn.getAttribute("data-g")].players.splice(+btn.getAttribute("data-p"),1);saveData("Player removido");renderAll();return;}
   if(act==="delsa"){DATA.saTeams.splice(+btn.getAttribute("data-idx"),1);saveData("Equipe removida");renderAll();return;}
 });
@@ -2578,7 +2603,7 @@ function replaceTarget(holder,name){
   if(loc==="counter"){DATA.counters[+holder.getAttribute("data-c")].list[idx]=name;}
   else if(loc==="player"){DATA.players[+holder.getAttribute("data-g")].players[+holder.getAttribute("data-p")].heroes[idx]=name;}
   else if(loc==="team"){var tp=DATA.teams[+holder.getAttribute("data-t")].cols[+holder.getAttribute("data-col")].picks[idx];DATA.teams[+holder.getAttribute("data-t")].cols[+holder.getAttribute("data-col")].picks[idx]={n:name,hot:tp?tp.hot:0};}
-  else{var list=getList(holder);var old=list&&list[idx];if(!old)return;list[idx]={n:name,t:old.t||""};}
+  else{var list=getList(holder);var old=list&&list[idx];if(!old)return;if(loc==="combo"&&list.some(function(x,xi){return xi!==idx&&norm(canon(x.n))===norm(canon(name));})){toast(name+" já está neste combo");return;}if(loc==="blind"&&list.some(function(x,xi){return xi!==idx&&norm(canon(x.n))===norm(canon(name));})){toast(name+" já está no Blind");return;}list[idx]={n:name,t:(loc==="blind"?"B":(old.t||""))};}
   saveData("Trocado para "+name);renderAll();
 }
 function removeTarget(holder){
@@ -2587,6 +2612,7 @@ function removeTarget(holder){
   else if(loc==="player")DATA.players[+holder.getAttribute("data-g")].players[+holder.getAttribute("data-p")].heroes.splice(idx,1);
   else if(loc==="team")DATA.teams[+holder.getAttribute("data-t")].cols[+holder.getAttribute("data-col")].picks.splice(idx,1);
   else{var list=getList(holder);if(list)list.splice(idx,1);}
+  if(loc==="combo")pruneEmptyCombos();
   saveData("Removido");renderAll();
 }
 document.addEventListener("click",function(e){
@@ -2603,14 +2629,13 @@ document.addEventListener("click",function(e){
   if(!curName)return;
   // Tag (Blind/Flex) e "mover p/…" moram aqui dentro do menu — fora da célula, sem estourar a planilha no celular.
   var extraHTML="",extraBind=null;
-  if(loc==="pool"||loc==="flex"||loc==="combo"||loc==="team"){
+  if(loc==="pool"||loc==="combo"||loc==="team"){
     var parts=[];
-    if(loc!=="team"){
+    if(loc==="pool"){
       var _item=getList(chip)[+chip.getAttribute("data-idx")];
       if(_item&&typeof _item==="object")parts.push('<span class="picker-extra-row"><label>Tag</label>'+tagSelHTML(_item.t||"")+'</span>');
     }
     if(loc==="pool")parts.push('<span class="picker-extra-row"><label>Mover</label>'+moveSelHTML("pool",chip.getAttribute("data-ti")+":"+chip.getAttribute("data-ri"),poolMoveOptions())+'</span>');
-    if(loc==="flex")parts.push('<span class="picker-extra-row"><label>Mover</label>'+moveSelHTML("flex",chip.getAttribute("data-g"),flexMoveOptions())+'</span>');
     if(loc==="team"){var _tt=DATA.teams[+chip.getAttribute("data-t")];parts.push('<span class="picker-extra-row"><label>Mover</label>'+moveSelHTML("team",chip.getAttribute("data-col"),_tt.cols.map(function(c2,c2i){return {v:String(c2i),label:c2.role};}))+'</span>');}
     if(parts.length){
       extraHTML='<div class="picker-extra">'+parts.join("")+'</div>';
@@ -2621,14 +2646,16 @@ document.addEventListener("click",function(e){
         if(ms)ms.addEventListener("change",function(){
           if(!ms.value)return;var idx=+chip.getAttribute("data-idx");
           if(loc==="pool"){var it2=DATA.pool[+chip.getAttribute("data-ti")].roles[+chip.getAttribute("data-ri")].heroes.splice(idx,1)[0];var pp=ms.value.split(":");DATA.pool[+pp[0]].roles[+pp[1]].heroes.push(it2);}
-          else if(loc==="flex"){var it3=DATA.flex[+chip.getAttribute("data-g")].heroes.splice(idx,1)[0];DATA.flex[+ms.value].heroes.push(it3);}
           else if(loc==="team"){var it4=DATA.teams[+chip.getAttribute("data-t")].cols[+chip.getAttribute("data-col")].picks.splice(idx,1)[0];DATA.teams[+chip.getAttribute("data-t")].cols[+ms.value].picks.push(it4);}
           saveData("Herói movido");renderAll();closePicker();
         });
       };
     }
   }
-  openHeroPicker({title:"Trocar herói",sub:"Atual: "+curName+" — busque e toque no novo herói, ou use “Limpar este slot” para remover.",source:"full",extraHTML:extraHTML,extraBind:extraBind,
+  var _swapDisabled={};
+  if(loc==="combo"){var _sc=DATA.combos[+chip.getAttribute("data-c")];if(_sc)(_sc.heroes||[]).forEach(function(x,xi){if(xi!==+chip.getAttribute("data-idx"))_swapDisabled[norm(canon(x.n))]=true;});}
+  if(loc==="blind")blindHeroes().forEach(function(x,xi){if(xi!==+chip.getAttribute("data-idx"))_swapDisabled[norm(canon(x.n))]=true;});
+  openHeroPicker({title:"Trocar herói",sub:"Atual: "+curName+" — busque e toque no novo herói, ou use “Limpar este slot” para remover.",source:"full",disabled:_swapDisabled,extraHTML:extraHTML,extraBind:extraBind,
     onPick:function(name){replaceTarget(chip,name);},
     onClear:function(){removeTarget(chip);}});
 });
@@ -2666,12 +2693,10 @@ document.addEventListener("change",function(e){
   if(act==="move"&&holder&&el.value){
     var loc=holder.getAttribute("data-loc");var idx=+holder.getAttribute("data-idx");
     if(loc==="pool"){var item=DATA.pool[+holder.getAttribute("data-ti")].roles[+holder.getAttribute("data-ri")].heroes.splice(idx,1)[0];var parts=el.value.split(":");DATA.pool[+parts[0]].roles[+parts[1]].heroes.push(item);}
-    else if(loc==="flex"){var item2=DATA.flex[+holder.getAttribute("data-g")].heroes.splice(idx,1)[0];DATA.flex[+el.value].heroes.push(item2);}
     else if(loc==="team"){var item3=DATA.teams[+holder.getAttribute("data-t")].cols[+holder.getAttribute("data-col")].picks.splice(idx,1)[0];DATA.teams[+holder.getAttribute("data-t")].cols[+el.value].picks.push(item3);}
     saveData("Herói movido");renderAll();return;
   }
   if(act==="catscore"&&holder){var _ri=+holder.getAttribute("data-idx");var _ci=+el.getAttribute("data-cat");var _rv=Math.max(0,Math.min(10,parseInt(el.value,10)||0));if(!Array.isArray(DATA.ranking[_ri].s))DATA.ranking[_ri].s=[0,0,0,0,0,0,0,0,0,0,0,0];DATA.ranking[_ri].s[_ci]=_rv;funcSelected=DATA.ranking[_ri].n;saveData();renderAll();return;}
-  if(act==="flextitle"){DATA.flex[+el.getAttribute("data-g")].title=el.value;saveData();return;}
   if(act==="combonote"){DATA.combos[+el.getAttribute("data-c")].note=el.value;saveData();return;}
   if(act==="teamname"){DATA.teams[activeTeam].name=el.value;saveData();renderTeams();return;}
   if(act==="teammeta"){DATA.teams[activeTeam].meta=el.value;saveData();return;}
@@ -2701,7 +2726,6 @@ document.addEventListener("input",function(e){
     }
     return;
   }
-  if(act==="flextitle"){DATA.flex[+el.getAttribute("data-g")].title=el.value;saveSilent();return;}
   if(act==="combonote"){DATA.combos[+el.getAttribute("data-c")].note=el.value;saveSilent();return;}
   if(act==="teamname"){DATA.teams[activeTeam].name=el.value;saveSilent();var tb=document.querySelector('[data-teamtab="'+activeTeam+'"]');if(tb)tb.textContent=el.value;return;}
   if(act==="teammeta"){DATA.teams[activeTeam].meta=el.value;saveSilent();return;}
@@ -2714,8 +2738,7 @@ document.addEventListener("input",function(e){
   if(act==="sandboxnote"){var b2=sandboxFind(el.getAttribute("data-id"));if(b2){b2.note=el.value;b2.updatedAt=Date.now();saveSilent();}return;}
 });
 // Add-new buttons
-document.getElementById("addFlexGroup").addEventListener("click",function(){DATA.flex.push({title:"Novo grupo",heroes:[]});saveData();renderAll();});
-document.getElementById("addCombo").addEventListener("click",function(){DATA.combos.push({heroes:[],note:""});saveData();renderAll();});
+document.getElementById("addCombo").addEventListener("click",function(){if(!editing)return;openHeroPicker({title:"Novo combo",sub:"Escolha o primeiro herói do combo — depois adicione o parceiro com + herói.",source:"full",onPick:function(name){DATA.combos.push({heroes:[H(name)],note:""});saveData("Combo criado com "+name);renderAll();}});});
 document.getElementById("addCounterCard").addEventListener("click",function(){openHeroPicker({title:"Novo herói com counters",sub:"Escolha o herói principal do card.",source:"full",onPick:function(name){if(DATA.counters.some(function(c){return norm(c.hero)===norm(name)})){toast(name+" já tem card de counters");return;}DATA.counters.push({hero:name,list:[]});saveData(name+" adicionado");renderAll();loadAutoCounters(false);}});});
 document.getElementById("addRankHero").addEventListener("click",function(){var el=document.createElement("span");el.setAttribute("data-loc","rank");openHeroPicker({title:"Avaliar herói",sub:"Ele entra na tabela com todas as notas em 0 — depois digite cada função (0–10) direto nas células; o total recalcula na hora.",source:"full",onPick:function(name){addTarget(el,name);}});});
 document.getElementById("addSATeam").addEventListener("click",function(){DATA.saTeams.push("Nova equipe");saveData();renderAll();});
@@ -3486,7 +3509,7 @@ function openHeroSheet(rawName){
   var flexHits=[];
   var _auto=autoFlexHeroes().filter(function(a){return norm(a.name)===norm(name);})[0];
   if(_auto)flexHits.push(_auto.label+" (automático)");
-  DATA.flex.forEach(function(g){ g.heroes.forEach(function(h){ if(norm(canon(h.n))===norm(name))flexHits.push(g.title+(h.t?" ("+(h.t==="B"?"Blind":"Flex")+")":"")); }); });
+  if(blindHeroes().some(function(h){return norm(canon(h.n))===norm(name);}))flexHits.push("Blind");
   var comboHits=[];
   DATA.combos.forEach(function(c,ci){ var has=c.heroes.some(function(h){return norm(canon(h.n))===norm(name);}); if(has){ var partners=c.heroes.filter(function(h){return norm(canon(h.n))!==norm(name);}).map(function(h){return h.n;}); comboHits.push("Combo "+(ci+1)+(partners.length?": com "+partners.join(", "):" (solo)")+(c.note?" — "+c.note:"")); } });
   if(flexHits.length||comboHits.length){
