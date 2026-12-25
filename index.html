@@ -1597,6 +1597,94 @@ body{background:radial-gradient(1100px 520px at 50% -180px,rgba(62,111,145,.28),
 @media(max-width:760px){.meta-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.meta-col{border-right:1px solid var(--line)}.meta-col:nth-child(even){border-right:0}.meta-col:nth-child(n+3){border-top:1px solid var(--line)}.meta-board-head{padding:18px 16px 12px}.meta-board-tools{padding:0 16px 12px}.meta-board-note{padding:0 16px 16px}}
 @media(max-width:520px){.meta-cols{grid-template-columns:minmax(0,1fr)}.meta-col{border-right:0}.meta-col:nth-child(n+2){border-top:1px solid var(--line)}.meta-col-head{min-height:0}.meta-hero-top{grid-template-columns:20px 52px minmax(0,1fr) auto}}
 
+
+/* ===== Equipes: dossiê de adversários (25/12/2026) ===== */
+.opp-toolbar{display:flex;gap:10px;align-items:stretch;justify-content:space-between;margin:0 0 14px;flex-wrap:wrap}
+.opp-list{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 420px;min-width:0}
+.opp-tab{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text);padding:9px 13px;border-radius:13px;cursor:pointer;text-align:left;min-width:0;max-width:100%}
+.opp-tab:hover{border-color:rgba(127,184,168,.55)}
+.opp-tab.active{background:linear-gradient(135deg,#315F7D,#4E8CA8);color:#fff;border-color:transparent}
+.opp-tab-name{display:block;font-weight:850;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+.opp-tab small{display:block;margin-top:3px;color:var(--muted);font-size:11px;white-space:nowrap}
+.opp-tab.active small{color:rgba(255,255,255,.78)}
+.opp-add{align-self:center;white-space:nowrap}
+.opp-empty{padding:22px}
+.opp-empty h3{margin:0 0 6px}.opp-empty p{color:var(--muted);margin:0 0 14px;line-height:1.55}
+.opp-panel{padding:0;overflow:hidden}
+.opp-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:20px 20px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.opp-head-main{flex:1 1 360px;min-width:0}
+.opp-eyebrow{font-size:11px;letter-spacing:.16em;font-weight:850;color:#7FB8A8;text-transform:uppercase}
+.opp-name{width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:#fff;font-family:"Sora",sans-serif;font-weight:850;font-size:clamp(21px,3vw,30px);line-height:1.1}
+.opp-name:focus{outline:none;border-color:#7FB8A8;box-shadow:0 0 0 3px rgba(127,184,168,.18)}
+.opp-title{margin:6px 0 0;font-size:clamp(24px,3vw,32px);line-height:1.1;overflow-wrap:anywhere}
+.opp-summary{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.opp-summary span{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:999px;padding:5px 9px;color:var(--muted);font-size:12px;font-weight:700}
+.opp-delete{color:#E2A3A3;border-color:rgba(226,163,163,.4);white-space:nowrap}
+.opp-delete:hover{background:rgba(226,163,163,.12);border-color:#E2A3A3}
+.opp-section{padding:18px 20px 20px;border-bottom:1px solid var(--line)}
+.opp-section:last-child{border-bottom:0}
+.opp-section-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:13px}
+.opp-section-head h3{margin:0;font-size:18px;color:#F2F7FA}
+.opp-section-head p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.45;max-width:760px}
+.opp-positions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:15px;overflow:hidden;background:rgba(255,255,255,.012)}
+.opp-col{min-width:0;padding:13px 11px;border-right:1px solid var(--line)}
+.opp-col:last-child{border-right:0}
+.opp-col.bans{background:rgba(206,154,154,.045)}
+.opp-col-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:34px;margin-bottom:9px}
+.opp-col-head h4{margin:0;color:#D7E6EF;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;line-height:1.25;overflow-wrap:anywhere}
+.opp-col.bans h4{color:#E4BBBB}
+.opp-count{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--muted);font-size:11px;font-weight:800}
+.opp-pick{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-height:48px;box-sizing:border-box;padding:5px 0;border-bottom:1px solid rgba(148,184,201,.1);min-width:0;cursor:pointer}
+.opp-pick:last-of-type{border-bottom:0}
+.opp-pick .face{flex:0 0 auto;width:36px;height:25px}
+.opp-pick .xbtn,.opp-pick .info-btn{width:20px;height:20px;min-height:20px;padding:0;font-size:11px;line-height:1}
+.opp-pick .pname{min-width:0;flex:1 1 auto;font-size:12.5px;line-height:1.12;overflow-wrap:anywhere;white-space:normal}
+.opp-pick .pname b{color:#E2A3A3}
+.opp-pick .xbtn{flex:0 0 auto}
+.opp-none{color:var(--muted);font-size:12.5px;line-height:1.4;padding:8px 0 10px}
+.opp-col .addbtn{width:100%;box-sizing:border-box;margin-top:9px;padding:8px 6px;font-size:12.5px}
+.opp-notes{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr);gap:14px}
+.opp-note-box,.opp-link-box{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);padding:14px;min-width:0}
+.opp-note-box label,.opp-link-box label{display:block;font-weight:850;color:#EAF2F7;margin-bottom:8px}
+.opp-note-box textarea{width:100%;box-sizing:border-box;min-height:132px;resize:vertical;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:14px;line-height:1.55}
+.opp-link-box input{width:100%;box-sizing:border-box;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:13.5px}
+.opp-note-box textarea:focus,.opp-link-box input:focus{outline:none;border-color:#7FB8A8;box-shadow:0 0 0 3px rgba(127,184,168,.16)}
+.opp-note-text{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);line-height:1.6;min-height:132px}
+.opp-link-box p{color:var(--muted);font-size:12.5px;line-height:1.5;margin:9px 0 0;overflow-wrap:anywhere}
+.opp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.opp-kpi{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);padding:13px;min-width:0}
+.opp-kpi h4{margin:0 0 8px;color:#EAF2F7}.opp-kpi textarea{width:100%;box-sizing:border-box;min-height:86px;resize:vertical}
+.opp-paste{border:2px dashed rgba(127,184,168,.45);border-radius:15px;background:rgba(127,184,168,.05);padding:18px;text-align:center;color:var(--muted);outline:none;cursor:text;margin-bottom:12px}
+.opp-paste:focus,.opp-paste.drag{border-color:#7FB8A8;color:var(--text);background:rgba(127,184,168,.11)}
+.opp-paste b{color:#fff;font-size:15px}.opp-paste p{margin:5px 0 0;font-size:13px;line-height:1.45}
+.opp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.opp-prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opp-print{display:flex;flex-direction:column;background:#141F2A;border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}
+.opp-print-media{background:#0B1118;min-height:230px;display:grid;place-items:center;position:relative;min-width:0}
+.opp-print-media img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;cursor:zoom-in}
+.opp-print-media.expanded img{max-height:none;cursor:zoom-out}
+.opp-print-empty{color:var(--muted);text-align:center;padding:32px 18px;font-size:13.5px;line-height:1.55}
+.opp-print-side{padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.opp-print-title{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-family:"Sora",sans-serif;font-weight:800;font-size:15px}
+.opp-print-note{width:100%;box-sizing:border-box;min-height:104px;resize:vertical;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font:inherit;font-size:13.5px;line-height:1.5}
+.opp-print-title:focus,.opp-print-note:focus{outline:none;border-color:#7FB8A8;box-shadow:0 0 0 3px rgba(127,184,168,.16)}
+.opp-print-side h4{margin:0;color:#fff;font-size:16px;overflow-wrap:anywhere}
+.opp-print-note-text{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);line-height:1.55;min-height:44px}
+.opp-print-meta{color:var(--muted);font-size:11.5px;margin:0}
+.opp-print-actions{display:flex;gap:7px;flex-wrap:wrap}
+.opp-print-actions .meta-btn{padding:7px 10px;font-size:12px}
+.opp-print-actions .danger{color:#E2A3A3;border-color:rgba(226,163,163,.4)}
+.opp-usage{color:var(--muted);font-size:12.5px;line-height:1.5;margin:12px 0 0}
+.scout-details{margin-top:16px;padding:0;overflow:hidden}
+.scout-details>summary{cursor:pointer;padding:16px 18px;font-weight:850;color:#EAF2F7;list-style-position:outside}
+.scout-details>summary:hover{color:#A9D8CA}
+.scout-details .scout-card{margin:0;border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+@media(max-width:1180px){.opp-positions{grid-template-columns:repeat(3,minmax(0,1fr))}.opp-col:nth-child(3n){border-right:0}.opp-col:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:900px){.opp-prints{grid-template-columns:minmax(0,1fr)}.opp-notes{grid-template-columns:minmax(0,1fr)}.opp-print-media{min-height:190px}}
+@media(max-width:700px){.opp-positions{grid-template-columns:repeat(2,minmax(0,1fr))}.opp-col{border-right:1px solid var(--line)}.opp-col:nth-child(even){border-right:0}.opp-col:nth-child(n+3){border-top:1px solid var(--line)}.opp-head,.opp-section{padding-left:15px;padding-right:15px}.opp-toolbar{align-items:stretch}.opp-add{width:100%}.opp-tab{flex:1 1 150px}.opp-tab-name{max-width:none}}
+@media(max-width:430px){.opp-pick{min-height:52px}.opp-col{padding:11px 9px}.opp-pick{gap:5px}.opp-pick .face{width:30px;height:22px}.opp-pick .pname{font-size:12px}.opp-pick .xbtn,.opp-pick .info-btn{width:18px;height:18px;min-height:18px;font-size:10px}.opp-paste{padding:14px 11px}.opp-print-media{min-height:150px}.opp-name{font-size:21px}}
+@media(max-width:360px){.opp-positions{grid-template-columns:minmax(0,1fr)}.opp-col{border-right:0}.opp-col:nth-child(n+2){border-top:1px solid var(--line)}}
+
 </style>
 </head>
 <body>
@@ -1664,10 +1752,18 @@ body{background:radial-gradient(1100px 520px at 50% -180px,rgba(62,111,145,.28),
   </section>
 
   <section id="equipes" class="tab-section" data-tab="equipes">
-    <div class="sec-head"><div><h2>Equipes — Scouting</h2><p>Picks por função de cada equipe analisada. O <b style="color:var(--red)">!</b> marca destaque. Cadastre equipes, picks e notas direto aqui — salva na hora.</p></div></div>
+    <div class="sec-head"><div><h2>Equipes — Adversários</h2><p>Dossiê de cada time adversário: picks por posição, bans, anotações livres e prints das partidas, tudo organizado e sincronizado.</p></div></div>
+    <div class="opp-toolbar">
+      <div class="opp-list" id="teamTabs" aria-label="Lista de adversários"></div>
+      <button class="meta-btn opp-add ed" id="addTeamBtn" type="button">+ Novo adversário</button>
+    </div>
+    <div id="teamsWrap"></div>
+    <input id="oppFile" type="file" accept="image/*" multiple style="display:none">
+    <details class="card scout-details">
+      <summary>⚡ Importar picks do OpenDota (opcional)</summary>
         <div class="card scout-card" id="scoutPanel">
-      <h3>⚡ Scouting rápido — OpenDota</h3>
-      <p style="color:var(--muted);font-size:13.5px;margin:0">Busque um jogador pelo nome ou pelo <b>account_id</b>, veja os heróis mais jogados dele e importe os principais para uma equipe — sem apagar nada do que já existe. Também dá para puxar uma <b>equipe inteira</b> pelo <b>team_id</b> do OpenDota. Perfis sem partidas públicas ou com dados não expostos voltam vazios — o site avisa em vez de inventar.</p>
+      <h3>Importar heróis para o dossiê</h3>
+      <p style="color:var(--muted);font-size:13.5px;margin:0">Busque um jogador pelo nome ou pelo <b>account_id</b>, veja os heróis mais jogados dele e importe os principais para um adversário — sem apagar nada do que já existe. Também dá para puxar um <b>time inteiro</b> pelo <b>team_id</b> do OpenDota. Perfis sem partidas públicas ou com dados não expostos voltam vazios — o site avisa em vez de inventar.</p>
       <div class="scout-row">
         <input id="scoutQuery" type="search" placeholder="Buscar jogador pelo nome (ex.: Yatoro, Dendi…)" aria-label="Buscar jogador pelo nome">
         <button class="scout-btn primary" id="scoutSearchBtn" type="button">Buscar por nome</button>
@@ -1679,27 +1775,25 @@ body{background:radial-gradient(1100px 520px at 50% -180px,rgba(62,111,145,.28),
       <div class="scout-row">
         <input id="scoutTeamId" type="text" inputmode="numeric" placeholder="team_id de uma equipe no OpenDota (ex.: 1838315 = Team Secret)" aria-label="Team ID da equipe">
         <button class="scout-btn" id="scoutTeamBtn" type="button">Buscar equipe</button>
-        <button class="scout-btn primary" id="scoutCreateTeam" type="button" style="display:none">+ Criar equipe no scouting com estes heróis</button>
+        <button class="scout-btn primary" id="scoutCreateTeam" type="button" style="display:none">+ Criar adversário com estes heróis</button>
       </div>
       <p class="scout-status" id="scoutStatus">Nenhuma busca ainda — os resultados aparecem aqui.</p>
       <div id="scoutResults"></div>
       <div id="scoutHeroes"></div>
       <div class="scout-row" style="border-top:1px dashed var(--line);padding-top:12px;margin-top:12px">
-        <input id="scoutPlayerName" type="text" placeholder="Nome do jogador/equipe carregado" aria-label="Nome para salvar como player" style="flex:1 1 160px">
-        <select id="scoutTargetTeam" aria-label="Equipe de destino"></select>
+        <input id="scoutPlayerName" type="text" placeholder="Nome do jogador/time carregado" aria-label="Nome para salvar como player" style="flex:1 1 160px">
+        <select id="scoutTargetTeam" aria-label="Adversário de destino"></select>
         <select id="scoutTargetCol" aria-label="Função de destino">
           <option value="0">Carry</option><option value="1">Mid</option><option value="2">Offlane</option><option value="3">Soft Support</option><option value="4">Hard Support</option>
         </select>
         <select id="scoutTopN" aria-label="Quantos heróis importar">
           <option value="5">Top 5</option><option value="8">Top 8</option><option value="10">Top 10</option>
         </select>
-        <button class="scout-btn primary" id="scoutImportBtn" type="button">⬇ Importar para a equipe</button>
+        <button class="scout-btn primary" id="scoutImportBtn" type="button">⬇ Importar para o adversário</button>
       </div>
       <p style="color:var(--muted);font-size:12.5px;margin:0">Fonte: API pública do OpenDota (<code>api.opendota.com</code>) — busca, perfil, heróis do jogador e dados da equipe. Importar só <b>adiciona</b> heróis que ainda não estão na coluna escolhida.</p>
     </div>
-    <div class="team-tabs" id="teamTabs"></div>
-    <div id="teamsWrap"></div>
-    <button class="addbtn ed" id="addTeamBtn" type="button" style="max-width:320px">+ Nova equipe</button>
+    </details>
   </section>
 
   <section id="counters" class="tab-section" data-tab="counters">
@@ -2104,7 +2198,95 @@ function normalizeBlindList(d){
   return d;
 }
 function blindHeroes(){normalizeBlindList(DATA);return DATA.flex[0].heroes;}
-function migrateTierNames(d){if(!d||!Array.isArray(d.pool))return d;normalizeBlindList(d);d.pool.forEach(function(t){if(t.id==="Polir")t.id="Treinar";if(t.label)t.label=String(t.label).replace(/Polir/g,"Treinar");});if(!Array.isArray(d.players))d.players=clone(DEFAULT_DATA.players);if(Array.isArray(d.combos))d.combos=d.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});if(!Array.isArray(d.sandbox))d.sandbox=[];d.sandbox=d.sandbox.filter(function(b){return b&&typeof b==="object";}).map(function(b,i){return {id:String(b.id||("sb-"+i+"-"+Date.now())),title:String(b.title||""),note:String(b.note||""),image:(typeof b.image==="string"&&b.image.indexOf("data:image/")===0)?b.image:"",createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};});return d;}
+
+// Equipes virou dossiê de adversários (25/12/2026, pedido do Victor,
+// no espírito da planilha antiga, só que organizado): picks por
+// posição + Bans no topo, anotações livres e prints de partidas em
+// blocos. Os dados antigos de DATA.teams são preservados: nome,
+// cols/picks por função, meta, link e kpis continuam; bans e blocks
+// são campos novos dentro de cada adversário. Payload antigo, sem
+// bans/blocks, não apaga o que já existe neste aparelho.
+var OPPONENT_ROLES=["Carry","Mid","Offlane","Soft Support","Hard Support"];
+function normalizeHeroEntries(list){
+  if(!Array.isArray(list))return [];
+  return list.filter(function(h){return h&&(typeof h==="string"||h.n);}).map(function(h){
+    if(typeof h==="string")return {n:canon(h)};
+    var out={n:canon(h.n)};if(h.hot)out.hot=1;return out;
+  });
+}
+function normalizeOpponentBlocks(blocks){
+  if(!Array.isArray(blocks))return [];
+  return blocks.filter(function(b){return b&&typeof b==="object";}).map(function(b,i){
+    var out={id:String(b.id||("opp-"+i+"-"+Date.now())),title:String(b.title||""),note:String(b.note||""),
+      image:(typeof b.image==="string"&&b.image.indexOf("data:image/")===0)?b.image:"",
+      createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};
+    if(b.expanded)out.expanded=true;
+    return out;
+  });
+}
+function opponentRoleKey(role){
+  var r=norm(String(role||"")).trim();
+  if(r==="carry"||r==="hc"||r==="hard carry"||r==="pos 1"||r==="posição 1")return "Carry";
+  if(r==="mid"||r==="midlane"||r==="pos 2"||r==="posição 2")return "Mid";
+  if(r==="offlane"||r==="off"||r==="offlaner"||r==="pos 3"||r==="posição 3")return "Offlane";
+  if(r==="soft support"||r==="sup 4"||r==="suporte 4"||r==="support"||r==="pos 4"||r==="posição 4")return "Soft Support";
+  if(r==="hard support"||r==="sup 5"||r==="suporte 5"||r==="pos 5"||r==="posição 5")return "Hard Support";
+  return "";
+}
+function normalizeOpponentData(d){
+  if(!d||typeof d!=="object")return d;
+  if(!Array.isArray(d.teams))d.teams=[];
+  var seenIds={};
+  d.teams=d.teams.filter(function(t){return t&&typeof t==="object";}).map(function(t,ti){
+    var id=String(t.id||("team-"+ti+"-"+Date.now()));
+    if(seenIds[id])id=id+"-"+ti;
+    seenIds[id]=true;t.id=id;
+    t.name=String(t.name||"Novo adversário");
+    var byRole={},extra=[];
+    (Array.isArray(t.cols)?t.cols:[]).forEach(function(col){
+      if(!col||typeof col!=="object")return;
+      var picks=normalizeHeroEntries(col.picks);
+      var role=opponentRoleKey(col.role);
+      if(role){
+        if(byRole[role])byRole[role].picks=byRole[role].picks.concat(picks);
+        else byRole[role]={role:role,picks:picks};
+      }else{
+        extra.push({role:String(col.role||"Outra lista"),picks:picks});
+      }
+    });
+    t.cols=OPPONENT_ROLES.map(function(role){return byRole[role]||{role:role,picks:[]};}).concat(extra);
+    t.bans=normalizeHeroEntries(t.bans);
+    t.blocks=normalizeOpponentBlocks(t.blocks);
+    t.meta=String(t.meta||"");t.link=String(t.link||"");
+    t.kpis=(Array.isArray(t.kpis)?t.kpis:[]).filter(function(k){return k&&typeof k==="object";}).map(function(k){
+      return {title:String(k.title||"Informação salva"),text:String(k.text||"")};
+    });
+    return t;
+  });
+  return d;
+}
+function preserveOpponentData(incoming,local){
+  if(!incoming||typeof incoming!=="object")return incoming;
+  var localTeams=(local&&Array.isArray(local.teams))?local.teams:[];
+  if(!Array.isArray(incoming.teams)){
+    if(localTeams.length)incoming.teams=clone(localTeams);
+    return incoming;
+  }
+  incoming.teams.forEach(function(t){
+    if(!t||typeof t!=="object")return;
+    var match=null;
+    localTeams.forEach(function(lt){
+      if(match||!lt)return;
+      if(t.id&&lt.id&&String(t.id)===String(lt.id))match=lt;
+      else if(norm(t.name||"")&&norm(t.name||"")===norm(lt.name||""))match=lt;
+    });
+    if(!match)return;
+    if(!Array.isArray(t.blocks)&&Array.isArray(match.blocks))t.blocks=clone(match.blocks);
+    if(!Array.isArray(t.bans)&&Array.isArray(match.bans))t.bans=clone(match.bans);
+  });
+  return incoming;
+}
+function migrateTierNames(d){if(!d||!Array.isArray(d.pool))return d;normalizeBlindList(d);normalizeOpponentData(d);d.pool.forEach(function(t){if(t.id==="Polir")t.id="Treinar";if(t.label)t.label=String(t.label).replace(/Polir/g,"Treinar");});if(!Array.isArray(d.players))d.players=clone(DEFAULT_DATA.players);if(Array.isArray(d.combos))d.combos=d.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});if(!Array.isArray(d.sandbox))d.sandbox=[];d.sandbox=d.sandbox.filter(function(b){return b&&typeof b==="object";}).map(function(b,i){return {id:String(b.id||("sb-"+i+"-"+Date.now())),title:String(b.title||""),note:String(b.note||""),image:(typeof b.image==="string"&&b.image.indexOf("data:image/")===0)?b.image:"",createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};});return d;}
 var DATA=clone(DEFAULT_DATA);
 try{
   var savedRaw=localStorage.getItem(LS_KEY);
@@ -2150,13 +2332,13 @@ function markSaved(){
   el.classList.remove("saved-flash");void el.offsetWidth;el.classList.add("saved-flash");
 }
 function pruneEmptyCombos(){if(Array.isArray(DATA.combos))DATA.combos=DATA.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});}
-function saveData(msg){pruneEmptyCombos();normalizeBlindList(DATA);
+function saveData(msg){pruneEmptyCombos();normalizeBlindList(DATA);normalizeOpponentData(DATA);
   try{localStorage.setItem(LS_KEY,JSON.stringify(DATA));}catch(e){}
   markSaved();
   if(msg)toast(msg);
 }
 function saveSilent(){ // digitação: grava na hora, sem toast e sem re-render (não perde o foco)
-  pruneEmptyCombos();normalizeBlindList(DATA);
+  pruneEmptyCombos();normalizeBlindList(DATA);normalizeOpponentData(DATA);
   try{localStorage.setItem(LS_KEY,JSON.stringify(DATA));}catch(e){}
   markSaved();buildIndexes();
 }
@@ -2329,50 +2511,213 @@ function renderPool(){
   });
   cw.innerHTML=ch;
 }
-// ============ Render: Teams ============
+// ============ Render: Equipes / dossiê de adversários ============
 var activeTeam=0;
+var opponentActiveBlockId="";
+function opponentPickCount(t){
+  return (t.cols||[]).reduce(function(a,col){return a+((col.picks||[]).length);},0);
+}
+function opponentBlocks(t){if(!Array.isArray(t.blocks))t.blocks=[];return t.blocks;}
+function opponentImageChars(){
+  return (DATA.teams||[]).reduce(function(total,t){
+    return total+opponentBlocks(t).reduce(function(a,b){return a+(b.image?b.image.length:0);},0);
+  },0);
+}
+function totalImageChars(){return sandboxImageChars()+opponentImageChars();}
+function opponentUsageText(t){
+  var prints=opponentBlocks(t).filter(function(b){return !!b.image;}).length;
+  return prints+" print(s) neste adversário • imagens dos adversários ~"+Math.round(opponentImageChars()/1024)+" KB • total de imagens do site ~"+Math.round(totalImageChars()/1024)+" KB de "+Math.round(SANDBOX_MAX_TOTAL_CHARS/1024)+" KB do limite seguro de sincronização.";
+}
+function opponentPickHTML(p,ti,loc,colIdx,pi){
+  var isBan=loc==="teamban";
+  var html='<span class="pick opp-pick" data-hero="'+esc(norm(canon(p.n)))+'" data-loc="'+loc+'" data-t="'+ti+'"'
+    +(isBan?'':' data-col="'+colIdx+'"')+' data-idx="'+pi+'" title="Clique para trocar ou remover">'
+    +faceHTML(p.n,"sm")+'<span class="pname" title="'+esc(canon(p.n))+'">'+esc(canon(p.n))+(p.hot?' <b title="Destaque">!</b>':"")+'</span>';
+  if(!isBan)html+='<button type="button" class="xbtn ed" data-act="hot" title="Alternar destaque !" style="background:var(--amber-soft);color:var(--amber)">!</button>';
+  html+='<button type="button" class="xbtn ed" data-act="del" title="Remover '+esc(canon(p.n))+'">✕</button></span>';
+  return html;
+}
 function renderTeams(){
+  normalizeOpponentData(DATA);
+  if(activeTeam>=DATA.teams.length)activeTeam=Math.max(0,DATA.teams.length-1);
   var tabs=document.getElementById("teamTabs");var th="";
-  DATA.teams.forEach(function(t,ti){th+='<button type="button" class="team-tab'+(ti===activeTeam?" active":"")+'" data-teamtab="'+ti+'">'+esc(t.name)+'</button>';});
-  tabs.innerHTML=th;
-  tabs.querySelectorAll("[data-teamtab]").forEach(function(b){b.addEventListener("click",function(){activeTeam=parseInt(b.getAttribute("data-teamtab"),10);renderTeams();applyUnavailable();});});
-  if(activeTeam>=DATA.teams.length)activeTeam=0;
-  var wrap=document.getElementById("teamsWrap");var t=DATA.teams[activeTeam];
+  DATA.teams.forEach(function(t,ti){
+    th+='<button type="button" class="opp-tab'+(ti===activeTeam?" active":"")+'" data-teamtab="'+ti+'">'
+      +'<span class="opp-tab-name">'+esc(t.name)+'</span><small>'+opponentPickCount(t)+' picks • '+(t.bans||[]).length+' bans • '+opponentBlocks(t).length+' prints</small></button>';
+  });
+  if(tabs){
+    tabs.innerHTML=th;
+    tabs.querySelectorAll("[data-teamtab]").forEach(function(b){
+      b.addEventListener("click",function(){activeTeam=parseInt(b.getAttribute("data-teamtab"),10);opponentActiveBlockId="";renderTeams();applyUnavailable();});
+    });
+  }
+  var wrap=document.getElementById("teamsWrap");if(!wrap)return;
+  var t=DATA.teams[activeTeam];
   if(!t){
-    wrap.innerHTML='<div class="card" style="text-align:left"><h3 style="margin-bottom:6px">Nenhuma equipe cadastrada</h3><p style="color:var(--muted);font-size:14px;margin:0">O scouting do campeonato anterior foi limpo. Quando um novo campeonato começar, use <strong>+ Nova equipe</strong> logo abaixo para cadastrar nome, picks por função e notas/bans do zero — tudo editável direto, salvando na hora.</p></div>';
+    wrap.innerHTML='<div class="card opp-empty"><h3>Nenhum adversário cadastrado</h3>'
+      +'<p>Crie o primeiro dossiê para registrar os picks por posição, os bans, as anotações e os prints das partidas deles.</p>'
+      +'<button type="button" class="meta-btn ed" data-act="opp-add-team">+ Novo adversário</button></div>';
     return;
   }
-  var ti=activeTeam;var html='<div class="team-panel active">';
-  if(editing){html+='<div style="display:flex;gap:8px;align-items:start"><input class="nameedit" data-act="teamname" value="'+esc(t.name)+'" aria-label="Nome da equipe" placeholder="Nome da equipe"><button type="button" class="xbtn ed" data-act="delteam" title="Excluir esta equipe" style="margin-top:4px">✕</button></div>';}
-  html+='<div class="team-grid">';
+  var ti=activeTeam;
+  var html='<article class="card opp-panel active">';
+  html+='<div class="opp-head"><div class="opp-head-main"><div class="opp-eyebrow">Dossiê do adversário</div>';
+  if(editing)html+='<input class="opp-name" data-act="teamname" value="'+esc(t.name)+'" aria-label="Nome do adversário" placeholder="Nome do adversário">';
+  else html+='<h3 class="opp-title">'+esc(t.name)+'</h3>';
+  html+='<div class="opp-summary"><span>'+opponentPickCount(t)+' picks registrados</span><span>'+(t.bans||[]).length+' bans</span><span>'+opponentBlocks(t).length+' blocos de print</span></div></div>';
+  html+='<button type="button" class="meta-btn opp-delete ed" data-act="delteam" title="Excluir este adversário">Excluir adversário</button></div>';
+
+  html+='<section class="opp-section"><div class="opp-section-head"><div><h3>Picks por posição e bans</h3>'
+    +'<p>Igual à planilha, só que limpo: heróis que eles costumam jogar em cada função e os bans contra eles. O <b style="color:#E2A3A3">!</b> marca destaque. Clique num herói para trocar ou remover.</p></div></div>';
+  html+='<div class="opp-positions">';
   t.cols.forEach(function(col,ci){
-    html+='<div class="team-col"><h4>'+esc(col.role)+'</h4>';
-    col.picks.forEach(function(p,pi){
-      html+='<span class="pick" data-hero="'+esc(norm(canon(p.n)))+'" data-loc="team" data-t="'+ti+'" data-col="'+ci+'" data-idx="'+pi+'">'+faceHTML(p.n,"sm")+'<span class="pname">'+esc(p.n)+(p.hot?' <b>!</b>':"")+'</span>'
-      +'<button type="button" class="xbtn ed" data-act="hot" title="Alternar destaque !" style="background:var(--amber-soft);color:var(--amber)">!</button>'
-      +'<button type="button" class="xbtn ed" data-act="del" title="Remover">✕</button>'
-      +'</span>';
-    });
-    html+='<button type="button" class="addbtn ed" data-act="add" data-loc="team" data-t="'+ti+'" data-col="'+ci+'">+ Adicionar pick</button></div>';
+    html+='<div class="opp-col"><div class="opp-col-head"><h4>'+esc(col.role)+'</h4><span class="opp-count">'+col.picks.length+'</span></div>';
+    if(!col.picks.length)html+='<div class="opp-none">Nenhum herói ainda.</div>';
+    col.picks.forEach(function(p,pi){html+=opponentPickHTML(p,ti,"team",ci,pi);});
+    html+='<button type="button" class="addbtn ed" data-act="add" data-loc="team" data-t="'+ti+'" data-col="'+ci+'">+ herói</button></div>';
   });
-  html+='</div>';
+  html+='<div class="opp-col bans"><div class="opp-col-head"><h4>Bans</h4><span class="opp-count">'+t.bans.length+'</span></div>';
+  if(!t.bans.length)html+='<div class="opp-none">Nenhum ban registrado.</div>';
+  t.bans.forEach(function(p,pi){html+=opponentPickHTML(p,ti,"teamban",-1,pi);});
+  html+='<button type="button" class="addbtn ed" data-act="add" data-loc="teamban" data-t="'+ti+'">+ ban</button></div>';
+  html+='</div></section>';
+
+  html+='<section class="opp-section"><div class="opp-section-head"><div><h3>Anotações livres</h3>'
+    +'<p>Estilo de jogo, jogadores, calls, o que banir, o que punir e qualquer coisa que ajude no próximo confronto.</p></div></div>';
+  html+='<div class="opp-notes"><div class="opp-note-box"><label for="oppNotes">Anotações do adversário</label>';
+  if(editing)html+='<textarea id="oppNotes" data-act="teammeta" placeholder="Ex.: jogam muito em volta do mid, wardam cedo no triângulo, banir o herói conforto do carry, forçar briga antes do timing deles...">'+esc(t.meta||"")+'</textarea>';
+  else html+='<div class="opp-note-text">'+esc(t.meta||"Sem anotações ainda.")+'</div>';
+  html+='</div><div class="opp-link-box"><label for="oppLink">Link de referência</label>';
+  if(editing)html+='<input id="oppLink" data-act="teamlink" value="'+esc(t.link||"")+'" placeholder="Dotabuff, OpenDota ou outro link (opcional)">';
+  if(t.link)html+='<p><a href="'+esc(t.link)+'" target="_blank" rel="noopener">Abrir referência de '+esc(t.name)+' ↗</a></p>';
+  else if(!editing)html+='<p>Nenhum link salvo.</p>';
+  else html+='<p>Opcional. Fica salvo junto com o dossiê e sincroniza para todo mundo.</p>';
+  html+='</div></div>';
   if(t.kpis&&t.kpis.length){
-    html+='<div class="kpi-row">';
+    html+='<div class="opp-kpis">';
     t.kpis.forEach(function(k,ki){
-      html+='<div class="kpi"><h4>'+esc(k.title)+'</h4>';
-      if(editing){html+='<textarea class="txtedit" data-act="kpi" data-k="'+ki+'" style="margin:0">'+esc(k.text)+'</textarea>';}
-      else{html+="<strong>"+esc(k.text.split("\n")[0])+"</strong>"+(k.text.indexOf("\n")>-1?"<br>"+esc(k.text.split("\n").slice(1).join("\n")):"");}
+      html+='<div class="opp-kpi"><h4>'+esc(k.title)+'</h4>';
+      if(editing)html+='<textarea class="txtedit" data-act="kpi" data-k="'+ki+'" aria-label="'+esc(k.title)+'">'+esc(k.text)+'</textarea>';
+      else html+='<div class="opp-note-text" style="min-height:0">'+esc(k.text)+'</div>';
       html+='</div>';
     });
     html+='</div>';
   }
+  html+='</section>';
+
+  html+='<section class="opp-section"><div class="opp-section-head"><div><h3>Prints das partidas</h3>'
+    +'<p>Cole prints do OpenDota, Dotabuff ou do draft com <strong>Ctrl+V</strong>, arraste a imagem ou escolha o arquivo. Cada bloco tem título e anotação, como jogo 1, jogo 2 e o que observar neles.</p></div></div>';
   if(editing){
-    html+='<div class="meta-box"><strong>Notas da equipe</strong><textarea class="txtedit" data-act="teammeta">'+esc(t.meta||"")+'</textarea><input class="nameedit" data-act="teamlink" style="margin-top:8px" value="'+esc(t.link||"")+'" placeholder="Link (Dotabuff) — opcional"></div>';
-  }else if(t.meta||t.link){
-    html+='<div class="meta-box">'+esc(t.meta||"")+(t.link?'<br><a href="'+esc(t.link)+'" target="_blank" rel="noopener">Dotabuff — '+esc(t.name)+' ↗</a>':"")+'</div>';
+    html+='<div class="opp-paste" id="oppPaste" tabindex="0" role="button" aria-label="Área para colar print de partida deste adversário">'
+      +'<b>Clique aqui e aperte Ctrl+V para colar um print</b><p>Também dá para arrastar a imagem para esta área. O print entra neste adversário e sincroniza pelo Firebase.</p></div>';
+    html+='<div class="opp-actions"><button type="button" class="meta-btn" data-act="opp-add-block">+ Novo bloco de print</button>'
+      +'<button type="button" class="meta-btn" data-act="opp-pick-image">🖼 Escolher imagem</button></div>';
   }
-  html+='</div>';
+  if(!opponentBlocks(t).length){
+    html+='<div class="card opp-empty"><h3>Nenhum print ainda</h3><p>Cole o print de uma partida deles para deixar picks, bans, KDA e ordem de draft registrados aqui.</p></div>';
+  }else{
+    html+='<div class="opp-prints">';
+    opponentBlocks(t).forEach(function(b){
+      var when=b.updatedAt?new Date(b.updatedAt).toLocaleString("pt-BR"):"";
+      html+='<article class="opp-print" data-opp-block-id="'+esc(b.id)+'">';
+      html+='<div class="opp-print-media'+(b.expanded?" expanded":"")+'">';
+      if(b.image)html+='<img src="'+b.image+'" alt="Print de partida de '+esc(t.name)+'" title="Clique para ampliar/reduzir" data-act="opp-expand" data-id="'+esc(b.id)+'">';
+      else html+='<div class="opp-print-empty">Sem imagem neste bloco.<br>Clique neste bloco e aperte <strong>Ctrl+V</strong> para colar um print aqui.</div>';
+      html+='</div><div class="opp-print-side">';
+      if(editing){
+        html+='<input class="opp-print-title" data-act="oppblocktitle" data-id="'+esc(b.id)+'" value="'+esc(b.title||"")+'" placeholder="Título, ex.: Jogo 1 contra eles" aria-label="Título do print">';
+        html+='<textarea class="opp-print-note" data-act="oppblocknote" data-id="'+esc(b.id)+'" placeholder="Anotação do print: picks, bans, ordem do draft, KDA, o que eles fizeram e o que a gente aprendeu." aria-label="Anotação do print">'+esc(b.note||"")+'</textarea>';
+      }else{
+        html+='<h4>'+esc(b.title||"Print da partida")+'</h4>';
+        html+='<div class="opp-print-note-text">'+esc(b.note||"Sem anotação neste print.")+'</div>';
+      }
+      html+='<p class="opp-print-meta">'+(when?"Atualizado em "+esc(when):"")+'</p>';
+      html+='<div class="opp-print-actions ed ed-flex">';
+      html+='<button type="button" class="meta-btn" data-act="opp-paste-here" data-id="'+esc(b.id)+'">Colar imagem aqui</button>';
+      html+='<button type="button" class="meta-btn" data-act="opp-pick-image" data-id="'+esc(b.id)+'">Escolher imagem</button>';
+      if(b.image)html+='<button type="button" class="meta-btn" data-act="opp-remove-image" data-id="'+esc(b.id)+'">Remover imagem</button>';
+      html+='<button type="button" class="meta-btn danger" data-act="opp-delete-block" data-id="'+esc(b.id)+'">Excluir bloco</button>';
+      html+='</div></div></article>';
+    });
+    html+='</div>';
+  }
+  html+='<p class="opp-usage">'+esc(opponentUsageText(t))+'</p>';
+  html+='</section></article>';
   wrap.innerHTML=html;
+}
+function opponentFindBlock(id){
+  var t=DATA.teams[activeTeam];if(!t)return null;
+  var found=null;opponentBlocks(t).forEach(function(b){if(b.id===id)found=b;});return found;
+}
+function opponentNewBlock(image){
+  var t=DATA.teams[activeTeam];if(!t)return null;
+  var b={id:"opp-"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),title:"",note:"",image:image||"",createdAt:Date.now(),updatedAt:Date.now()};
+  opponentBlocks(t).unshift(b);opponentActiveBlockId=b.id;return b;
+}
+function opponentAddImageFiles(files,targetId){
+  var t=DATA.teams[activeTeam];if(!t)return Promise.resolve(false);
+  var list=Array.prototype.slice.call(files||[]).filter(function(f){return f&&/^image\//.test(f.type||"");});
+  if(!list.length)return Promise.resolve(false);
+  var chain=Promise.resolve();var added=0;var firstTarget=targetId||opponentActiveBlockId;
+  list.forEach(function(file,idx){
+    chain=chain.then(function(){return sandboxCompressImage(file);}).then(function(dataUrl){
+      var target=(idx===0&&firstTarget)?opponentFindBlock(firstTarget):null;
+      var replacing=target&&target.image?target.image.length:0;
+      if(totalImageChars()-replacing+dataUrl.length>SANDBOX_MAX_TOTAL_CHARS){
+        toast("Limite seguro de imagens atingido — apague um print antigo para colar outro");
+        return;
+      }
+      if(target){target.image=dataUrl;target.updatedAt=Date.now();opponentActiveBlockId=target.id;}
+      else opponentNewBlock(dataUrl);
+      added++;
+    }).catch(function(err){toast("Não consegui colar a imagem: "+(err&&err.message?err.message:"erro desconhecido"));});
+  });
+  return chain.then(function(){
+    if(added){saveData(added>1?added+" prints colados no adversário":"Print colado no adversário");renderAll();}
+    return added>0;
+  });
+}
+var opponentFileTargetId="";
+function initOpponentImages(){
+  var file=document.getElementById("oppFile");
+  if(file)file.addEventListener("change",function(){opponentAddImageFiles(this.files,opponentFileTargetId);this.value="";opponentFileTargetId="";});
+  document.addEventListener("paste",function(e){
+    if(typeof currentTab==="undefined"||currentTab!=="equipes")return;
+    var items=e.clipboardData&&e.clipboardData.items?Array.prototype.slice.call(e.clipboardData.items):[];
+    var files=items.filter(function(it){return it.kind==="file"&&/^image\//.test(it.type||"");}).map(function(it){return it.getAsFile();}).filter(Boolean);
+    if(!files.length)return;
+    e.preventDefault();
+    var holder=e.target&&e.target.closest?e.target.closest("[data-opp-block-id]"):null;
+    opponentAddImageFiles(files,holder?holder.getAttribute("data-opp-block-id"):opponentActiveBlockId);
+  });
+  document.addEventListener("focusin",function(e){
+    var holder=e.target&&e.target.closest?e.target.closest("[data-opp-block-id]"):null;
+    if(holder)opponentActiveBlockId=holder.getAttribute("data-opp-block-id");
+  });
+  document.addEventListener("click",function(e){
+    var holder=e.target&&e.target.closest?e.target.closest("[data-opp-block-id]"):null;
+    if(holder)opponentActiveBlockId=holder.getAttribute("data-opp-block-id");
+    var paste=e.target&&e.target.closest?e.target.closest("#oppPaste"):null;
+    if(paste){opponentActiveBlockId="";paste.focus();}
+  });
+  ["dragenter","dragover"].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      var zone=e.target&&e.target.closest?e.target.closest("#oppPaste,[data-opp-block-id]"):null;
+      if(!zone)return;e.preventDefault();
+      var paste=document.getElementById("oppPaste");if(paste)paste.classList.add("drag");
+    });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      var zone=e.target&&e.target.closest?e.target.closest("#oppPaste,[data-opp-block-id]"):null;
+      if(!zone)return;e.preventDefault();
+      var paste=document.getElementById("oppPaste");if(paste)paste.classList.remove("drag");
+      if(ev==="drop"){
+        var holder=e.target.closest("[data-opp-block-id]");
+        opponentAddImageFiles(e.dataTransfer&&e.dataTransfer.files,holder?holder.getAttribute("data-opp-block-id"):"");
+      }
+    });
+  });
 }
 // ============ Render: Counters (manual + automático OpenDota) ============
 var AUTO_COUNTER_CACHE_KEY="cross-guild-counters-opendota-v1";
@@ -2593,7 +2938,7 @@ function sandboxBlocks(){if(!Array.isArray(DATA.sandbox))DATA.sandbox=[];return 
 function sandboxImageChars(){return sandboxBlocks().reduce(function(a,b){return a+(b.image?b.image.length:0);},0);}
 function sandboxStatusText(){
   var blocks=sandboxBlocks();var kb=Math.round(sandboxImageChars()/1024);
-  return blocks.length+" bloco(s) • imagens ocupando ~"+kb+" KB de "+Math.round(SANDBOX_MAX_TOTAL_CHARS/1024)+" KB do limite seguro de sincronização. Imagens e anotações salvam neste aparelho e sincronizam pelo mesmo Firebase do site.";
+  return blocks.length+" bloco(s) • imagens dos Picks ~"+kb+" KB • total de imagens do site ~"+Math.round(totalImageChars()/1024)+" KB de "+Math.round(SANDBOX_MAX_TOTAL_CHARS/1024)+" KB do limite seguro de sincronização. Imagens e anotações salvam neste aparelho e sincronizam pelo mesmo Firebase do site.";
 }
 function renderSandbox(){
   var wrap=document.getElementById("sandboxBlocks");if(!wrap)return;
@@ -2658,8 +3003,8 @@ function sandboxAddImageFiles(files,targetId){
     chain=chain.then(function(){return sandboxCompressImage(file);}).then(function(dataUrl){
       var target=(idx===0&&firstTarget)?sandboxFind(firstTarget):null;
       var replacing=target&&target.image?target.image.length:0;
-      if(sandboxImageChars()-replacing+dataUrl.length>SANDBOX_MAX_TOTAL_CHARS){
-        toast("Limite seguro da sandbox atingido — apague uma imagem antiga para colar outra");
+      if(totalImageChars()-replacing+dataUrl.length>SANDBOX_MAX_TOTAL_CHARS){
+        toast("Limite seguro de imagens atingido — apague uma imagem antiga para colar outra");
         return;
       }
       if(target){target.image=dataUrl;target.updatedAt=Date.now();sandboxActiveId=target.id;}
@@ -2709,7 +3054,7 @@ function renderStats(){
   var poolCount=0;DATA.pool.forEach(function(t){t.roles.forEach(function(r){poolCount+=r.heroes.length;});});
   document.getElementById("statsRow").innerHTML=
    '<div class="stat"><b>'+poolCount+' heróis</b><span>na hero pool</span></div>'
-  +'<div class="stat"><b>'+DATA.teams.length+' equipes</b><span>scouting</span></div>'
+  +'<div class="stat"><b>'+DATA.teams.length+' adversários</b><span>dossiês</span></div>'
   +'<div class="stat"><b>'+DATA.counters.length+' heróis</b><span>com counters</span></div>'
   +'<div class="stat"><b>'+DATA.ranking.length+' heróis</b><span>avaliados por função</span></div>';
 }
@@ -2722,7 +3067,7 @@ function buildIndexes(){
   DATA.pool.forEach(function(t){t.roles.forEach(function(r){r.heroes.forEach(function(h){POOL_INDEX.push({hero:h.n,tier:t.id,role:r.role});map[canon(h.n)]=1;});});});
   DATA.flex.forEach(function(g){g.heroes.forEach(function(h){map[canon(h.n)]=1;});});
   DATA.combos.forEach(function(c){c.heroes.forEach(function(h){map[canon(h.n)]=1;});});
-  DATA.teams.forEach(function(t){t.cols.forEach(function(col){col.picks.forEach(function(p){TEAM_INDEX.push({hero:p.n,team:t.name,role:col.role});map[canon(p.n)]=1;});});});
+  normalizeOpponentData(DATA);DATA.teams.forEach(function(t){t.cols.forEach(function(col){col.picks.forEach(function(p){TEAM_INDEX.push({hero:p.n,team:t.name,role:col.role});map[canon(p.n)]=1;});});(t.bans||[]).forEach(function(p){TEAM_INDEX.push({hero:p.n,team:t.name,role:"Bans"});map[canon(p.n)]=1;});});
   DATA.counters.forEach(function(c){map[canon(c.hero)]=1;c.list.forEach(function(h){map[canon(h)]=1;});});
   DATA.ranking.forEach(function(r){map[canon(r.n)]=1;});
   // Players saiu da interface em 24/12/2026; DATA.players continua no payload sincronizado, sem ser exibido/indexado.
@@ -2766,6 +3111,7 @@ function getList(el){
   if(loc==="blind"||loc==="flex")return blindHeroes();
   if(loc==="combo")return DATA.combos[+el.getAttribute("data-c")].heroes;
   if(loc==="team")return DATA.teams[+el.getAttribute("data-t")].cols[+el.getAttribute("data-col")].picks;
+  if(loc==="teamban")return DATA.teams[+el.getAttribute("data-t")].bans;
   if(loc==="counter")return null;
   if(loc==="player")return DATA.players[+el.getAttribute("data-g")].players[+el.getAttribute("data-p")].heroes;
   if(loc==="rank")return DATA.ranking;
@@ -2776,7 +3122,7 @@ function addTarget(el,name){
   if(loc==="pool")DATA.pool[+el.getAttribute("data-ti")].roles[+el.getAttribute("data-ri")].heroes.push(H(name));
   else if(loc==="blind"||loc==="flex"){var _blind=blindHeroes();if(_blind.some(function(x){return norm(canon(x.n))===norm(canon(name));})){toast(name+" já está no Blind");return;}_blind.push(H(name,"B"));}
   else if(loc==="combo"){var _combo=DATA.combos[+el.getAttribute("data-c")];if(_combo.heroes.some(function(x){return norm(canon(x.n))===norm(canon(name));})){toast(name+" já está neste combo");return;}_combo.heroes.push(H(name));}
-  else if(loc==="team")DATA.teams[+el.getAttribute("data-t")].cols[+el.getAttribute("data-col")].picks.push({n:name});
+  else if(loc==="team"||loc==="teamban"){var _oppList=getList(el);if(_oppList.some(function(x){return norm(canon(x.n))===norm(canon(name));})){toast(name+(loc==="teamban"?" já está nos bans deste adversário":" já está nesta posição"));return;}_oppList.push({n:name});}
   else if(loc==="counter")DATA.counters[+el.getAttribute("data-c")].list.push(name);
   else if(loc==="player")DATA.players[+el.getAttribute("data-g")].players[+el.getAttribute("data-p")].heroes.push(name);
   else if(loc==="rank"){if(!DATA.ranking.some(function(r){return norm(r.n)===norm(name)})){DATA.ranking.push({n:name,s:[0,0,0,0,0,0,0,0,0,0,0,0]});funcSelected=name;}else{toast(name+" já está na tabela de funções");return;}}
@@ -2788,8 +3134,16 @@ document.addEventListener("click",function(e){
   if(act==="add"){if(!editing&&(btn.classList.contains("sheet-blank-add")||btn.classList.contains("mini-blank-add")))return;var el=btn;var _disabled={};
     if(el.getAttribute("data-loc")==="combo"){var _cb=DATA.combos[+el.getAttribute("data-c")];if(_cb)(_cb.heroes||[]).forEach(function(x){_disabled[norm(canon(x.n))]=true;});}
     if(el.getAttribute("data-loc")==="blind")blindHeroes().forEach(function(x){_disabled[norm(canon(x.n))]=true;});
+    if(el.getAttribute("data-loc")==="team"||el.getAttribute("data-loc")==="teamban"){(getList(el)||[]).forEach(function(x){_disabled[norm(canon(x.n))]=true;});}
     openHeroPicker({title:"Adicionar herói",sub:"Lista completa de heróis do Dota 2 — busque e toque para adicionar.",source:"full",disabled:_disabled,onPick:function(name){addTarget(el,name);}});return;}
   if(act==="pinautocounter"){var card=DATA.counters[+btn.getAttribute("data-c")];var heroName=btn.getAttribute("data-hero");if(card&&heroName&&!card.list.some(function(x){return norm(canon(x))===norm(canon(heroName));})){card.list.push(heroName);saveData(heroName+" adicionado aos counters anotados");renderAll();}return;}
+  if(act==="opp-add-team"){document.getElementById("addTeamBtn").click();return;}
+  if(act==="opp-add-block"){var _ob=opponentNewBlock("");if(_ob){saveData("Bloco de print criado");renderAll();var _oe=document.querySelector('[data-opp-block-id="'+_ob.id+'"] .opp-print-title');if(_oe)_oe.focus();}return;}
+  if(act==="opp-pick-image"){opponentFileTargetId=btn.getAttribute("data-id")||"";var _of=document.getElementById("oppFile");if(_of)_of.click();return;}
+  if(act==="opp-expand"){var _ob2=opponentFindBlock(btn.getAttribute("data-id"));if(_ob2){_ob2.expanded=!_ob2.expanded;renderTeams();applyUnavailable();}return;}
+  if(act==="opp-paste-here"){opponentActiveBlockId=btn.getAttribute("data-id");var _op=document.getElementById("oppPaste");if(_op)_op.focus();toast("Agora aperte Ctrl+V para colar o print neste bloco");return;}
+  if(act==="opp-remove-image"){var _ob3=opponentFindBlock(btn.getAttribute("data-id"));if(_ob3){_ob3.image="";_ob3.updatedAt=Date.now();saveData("Imagem removida do adversário");renderAll();}return;}
+  if(act==="opp-delete-block"){var _oid=btn.getAttribute("data-id");askConfirm("Excluir este bloco de print?","O print e a anotação deste bloco serão removidos para todo mundo na sincronização.",function(){var _ot=DATA.teams[activeTeam];if(_ot)_ot.blocks=opponentBlocks(_ot).filter(function(b){return b.id!==_oid;});saveData("Bloco de print excluído");renderAll();});return;}
   if(act==="sandbox-expand"){var sb=sandboxFind(btn.getAttribute("data-id"));if(sb){sb.expanded=!sb.expanded;renderSandbox();}return;}
   if(act==="sandbox-paste-here"){sandboxActiveId=btn.getAttribute("data-id");var pz=document.getElementById("sandboxPaste");if(pz)pz.focus();toast("Agora aperte Ctrl+V para colar a imagem neste bloco");return;}
   if(act==="sandbox-remove-image"){var sb2=sandboxFind(btn.getAttribute("data-id"));if(sb2){sb2.image="";sb2.updatedAt=Date.now();saveData("Imagem removida da sandbox");renderSandbox();}return;}
@@ -2805,7 +3159,7 @@ document.addEventListener("click",function(e){
     saveData("Removido");renderAll();return;
   }
   if(act==="hot"&&holder){var p=DATA.teams[+holder.getAttribute("data-t")].cols[+holder.getAttribute("data-col")].picks[+holder.getAttribute("data-idx")];p.hot=p.hot?0:1;saveData();renderAll();return;}
-  if(act==="delteam"){askConfirm("Excluir esta equipe?","A equipe \""+(DATA.teams[activeTeam]?DATA.teams[activeTeam].name:"")+"\" e todos os seus picks e notas serão removidos deste navegador.",function(){DATA.teams.splice(activeTeam,1);activeTeam=0;saveData("Equipe removida");renderAll();});return;}
+  if(act==="delteam"){askConfirm("Excluir este adversário?","O dossiê de \""+(DATA.teams[activeTeam]?DATA.teams[activeTeam].name:"")+"\", com picks, bans, anotações e prints, será removido para todo mundo na sincronização.",function(){DATA.teams.splice(activeTeam,1);activeTeam=0;opponentActiveBlockId="";saveData("Adversário removido");renderAll();});return;}
   if(act==="delcountercard"){DATA.counters.splice(+btn.getAttribute("data-c"),1);saveData("Card removido");renderAll();return;}
   if(act==="delcombo"){var _dc=+btn.getAttribute("data-c");var _comboDel=DATA.combos[_dc];var _names=_comboDel?(_comboDel.heroes||[]).map(function(x){return canon(x.n);}).join(" + "):"";askConfirm("Excluir este combo?","O combo "+(_dc+1)+(_names?" ("+_names+")":"")+" e a nota dele serão removidos para todo mundo na sincronização.",function(){DATA.combos.splice(_dc,1);saveData("Combo removido");renderAll();});return;}
   if(act==="delplayer"){DATA.players[+btn.getAttribute("data-g")].players.splice(+btn.getAttribute("data-p"),1);saveData("Player removido");renderAll();return;}
@@ -2816,7 +3170,7 @@ function replaceTarget(holder,name){
   var loc=holder.getAttribute("data-loc");var idx=+holder.getAttribute("data-idx");
   if(loc==="counter"){DATA.counters[+holder.getAttribute("data-c")].list[idx]=name;}
   else if(loc==="player"){DATA.players[+holder.getAttribute("data-g")].players[+holder.getAttribute("data-p")].heroes[idx]=name;}
-  else if(loc==="team"){var tp=DATA.teams[+holder.getAttribute("data-t")].cols[+holder.getAttribute("data-col")].picks[idx];DATA.teams[+holder.getAttribute("data-t")].cols[+holder.getAttribute("data-col")].picks[idx]={n:name,hot:tp?tp.hot:0};}
+  else if(loc==="team"||loc==="teamban"){var _oppList2=getList(holder);if(_oppList2.some(function(x,xi){return xi!==idx&&norm(canon(x.n))===norm(canon(name));})){toast(name+" já está nesta lista");return;}var tp=_oppList2[idx];_oppList2[idx]={n:name,hot:tp?tp.hot:0};}
   else{var list=getList(holder);var old=list&&list[idx];if(!old)return;if(loc==="combo"&&list.some(function(x,xi){return xi!==idx&&norm(canon(x.n))===norm(canon(name));})){toast(name+" já está neste combo");return;}if(loc==="blind"&&list.some(function(x,xi){return xi!==idx&&norm(canon(x.n))===norm(canon(name));})){toast(name+" já está no Blind");return;}list[idx]={n:name,t:(loc==="blind"?"B":(old.t||""))};}
   saveData("Trocado para "+name);renderAll();
 }
@@ -2824,7 +3178,7 @@ function removeTarget(holder){
   var loc=holder.getAttribute("data-loc");var idx=+holder.getAttribute("data-idx");
   if(loc==="counter")DATA.counters[+holder.getAttribute("data-c")].list.splice(idx,1);
   else if(loc==="player")DATA.players[+holder.getAttribute("data-g")].players[+holder.getAttribute("data-p")].heroes.splice(idx,1);
-  else if(loc==="team")DATA.teams[+holder.getAttribute("data-t")].cols[+holder.getAttribute("data-col")].picks.splice(idx,1);
+  else if(loc==="team"||loc==="teamban")getList(holder).splice(idx,1);
   else{var list=getList(holder);if(list)list.splice(idx,1);}
   if(loc==="combo")pruneEmptyCombos();
   saveData("Removido");renderAll();
@@ -2838,19 +3192,19 @@ document.addEventListener("click",function(e){
   var curName="";
   if(loc==="counter")curName=DATA.counters[+chip.getAttribute("data-c")].list[+chip.getAttribute("data-idx")]||"";
   else if(loc==="player")curName=DATA.players[+chip.getAttribute("data-g")].players[+chip.getAttribute("data-p")].heroes[+chip.getAttribute("data-idx")]||"";
-  else if(loc==="team"){var _p=DATA.teams[+chip.getAttribute("data-t")].cols[+chip.getAttribute("data-col")].picks[+chip.getAttribute("data-idx")];curName=_p?_p.n:"";}
+  else if(loc==="team"||loc==="teamban"){var _p=getList(chip)[+chip.getAttribute("data-idx")];curName=_p?_p.n:"";}
   else{var _l=getList(chip);var _it=_l&&_l[+chip.getAttribute("data-idx")];curName=_it?(_it.n||_it):"";}
   if(!curName)return;
   // Tag (Blind/Flex) e "mover p/…" moram aqui dentro do menu — fora da célula, sem estourar a planilha no celular.
   var extraHTML="",extraBind=null;
-  if(loc==="pool"||loc==="combo"||loc==="team"){
+  if(loc==="pool"||loc==="combo"||loc==="team"||loc==="teamban"){
     var parts=[];
     if(loc==="pool"){
       var _item=getList(chip)[+chip.getAttribute("data-idx")];
       if(_item&&typeof _item==="object")parts.push('<span class="picker-extra-row"><label>Tag</label>'+tagSelHTML(_item.t||"")+'</span>');
     }
     if(loc==="pool")parts.push('<span class="picker-extra-row"><label>Mover</label>'+moveSelHTML("pool",chip.getAttribute("data-ti")+":"+chip.getAttribute("data-ri"),poolMoveOptions())+'</span>');
-    if(loc==="team"){var _tt=DATA.teams[+chip.getAttribute("data-t")];parts.push('<span class="picker-extra-row"><label>Mover</label>'+moveSelHTML("team",chip.getAttribute("data-col"),_tt.cols.map(function(c2,c2i){return {v:String(c2i),label:c2.role};}))+'</span>');}
+    if(loc==="team"||loc==="teamban"){var _tt=DATA.teams[+chip.getAttribute("data-t")];var _moveOpts=_tt.cols.map(function(c2,c2i){return {v:String(c2i),label:c2.role};});_moveOpts.push({v:"bans",label:"Bans"});parts.push('<span class="picker-extra-row"><label>Mover</label>'+moveSelHTML("team",loc==="teamban"?"bans":chip.getAttribute("data-col"),_moveOpts)+'</span>');}
     if(parts.length){
       extraHTML='<div class="picker-extra">'+parts.join("")+'</div>';
       extraBind=function(box){
@@ -2860,7 +3214,7 @@ document.addEventListener("click",function(e){
         if(ms)ms.addEventListener("change",function(){
           if(!ms.value)return;var idx=+chip.getAttribute("data-idx");
           if(loc==="pool"){var it2=DATA.pool[+chip.getAttribute("data-ti")].roles[+chip.getAttribute("data-ri")].heroes.splice(idx,1)[0];var pp=ms.value.split(":");DATA.pool[+pp[0]].roles[+pp[1]].heroes.push(it2);}
-          else if(loc==="team"){var it4=DATA.teams[+chip.getAttribute("data-t")].cols[+chip.getAttribute("data-col")].picks.splice(idx,1)[0];DATA.teams[+chip.getAttribute("data-t")].cols[+ms.value].picks.push(it4);}
+          else if(loc==="team"||loc==="teamban"){var _fromList=getList(chip);var it4=_fromList.splice(idx,1)[0];var _toList=ms.value==="bans"?DATA.teams[+chip.getAttribute("data-t")].bans:DATA.teams[+chip.getAttribute("data-t")].cols[+ms.value].picks;if(!_toList.some(function(x){return norm(canon(x.n))===norm(canon(it4.n));}))_toList.push(it4);}
           saveData("Herói movido");renderAll();closePicker();
         });
       };
@@ -2869,6 +3223,7 @@ document.addEventListener("click",function(e){
   var _swapDisabled={};
   if(loc==="combo"){var _sc=DATA.combos[+chip.getAttribute("data-c")];if(_sc)(_sc.heroes||[]).forEach(function(x,xi){if(xi!==+chip.getAttribute("data-idx"))_swapDisabled[norm(canon(x.n))]=true;});}
   if(loc==="blind")blindHeroes().forEach(function(x,xi){if(xi!==+chip.getAttribute("data-idx"))_swapDisabled[norm(canon(x.n))]=true;});
+  if(loc==="team"||loc==="teamban"){(getList(chip)||[]).forEach(function(x,xi){if(xi!==+chip.getAttribute("data-idx"))_swapDisabled[norm(canon(x.n))]=true;});}
   openHeroPicker({title:"Trocar herói",sub:"Atual: "+curName+" — busque e toque no novo herói, ou use “Limpar este slot” para remover.",source:"full",disabled:_swapDisabled,extraHTML:extraHTML,extraBind:extraBind,
     onPick:function(name){replaceTarget(chip,name);},
     onClear:function(){removeTarget(chip);}});
@@ -2907,7 +3262,7 @@ document.addEventListener("change",function(e){
   if(act==="move"&&holder&&el.value){
     var loc=holder.getAttribute("data-loc");var idx=+holder.getAttribute("data-idx");
     if(loc==="pool"){var item=DATA.pool[+holder.getAttribute("data-ti")].roles[+holder.getAttribute("data-ri")].heroes.splice(idx,1)[0];var parts=el.value.split(":");DATA.pool[+parts[0]].roles[+parts[1]].heroes.push(item);}
-    else if(loc==="team"){var item3=DATA.teams[+holder.getAttribute("data-t")].cols[+holder.getAttribute("data-col")].picks.splice(idx,1)[0];DATA.teams[+holder.getAttribute("data-t")].cols[+el.value].picks.push(item3);}
+    else if(loc==="team"||loc==="teamban"){var _fromList3=getList(holder);var item3=_fromList3.splice(idx,1)[0];var _toList3=el.value==="bans"?DATA.teams[+holder.getAttribute("data-t")].bans:DATA.teams[+holder.getAttribute("data-t")].cols[+el.value].picks;if(!_toList3.some(function(x){return norm(canon(x.n))===norm(canon(item3.n));}))_toList3.push(item3);}
     saveData("Herói movido");renderAll();return;
   }
   if(act==="catscore"&&holder){var _ri=+holder.getAttribute("data-idx");var _ci=+el.getAttribute("data-cat");var _rv=Math.max(0,Math.min(10,parseInt(el.value,10)||0));if(!Array.isArray(DATA.ranking[_ri].s))DATA.ranking[_ri].s=[0,0,0,0,0,0,0,0,0,0,0,0];DATA.ranking[_ri].s[_ci]=_rv;funcSelected=DATA.ranking[_ri].n;saveData();renderAll();return;}
@@ -2919,6 +3274,8 @@ document.addEventListener("change",function(e){
   if(act==="playername"){DATA.players[+el.getAttribute("data-g")].players[+el.getAttribute("data-p")].name=el.value;saveData();return;}
   if(act==="playerrole"){DATA.players[+el.getAttribute("data-g")].players[+el.getAttribute("data-p")].role=el.value;saveData();return;}
   if(act==="saname"){DATA.saTeams[+el.getAttribute("data-idx")]=el.value;saveData();return;}
+  if(act==="oppblocktitle"){var ob=opponentFindBlock(el.getAttribute("data-id"));if(ob){ob.title=el.value;ob.updatedAt=Date.now();saveData();}return;}
+  if(act==="oppblocknote"){var ob2=opponentFindBlock(el.getAttribute("data-id"));if(ob2){ob2.note=el.value;ob2.updatedAt=Date.now();saveData();}return;}
   if(act==="sandboxtitle"){var b=sandboxFind(el.getAttribute("data-id"));if(b){b.title=el.value;b.updatedAt=Date.now();saveData();}return;}
   if(act==="sandboxnote"){var b2=sandboxFind(el.getAttribute("data-id"));if(b2){b2.note=el.value;b2.updatedAt=Date.now();saveData();}return;}
 });
@@ -2941,13 +3298,15 @@ document.addEventListener("input",function(e){
     return;
   }
   if(act==="combonote"){DATA.combos[+el.getAttribute("data-c")].note=el.value;saveSilent();return;}
-  if(act==="teamname"){DATA.teams[activeTeam].name=el.value;saveSilent();var tb=document.querySelector('[data-teamtab="'+activeTeam+'"]');if(tb)tb.textContent=el.value;return;}
+  if(act==="teamname"){DATA.teams[activeTeam].name=el.value;saveSilent();var tb=document.querySelector('[data-teamtab="'+activeTeam+'"] .opp-tab-name');if(tb)tb.textContent=el.value;return;}
   if(act==="teammeta"){DATA.teams[activeTeam].meta=el.value;saveSilent();return;}
   if(act==="teamlink"){DATA.teams[activeTeam].link=el.value;saveSilent();return;}
   if(act==="kpi"){DATA.teams[activeTeam].kpis[+el.getAttribute("data-k")].text=el.value;saveSilent();return;}
   if(act==="playername"){DATA.players[+el.getAttribute("data-g")].players[+el.getAttribute("data-p")].name=el.value;saveSilent();return;}
   if(act==="playerrole"){DATA.players[+el.getAttribute("data-g")].players[+el.getAttribute("data-p")].role=el.value;saveSilent();return;}
   if(act==="saname"){DATA.saTeams[+el.getAttribute("data-idx")]=el.value;saveSilent();return;}
+  if(act==="oppblocktitle"){var ob=opponentFindBlock(el.getAttribute("data-id"));if(ob){ob.title=el.value;ob.updatedAt=Date.now();saveSilent();}return;}
+  if(act==="oppblocknote"){var ob2=opponentFindBlock(el.getAttribute("data-id"));if(ob2){ob2.note=el.value;ob2.updatedAt=Date.now();saveSilent();}return;}
   if(act==="sandboxtitle"){var b=sandboxFind(el.getAttribute("data-id"));if(b){b.title=el.value;b.updatedAt=Date.now();saveSilent();}return;}
   if(act==="sandboxnote"){var b2=sandboxFind(el.getAttribute("data-id"));if(b2){b2.note=el.value;b2.updatedAt=Date.now();saveSilent();}return;}
 });
@@ -2958,13 +3317,13 @@ document.getElementById("addRankHero").addEventListener("click",function(){var e
 document.getElementById("addSATeam").addEventListener("click",function(){DATA.saTeams.push("Nova equipe");saveData();renderAll();});
 // Nova equipe (do zero)
 function emptyTeam(){
-  return {id:"team-"+Date.now(),name:"Nova equipe",cols:[
+  return {id:"team-"+Date.now(),name:"Novo adversário",cols:[
     {role:"Carry",picks:[]},{role:"Mid",picks:[]},{role:"Offlane",picks:[]},{role:"Soft Support",picks:[]},{role:"Hard Support",picks:[]}
-  ],meta:"",link:"",kpis:[]};
+  ],bans:[],blocks:[],meta:"",link:"",kpis:[]};
 }
 document.getElementById("addTeamBtn").addEventListener("click",function(){
-  DATA.teams.push(emptyTeam());activeTeam=DATA.teams.length-1;saveData("Nova equipe criada — edite o nome e adicione os picks");renderAll();
-  var sec=document.getElementById("equipes");if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+  DATA.teams.push(emptyTeam());activeTeam=DATA.teams.length-1;opponentActiveBlockId="";saveData("Novo adversário criado — edite o nome e monte o dossiê");renderAll();
+  var nameInput=document.querySelector('[data-act="teamname"]');if(nameInput){nameInput.focus();nameInput.select();}
 });
 // Mostrar/ocultar controles — a edição é o padrão e volta ligada a cada abertura da página
 document.getElementById("editToggle").addEventListener("click",function(){
@@ -2984,7 +3343,7 @@ document.getElementById("importBtn").addEventListener("click",function(){documen
 document.getElementById("importFile").addEventListener("change",function(){
   var f=this.files&&this.files[0];if(!f)return;
   var reader=new FileReader();
-  reader.onload=function(){try{var parsed=JSON.parse(reader.result);if(!parsed||!parsed.pool||!parsed.teams||!parsed.counters||!parsed.ranking||!parsed.players)throw new Error("formato");if(parsed.ranking.some(function(r){return !r||!Array.isArray(r.s);})){parsed.ranking=clone(DEFAULT_DATA.ranking);}var _keepSandbox=Array.isArray(parsed.sandbox)?null:clone(DATA.sandbox||[]);DATA=migrateTierNames(parsed);if(_keepSandbox)DATA.sandbox=_keepSandbox;saveData("Dados importados e salvos neste navegador");renderAll();}catch(e){toast("Arquivo inválido — nada foi alterado");}};
+  reader.onload=function(){try{var parsed=JSON.parse(reader.result);if(!parsed||!parsed.pool||!parsed.counters||!parsed.ranking||!parsed.players)throw new Error("formato");preserveOpponentData(parsed,DATA);if(parsed.ranking.some(function(r){return !r||!Array.isArray(r.s);})){parsed.ranking=clone(DEFAULT_DATA.ranking);}var _keepSandbox=Array.isArray(parsed.sandbox)?null:clone(DATA.sandbox||[]);DATA=migrateTierNames(parsed);if(_keepSandbox)DATA.sandbox=_keepSandbox;saveData("Dados importados e salvos neste navegador");renderAll();}catch(e){toast("Arquivo inválido — nada foi alterado");}};
   reader.readAsText(f);this.value="";
 });
 document.getElementById("resetBtn").addEventListener("click",function(){
@@ -2997,6 +3356,7 @@ document.getElementById("resetBtn").addEventListener("click",function(){
 document.getElementById("counterSearch").addEventListener("input",function(){renderCounters();applyUnavailable();});
 document.getElementById("counterAutoRefresh").addEventListener("click",function(){loadAutoCounters(true);});
 initSandbox();
+initOpponentImages();
 document.getElementById("rankSearch").addEventListener("input",function(){renderRanking();applyUnavailable();});
 
 // ============ Global search (Ctrl+K) ============
@@ -3014,7 +3374,7 @@ function renderGlobal(q){
   var cItems=[];DATA.counters.forEach(function(c){if(norm(c.hero).indexOf(q)>-1)cItems.push([c.hero,"Counters: "+c.list.join(", ")]);});
   var extra=[];DATA.counters.forEach(function(c){c.list.forEach(function(h){if(norm(h).indexOf(q)>-1)extra.push([h,"Counter de "+c.hero]);});});
   group("Counters",cItems.concat(extra).slice(0,8),"counters");
-  group("Equipes adversárias que jogam",TEAM_INDEX.filter(function(x){return norm(x.hero).indexOf(q)>-1;}).map(function(x){return [x.hero,x.team+" • "+x.role];}),"equipes");
+  group("Adversários — picks e bans",TEAM_INDEX.filter(function(x){return norm(x.hero).indexOf(q)>-1;}).map(function(x){return [x.hero,x.team+" • "+x.role];}),"equipes");
   group("Notas por função",DATA.ranking.filter(function(r){return norm(r.n).indexOf(q)>-1;}).map(function(r){var b=bestCatsFor(r)[0];return [r.n,"Soma "+rankTotal(r)+(b?" • melhor: "+b.cat+" "+b.v:"")];}),"ranking");
   gBox.innerHTML=total?html:'<div class="gr-empty">Nenhum herói encontrado nos dados do site para “'+esc(q)+'”.</div>';
   gBox.classList.add("open");
@@ -3868,7 +4228,7 @@ function decorateInfo(){
     el.textContent="i";
     parent.appendChild(el);
   }
-  document.querySelectorAll('.pick[data-loc="team"]').forEach(function(el){ addBtn(el,heroNameFromNormKey(el.getAttribute("data-hero")),false); });
+  document.querySelectorAll('.pick[data-loc="team"],.pick[data-loc="teamban"]').forEach(function(el){ addBtn(el,heroNameFromNormKey(el.getAttribute("data-hero")),false); });
   document.querySelectorAll(".counter-card").forEach(function(card){ var h=card.querySelector("h3"); addBtn(h,heroNameFromNormKey(card.getAttribute("data-hero")),false); });
   document.querySelectorAll(".func-row").forEach(function(row){ var cell=row.querySelector(".func-hero"); addBtn(cell,row.getAttribute("data-func-hero"),false); });
   document.querySelectorAll(".meta-hero").forEach(function(el){ var a=el.querySelector("a"); addBtn(el,a?a.textContent.trim():null,false); });
@@ -4034,7 +4394,7 @@ function ghFetch(cfg,method,bodyObj){
   if(bodyObj){ opts.headers["Content-Type"]="application/json"; opts.body=JSON.stringify(bodyObj); }
   return fetch(ghUrl(cfg),opts);
 }
-function validateSyncData(o){ return o&&o.pool&&o.counters&&o.ranking&&o.players&&Array.isArray(o.teams); }
+function validateSyncData(o){ return o&&o.pool&&o.counters&&o.ranking&&o.players; }
 function backupLocalData(reason){
   try{ localStorage.setItem(SYNC_BACKUP_KEY,JSON.stringify({ts:new Date().toLocaleString("pt-BR"),reason:reason||"",data:DATA})); }catch(e){}
 }
@@ -4046,6 +4406,7 @@ function downloadJSON(obj,filename){
 function applyRemoteData(remote){
   syncApplying=true;
   var keepSandbox=Array.isArray(remote&&remote.sandbox)?null:clone(DATA.sandbox||[]);
+  preserveOpponentData(remote,DATA);
   DATA=migrateTierNames(remote);
   if(keepSandbox)DATA.sandbox=keepSandbox;
   try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }catch(e){}
@@ -4208,13 +4569,13 @@ function renderScoutHeroes(){
 function refreshScoutTargets(){
   var sel=document.getElementById("scoutTargetTeam"); if(!sel)return;
   var cur=sel.value;
-  sel.innerHTML=DATA.teams.length?DATA.teams.map(function(t,i){ return '<option value="'+i+'">'+esc(t.name)+'</option>'; }).join(""):'<option value="">(nenhuma equipe cadastrada)</option>';
+  sel.innerHTML=DATA.teams.length?DATA.teams.map(function(t,i){ return '<option value="'+i+'">'+esc(t.name)+'</option>'; }).join(""):'<option value="">(nenhum adversário cadastrado)</option>';
   if(cur!==""&&DATA.teams[+cur])sel.value=cur;
 }
 function scoutImportToTeam(){
   var sel=document.getElementById("scoutTargetTeam"), colSel=document.getElementById("scoutTargetCol"), nSel=document.getElementById("scoutTopN");
   if(!scoutHeroes.length){ toast("Busque um jogador ou equipe primeiro"); return; }
-  if(!DATA.teams.length){ toast("Cadastre uma equipe primeiro (botão + Nova equipe)"); return; }
+  if(!DATA.teams.length){ toast("Cadastre um adversário primeiro (botão + Novo adversário)"); return; }
   var t=DATA.teams[+sel.value]; if(!t)return;
   var col=t.cols[+colSel.value]; if(!col)return;
   var n=parseInt(nSel.value,10)||5, added=0;
@@ -4250,7 +4611,7 @@ function scoutCreateTeamFromHeroes(teamName,teamTag){
   });
   t.meta="Importado do OpenDota em "+new Date().toLocaleDateString("pt-BR")+". Heróis mais jogados da equipe distribuídos pela posição onde costumam aparecer (lista de referência do site)."+(rest.length?"\nOutros frequentes: "+rest.join(", "):"");
   DATA.teams.push(t); activeTeam=DATA.teams.length-1;
-  saveData("Equipe "+t.name+" criada com "+placed.length+" heróis posicionados");
+  saveData("Adversário "+t.name+" criado com "+placed.length+" heróis posicionados");
   renderAll();
   if(window.__activateTab)window.__activateTab("equipes",{push:true,focusTop:true});
 }
@@ -4291,12 +4652,12 @@ function initScouting(){
       scoutLabel=info.name+(info.tag?" ["+info.tag+"]":"")+" • "+fmtN(info.wins||0)+"W-"+fmtN(info.losses||0)+"L";
       document.getElementById("scoutPlayerName").value=info.name;
       scoutHeroes=(heroes||[]).filter(function(h){ return (h.games_played||0)>0&&map[h.hero_id]; }).map(function(h){ return {name:map[h.hero_id],games:h.games_played,wr:h.games_played>0?(h.wins/h.games_played*100):0,last:0}; }).sort(function(a,b){ return b.games-a.games; });
-      if(!scoutHeroes.length){ setScoutStatus("A equipe existe, mas o OpenDota não retornou heróis jogados para ela.","err"); renderScoutHeroes(); return; }
-      setScoutStatus("Equipe carregada: "+scoutLabel+". Use os botões abaixo para importar ou criar a equipe no scouting.","ok");
+      if(!scoutHeroes.length){ setScoutStatus("O time existe, mas o OpenDota não retornou heróis jogados para ele.","err"); renderScoutHeroes(); return; }
+      setScoutStatus("Time carregado: "+scoutLabel+". Use os botões abaixo para importar ou criar o adversário no dossiê.","ok");
       renderScoutHeroes();
       var ct=document.getElementById("scoutCreateTeam");
       if(ct){ ct.style.display=""; ct.onclick=function(){ scoutCreateTeamFromHeroes(info.name,info.tag||""); }; }
-    }).catch(function(err){ setScoutStatus("Erro ao buscar equipe: "+(err&&err.message?err.message:"sem conexão"),"err"); });
+    }).catch(function(err){ setScoutStatus("Erro ao buscar time: "+(err&&err.message?err.message:"sem conexão"),"err"); });
   });
   var imp=document.getElementById("scoutImportBtn"); if(imp)imp.addEventListener("click",scoutImportToTeam);
   var addp=document.getElementById("scoutAddPlayerBtn"); if(addp)addp.addEventListener("click",scoutAddAsPlayer);
@@ -4400,6 +4761,7 @@ function applyFirebaseRemote(remote){
   backupLocalData("antes de aplicar versão do Firebase");
   firebaseApplying=true;
   var keepSandboxFb=Array.isArray(parsed.sandbox)?null:clone(DATA.sandbox||[]);
+  preserveOpponentData(parsed,DATA);
   DATA=migrateTierNames(parsed);
   if(keepSandboxFb)DATA.sandbox=keepSandboxFb;
   try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }catch(e){}
