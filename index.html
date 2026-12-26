@@ -1690,6 +1690,9 @@ body{background:radial-gradient(1100px 520px at 50% -180px,rgba(62,111,145,.28),
    todo o espaço para as anotações, em várias colunas, meio livre para
    colocar outras coisas. Blocos de tarefas ou nota de texto livre. */
 .hero{display:block;padding:14px 0 4px}
+/* Quadro só na página inicial (Hero Pool): o bloco mora dentro da
+   seção #hero-pool, então some junto nas outras abas (25/12/2026). */
+#hero-pool .hero{padding:2px 0 16px}
 .team-board{background:linear-gradient(180deg,rgba(127,168,201,.08),rgba(127,168,201,.03)),#141F2A;
   border:1px solid rgba(148,184,201,.22);border-radius:16px;box-shadow:var(--shadow-card);
   padding:12px 14px 14px;min-width:0;overflow:hidden}
@@ -1770,6 +1773,7 @@ body:not(.editing) .team-block-add{display:none!important}
 @media(max-width:900px){.team-board-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:600px}}
 @media(max-width:640px){
   .hero{padding-top:10px}
+  #hero-pool .hero{padding:0 0 14px}
   .team-board{padding:11px 11px 12px}
   .team-board-grid{grid-template-columns:minmax(0,1fr);max-height:620px}
   .team-board-head h2{font-size:16px}
@@ -1822,6 +1826,7 @@ body:not(.editing) .team-block-add{display:none!important}
 </div></header>
 
 <div class="wrap">
+  <section id="hero-pool" class="tab-section active" data-tab="hero-pool">
   <div class="hero">
    <section class="team-board" aria-labelledby="teamNotesTitle">
      <div class="team-board-head">
@@ -1838,8 +1843,6 @@ body:not(.editing) .team-block-add{display:none!important}
      <div class="team-board-grid" id="teamBoardGrid"></div>
    </section>
   </div>
-
-  <section id="hero-pool" class="tab-section active" data-tab="hero-pool">
     <div class="sec-head"><div><h2>Hero Pool</h2><p>No formato da planilha: funções nas colunas, tiers nas linhas. Tier S é o núcleo do draft; Tier A completa as opções.</p></div></div>
     <p class="edit-hint">✎ Planilha editável: clique num <strong>herói</strong> para trocar, remover ou mover de tier/função — os símbolos <strong>F</strong> (Flex) e <strong>B</strong> (Blind) aparecem sozinhos aqui conforme as listas ao lado; o Flex é automático para herói em 2+ posições (ex.: Flex 1/4) • clique num <strong>espaço vazio</strong> para adicionar • ✕ remove direto. Salva na hora.</p>
     <div class="tier-legend" aria-label="Legenda de tiers e tags"><span class="lg-s">S — Verde</span><span class="lg-a">A — Amarelo</span><span class="lg-b">B — Vermelho</span><span class="lg-p">Treinar — Azul</span><span style="background:var(--surface2);color:var(--text);border:1px solid var(--line)">B = Blind <span class="tag tag-b">B</span></span><span style="background:var(--surface2);color:var(--text);border:1px solid var(--line)">F = Flex <span class="tag tag-f">F</span></span></div>
@@ -3250,7 +3253,7 @@ function teamBlockFind(id){
   return null;
 }
 function teamFieldGrow(el){
-  if(!el)return;
+  if(!el||!el.offsetParent)return; // oculto (outra aba): não zerar a altura
   el.style.height="auto";
   el.style.height=(el.scrollHeight+(el.offsetHeight-el.clientHeight))+"px";
 }
@@ -3266,6 +3269,13 @@ function renderTeamNotes(){
   var grid=document.getElementById("teamBoardGrid");
   var count=document.getElementById("teamNotesCount");
   if(!grid)return;
+  // Preserva rascunho de "nova tarefa" ainda não enviado se um re-render
+  // (ex.: sincronização chegando com outra aba aberta) remontar o quadro.
+  var addDrafts={};
+  grid.querySelectorAll("[data-team-block-add]").forEach(function(form){
+    var f=form.querySelector("textarea");
+    if(f&&f.value)addDrafts[form.getAttribute("data-team-block-add")]=f.value;
+  });
   normalizeTeamBoard(DATA);
   var blocks=DATA.teamBoard;
   var totalTasks=0,doneTasks=0;
@@ -3325,6 +3335,11 @@ function renderTeamNotes(){
         +'</div>'+body+'</article>';
     }).join("");
   }
+  grid.querySelectorAll("[data-team-block-add]").forEach(function(form){
+    var draft=addDrafts[form.getAttribute("data-team-block-add")];
+    var f=form.querySelector("textarea");
+    if(f&&draft)f.value=draft;
+  });
   teamBoardGrowAll(grid);
   if(teamNotesBound)return;
   teamNotesBound=true;
@@ -3363,6 +3378,7 @@ function renderTeamNotes(){
     if(block.items.length>=TEAM_BLOCK_ITEMS_MAX){toast("Limite de "+TEAM_BLOCK_ITEMS_MAX+" tarefas neste bloco");return;}
     block.items.push({id:teamBoardNewId("note"),text:text,done:false,createdAt:Date.now(),updatedAt:Date.now()});
     block.updatedAt=Date.now();
+    if(field)field.value=""; // enviado: não restaurar como rascunho no re-render
     saveData("Tarefa adicionada");
     renderTeamNotes();
     var next=document.querySelector('[data-team-block-add="'+block.id+'"] textarea');
@@ -4015,6 +4031,11 @@ function activateTab(id,opts){
     var sec=document.getElementById(tid);
     if(sec)sec.classList.toggle("active",tid===id);
   });
+  // Quadro Anotações do time mora no Hero Pool: ao voltar, recalcula a
+  // altura dos textos (podem ter sido re-renderizados com ele oculto).
+  if(id==="hero-pool"&&typeof teamBoardGrowAll==="function"){
+    requestAnimationFrame(function(){teamBoardGrowAll(document.getElementById("teamBoardGrid"));});
+  }
   document.querySelectorAll("[data-tab-link]").forEach(function(a){
     var on=a.getAttribute("data-tab-link")===id;
     a.classList.toggle("active",on);
