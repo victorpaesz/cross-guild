@@ -1705,81 +1705,81 @@ body:not(.editing) .team-board-actions .team-board-add-btn{display:none!importan
 .team-board-add-btn:hover{background:rgba(127,168,201,.24);color:#fff}
 .team-board-add-btn:disabled{opacity:.45;cursor:not-allowed}
 .team-board-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;align-items:start;
-  max-height:372px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+  max-height:460px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-right:2px}
 .team-board-empty{grid-column:1/-1;border:1.5px dashed rgba(127,168,201,.35);border-radius:13px;
   padding:22px 16px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.55}
 .team-board-empty b{color:#EAF2F7}
 .team-block{background:rgba(255,255,255,.028);border:1px solid rgba(148,184,201,.18);border-radius:13px;
   padding:10px 11px 11px;min-width:0;display:flex;flex-direction:column;gap:7px}
-.team-block-head{display:flex;align-items:center;gap:6px;min-width:0}
+.team-block-head{display:flex;align-items:flex-start;gap:6px;min-width:0}
 .team-block-title,.team-block-title-label{flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box;
   font-family:"Sora",sans-serif;font-size:14px;font-weight:800;line-height:1.2;color:#F2F7FA}
-.team-block-title{height:30px;min-height:30px;padding:4px 7px;border:1px solid transparent;border-radius:8px;
-  background:transparent}
+.team-block-title{height:auto;min-height:30px;padding:4px 7px;border:1px solid transparent;border-radius:8px;
+  background:transparent;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .team-block-title:hover{border-color:rgba(148,184,201,.2);background:rgba(255,255,255,.025)}
 .team-block-title:focus{border-color:rgba(127,168,201,.65);background:#101923;outline:none;
   box-shadow:0 0 0 2px rgba(127,168,201,.18)}
 .team-block-title::placeholder{color:#7E8B99;font-weight:700}
-.team-block-title-label{padding:5px 7px;overflow-wrap:anywhere}
-.team-block-badge{flex:0 0 auto;border:1px solid rgba(148,184,201,.25);border-radius:999px;padding:2px 8px;
+.team-block-title-label{padding:5px 7px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.team-block-badge{flex:0 0 auto;margin-top:4px;border:1px solid rgba(148,184,201,.25);border-radius:999px;padding:2px 8px;
   color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.team-block-delete{flex:0 0 auto;width:26px;height:26px;min-height:26px;padding:0;border:0;border-radius:7px;
+.team-block-delete{flex:0 0 auto;margin-top:2px;width:26px;height:26px;min-height:26px;padding:0;border:0;border-radius:7px;
   background:transparent;color:#C99A9A;font-size:16px;line-height:1;cursor:pointer}
 .team-block-delete:hover{background:rgba(206,154,154,.16);color:#fff}
-.team-block-list{display:flex;flex-direction:column;gap:2px;min-height:34px;max-height:158px;
-  overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
-.team-note{display:grid;grid-template-columns:18px minmax(0,1fr) 24px;align-items:center;gap:6px;min-height:29px;
+.team-block-list{display:flex;flex-direction:column;gap:2px;min-height:34px;padding-right:2px}
+.team-note{display:grid;grid-template-columns:18px minmax(0,1fr) 24px;align-items:start;gap:6px;min-height:29px;
   padding:1px 2px;border-bottom:1px solid rgba(148,184,201,.09);border-radius:7px}
 .team-note:last-child{border-bottom-color:transparent}
 .team-note:hover{background:rgba(127,168,201,.07)}
-.team-note-check{width:16px;height:16px;min-height:16px;margin:0;accent-color:#7FA8C9;cursor:pointer}
+.team-note-check{width:16px;height:16px;min-height:16px;margin:5px 0 0;accent-color:#7FA8C9;cursor:pointer}
 .team-note-check:disabled{cursor:default;opacity:.75}
 .team-note-text,.team-note-label{min-width:0;width:100%;box-sizing:border-box;font-size:13px;line-height:1.25;color:var(--text)}
-.team-note-text{height:27px;min-height:27px;padding:3px 6px;border:1px solid transparent;border-radius:7px;background:transparent;font-family:inherit}
+.team-note-text{height:auto;min-height:27px;padding:3px 6px;border:1px solid transparent;border-radius:7px;background:transparent;font-family:inherit;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .team-note-text:hover{border-color:rgba(148,184,201,.18);background:rgba(255,255,255,.025)}
 .team-note-text:focus{border-color:rgba(127,168,201,.65);background:#101923;outline:none;box-shadow:0 0 0 2px rgba(127,168,201,.18)}
-.team-note-label{padding:4px 6px;overflow-wrap:anywhere}
+.team-note-label{padding:4px 6px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .team-note.done .team-note-text,.team-note.done .team-note-label{color:#8E9AA8;text-decoration:line-through;text-decoration-thickness:1px}
-.team-note-delete{width:24px;height:24px;min-height:24px;padding:0;border:0;border-radius:7px;background:transparent;color:#C99A9A;
+.team-note-delete{width:24px;height:24px;min-height:24px;margin-top:2px;padding:0;border:0;border-radius:7px;background:transparent;color:#C99A9A;
   font-size:15px;line-height:1;cursor:pointer}
 .team-note-delete:hover{background:rgba(206,154,154,.16);color:#fff}
 .team-block-empty{margin:4px 2px;color:var(--muted);font-size:12.5px;line-height:1.4}
-.team-block-add{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.team-block-add{display:flex;gap:6px;align-items:flex-start;flex:0 0 auto}
 body:not(.editing) .team-block-add{display:none!important}
-.team-block-add input{min-width:0;flex:1 1 auto;height:33px;min-height:33px;padding:6px 9px;
+.team-block-add textarea{min-width:0;flex:1 1 auto;height:auto;min-height:33px;padding:6px 9px;
   border:1px solid rgba(148,184,201,.24);border-radius:9px;background:#101923;color:var(--text);
-  font-family:inherit;font-size:13px}
-.team-block-add input::placeholder{color:#7E8B99}
-.team-block-add input:focus{border-color:rgba(127,168,201,.7);outline:none;box-shadow:0 0 0 2px rgba(127,168,201,.2)}
+  font-family:inherit;font-size:13px;line-height:1.35;resize:none;overflow:hidden;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.team-block-add textarea::placeholder{color:#7E8B99}
+.team-block-add textarea:focus{border-color:rgba(127,168,201,.7);outline:none;box-shadow:0 0 0 2px rgba(127,168,201,.2)}
 .team-block-add button{flex:0 0 auto;width:33px;height:33px;min-height:33px;padding:0;
   border:1px solid rgba(127,168,201,.42);border-radius:9px;background:rgba(127,168,201,.14);
   color:#DCE9F2;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;line-height:1}
 .team-block-add button:hover{background:rgba(127,168,201,.24);color:#fff}
-.team-block-add button:disabled,.team-block-add input:disabled{opacity:.45;cursor:not-allowed}
-.team-block-text{width:100%;box-sizing:border-box;height:158px;min-height:96px;max-height:220px;resize:vertical;
+.team-block-add button:disabled,.team-block-add textarea:disabled{opacity:.45;cursor:not-allowed}
+.team-block-text{width:100%;box-sizing:border-box;height:auto;min-height:96px;resize:none;overflow:hidden;
   padding:9px 10px;border:1px solid rgba(148,184,201,.2);border-radius:10px;background:#101923;
-  color:var(--text);font:inherit;font-size:13.5px;line-height:1.55}
+  color:var(--text);font:inherit;font-size:13.5px;line-height:1.55;white-space:pre-wrap;
+  overflow-wrap:anywhere;word-break:break-word}
 .team-block-text::placeholder{color:#7E8B99}
 .team-block-text:focus{border-color:rgba(127,168,201,.65);outline:none;box-shadow:0 0 0 2px rgba(127,168,201,.18)}
-.team-block-text-view{height:158px;overflow-y:auto;overscroll-behavior:contain;padding:9px 10px;
+.team-block-text-view{min-height:96px;padding:9px 10px;
   border:1px solid rgba(148,184,201,.14);border-radius:10px;background:rgba(255,255,255,.02);
-  color:var(--text);font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box}
+  color:var(--text);font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;box-sizing:border-box}
 .team-block-text-view.empty{color:var(--muted)}
 @media(max-width:1100px){.team-board-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:900px){.team-board-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:560px}}
+@media(max-width:900px){.team-board-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:600px}}
 @media(max-width:640px){
   .hero{padding-top:10px}
   .team-board{padding:11px 11px 12px}
-  .team-board-grid{grid-template-columns:minmax(0,1fr);max-height:540px}
+  .team-board-grid{grid-template-columns:minmax(0,1fr);max-height:620px}
   .team-board-head h2{font-size:16px}
   .team-board-actions{margin-left:0;width:100%}
   .team-board-add-btn{flex:1 1 auto;height:38px;min-height:38px}
   .team-note{min-height:34px}
-  .team-note-text{height:32px;min-height:32px;font-size:13.5px}
-  .team-block-add input,.team-block-add button{height:38px;min-height:38px}
+  .team-note-text{height:auto;min-height:32px;font-size:13.5px}
+  .team-block-add textarea,.team-block-add button{min-height:38px}
   .team-block-add button{width:38px}
-  .team-block-list{max-height:190px}
-  .team-block-text,.team-block-text-view{height:140px}
+  .team-block-text,.team-block-text-view{min-height:90px}
 }
 
 </style>
@@ -3249,6 +3249,16 @@ function teamBlockFind(id){
   for(var i=0;i<DATA.teamBoard.length;i++)if(DATA.teamBoard[i].id===id)return DATA.teamBoard[i];
   return null;
 }
+function teamFieldGrow(el){
+  if(!el)return;
+  el.style.height="auto";
+  el.style.height=(el.scrollHeight+(el.offsetHeight-el.clientHeight))+"px";
+}
+function teamBoardGrowAll(root){
+  if(!root)return;
+  root.querySelectorAll(".team-block-title,.team-note-text,.team-block-text,.team-block-add textarea")
+    .forEach(function(el){teamFieldGrow(el);});
+}
 function teamBoardNewId(prefix){
   return prefix+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 }
@@ -3281,17 +3291,17 @@ function renderTeamNotes(){
     grid.innerHTML=blocks.map(function(b){
       var titleLabel=esc(b.title||(b.type==="text"?"Nota livre":"Lista de tarefas"));
       var head=editing
-        ? '<input class="team-block-title" type="text" maxlength="'+TEAM_BLOCK_TITLE_MAX+'" value="'+esc(b.title)+'" placeholder="Título do bloco…" data-team-block-title="'+esc(b.id)+'" aria-label="Título do bloco">'
+        ? '<textarea class="team-block-title" rows="1" maxlength="'+TEAM_BLOCK_TITLE_MAX+'" placeholder="Título do bloco…" data-team-block-title="'+esc(b.id)+'" aria-label="Título do bloco">'+esc(b.title)+'</textarea>'
         : '<span class="team-block-title-label">'+titleLabel+'</span>';
       var body="";
       if(b.type==="text"){
         body=editing
-          ? '<textarea class="team-block-text" maxlength="'+TEAM_BLOCK_TEXT_MAX+'" placeholder="Escreva livre aqui: ideias, lembretes, combinados do time…" data-team-block-text="'+esc(b.id)+'" aria-label="Texto da nota livre">'+esc(b.text)+'</textarea>'
+          ? '<textarea class="team-block-text" rows="1" maxlength="'+TEAM_BLOCK_TEXT_MAX+'" placeholder="Escreva livre aqui: ideias, lembretes, combinados do time…" data-team-block-text="'+esc(b.id)+'" aria-label="Texto da nota livre">'+esc(b.text)+'</textarea>'
           : '<div class="team-block-text-view'+(b.text?"":" empty")+'">'+esc(b.text||"Nota vazia.")+'</div>';
       }else{
         var items=b.items.length?b.items.map(function(n){
           var text=editing
-            ? '<input class="team-note-text" type="text" maxlength="'+TEAM_NOTE_TEXT_MAX+'" value="'+esc(n.text)+'" title="'+esc(n.text)+'" data-team-note-text="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" aria-label="Editar tarefa">'
+            ? '<textarea class="team-note-text" rows="1" maxlength="'+TEAM_NOTE_TEXT_MAX+'" data-team-note-text="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" aria-label="Editar tarefa">'+esc(n.text)+'</textarea>'
             : '<span class="team-note-label">'+esc(n.text||"Tarefa sem texto")+'</span>';
           return '<div class="team-note'+(n.done?' done':'')+'" data-team-note-id="'+esc(n.id)+'">'
             +'<input class="team-note-check" type="checkbox" data-team-note-done="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" '+(n.done?'checked ':'')+(editing?'':'disabled ')+'aria-label="Marcar tarefa como feita">'
@@ -3303,7 +3313,7 @@ function renderTeamNotes(){
         body='<div class="team-block-list" data-team-block-list="'+esc(b.id)+'">'+items+'</div>'
           +(editing
             ? '<form class="team-block-add" data-team-block-add="'+esc(b.id)+'">'
-              +'<input type="text" maxlength="'+TEAM_NOTE_TEXT_MAX+'" placeholder="'+(full?'Limite de '+TEAM_BLOCK_ITEMS_MAX+' tarefas atingido':'Nova tarefa…')+'" autocomplete="off" aria-label="Nova tarefa" '+(full?'disabled':'')+'>'
+              +'<textarea rows="1" maxlength="'+TEAM_NOTE_TEXT_MAX+'" placeholder="'+(full?'Limite de '+TEAM_BLOCK_ITEMS_MAX+' tarefas atingido':'Nova tarefa…')+'" autocomplete="off" aria-label="Nova tarefa" '+(full?'disabled':'')+'></textarea>'
               +'<button type="submit" aria-label="Adicionar tarefa" title="Adicionar tarefa" '+(full?'disabled':'')+'>+</button>'
               +'</form>'
             : '');
@@ -3315,8 +3325,15 @@ function renderTeamNotes(){
         +'</div>'+body+'</article>';
     }).join("");
   }
+  teamBoardGrowAll(grid);
   if(teamNotesBound)return;
   teamNotesBound=true;
+  var teamGrowTimer=null;
+  window.addEventListener("resize",function(){
+    clearTimeout(teamGrowTimer);
+    teamGrowTimer=setTimeout(function(){teamBoardGrowAll(grid);},80);
+  });
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){teamBoardGrowAll(grid);});
   function addBlock(type){
     if(!editing)return;
     normalizeTeamBoard(DATA);
@@ -3340,7 +3357,7 @@ function renderTeamNotes(){
     e.preventDefault();
     if(!editing)return;
     var block=teamBlockFind(form.getAttribute("data-team-block-add"));if(!block)return;
-    var field=form.querySelector("input");
+    var field=form.querySelector("textarea");
     var text=field?field.value.trim().slice(0,TEAM_NOTE_TEXT_MAX):"";
     if(!text){if(field)field.focus();return;}
     if(block.items.length>=TEAM_BLOCK_ITEMS_MAX){toast("Limite de "+TEAM_BLOCK_ITEMS_MAX+" tarefas neste bloco");return;}
@@ -3348,12 +3365,26 @@ function renderTeamNotes(){
     block.updatedAt=Date.now();
     saveData("Tarefa adicionada");
     renderTeamNotes();
-    var next=document.querySelector('[data-team-block-add="'+block.id+'"] input');
+    var next=document.querySelector('[data-team-block-add="'+block.id+'"] textarea');
     if(next)next.focus();
     var list=document.querySelector('[data-team-block-list="'+block.id+'"]');
     if(list)list.scrollTop=list.scrollHeight;
   });
+  grid.addEventListener("keydown",function(e){
+    if(!editing||e.key!=="Enter"||e.shiftKey)return;
+    var addField=e.target.closest?e.target.closest("[data-team-block-add] textarea"):null;
+    if(addField){
+      e.preventDefault();
+      var form=addField.closest("[data-team-block-add]");
+      if(form&&form.requestSubmit)form.requestSubmit();
+      else if(form)form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+      return;
+    }
+    var single=e.target.closest?e.target.closest("[data-team-block-title],[data-team-note-text]"):null;
+    if(single){e.preventDefault();single.blur();}
+  });
   grid.addEventListener("input",function(e){
+    if(e.target&&e.target.matches&&e.target.matches(".team-block-title,.team-note-text,.team-block-text,.team-block-add textarea"))teamFieldGrow(e.target);
     if(!editing)return;
     var title=e.target.closest("[data-team-block-title]");
     if(title){
@@ -5087,11 +5118,36 @@ function unlockSite(){
 })();
 
 // ---------- Sincronização em tempo real via Firebase Realtime Database ----------
-// Usa a API REST + streaming (EventSource) do Realtime Database, sem SDK.
-// FIREBASE_CONFIG fica no topo do arquivo; sem databaseURL, nada é enviado
-// e o site continua funcionando com localStorage, como antes.
+// Formato novo (25/12/2026, pedido do Victor: ele e o amigo editando ao
+// mesmo tempo sem um apagar a mudança do outro): em vez de salvar o
+// payload inteiro de uma vez no nó "mugiwara" (quem salvava por último
+// sobrescrevia o outro), cada parte vive separada no nó "mugiwara-v2",
+// item por item: cada herói da pool/Blind, cada combo, cada adversário
+// (picks, bans e prints separados), cada bloco e cada tarefa das
+// Anotações, cada print dos Picks, counters, ranking etc. Salvar manda
+// só os itens que mudaram (PATCH multi-path); receber mescla item a
+// item, preservando edição local ainda não enviada. Excluir apaga só
+// aquele item.
+// Migração: quem abre primeiro lê o payload antigo inteiro, guarda
+// backup local (e tenta gravar no nó de backup), e semeia o formato
+// novo com escrita condicional (ETag), sem apagar nada. O nó antigo
+// continua sendo atualizado como espelho, para uma aba ainda na versão
+// antiga enxergar as mudanças; edições vindas da versão antiga são
+// mescladas item a item (adições e alterações; exclusões da versão
+// antiga são ignoradas, para uma aba desatualizada não apagar item
+// novo). Se as regras do Firebase ainda não permitirem o nó novo
+// (HTTP 401/403), o site cai para a sincronização antiga inteira, como
+// antes, e tenta de novo depois — nada quebra antes da regra mudar.
+// Sem databaseURL, nada é enviado e o site salva só neste aparelho.
 var FIREBASE_STATE_KEY="mugiwara-firebase-state-v1";
+var FIREBASE_BACKUP_LS_KEY="cross-guild-backup-antes-sync-v2";
 var firebaseTimer=null, firebaseDirty=false, firebaseApplying=false, firebasePendingRemote=null, firebaseSource=null;
+var firebaseMode="unknown"; // unknown | v2 | legacy
+var firebaseInitializing=false, firebaseInitDone=false;
+var firebaseItemsSynced={}, firebaseItemsRemote={};
+var firebasePushInFlight=false, firebasePushQueued=false;
+var firebaseLegacySource=null, firebaseLastLegacyItems=null, firebaseLastLegacyPayload="";
+var firebaseMirrorTimer=null, firebaseUpgradeLastTry=0, firebaseRenderPending=false;
 var firebaseClientId=(function(){
   try{
     var id=localStorage.getItem("mugiwara-client-id-v1");
@@ -5101,7 +5157,10 @@ var firebaseClientId=(function(){
 })();
 try{ var _fbs=JSON.parse(localStorage.getItem(FIREBASE_STATE_KEY)||"null"); if(_fbs)firebaseDirty=!!_fbs.dirty; }catch(e){}
 function firebaseConfigured(){ return !!(window.FIREBASE_CONFIG&&FIREBASE_CONFIG.databaseURL); }
-function firebaseUrl(){ return String(FIREBASE_CONFIG.databaseURL).replace(/\/+$/,"")+"/mugiwara.json"; }
+function firebaseBaseUrl(){ return String(FIREBASE_CONFIG.databaseURL).replace(/\/+$/,""); }
+function firebaseUrl(){ return firebaseBaseUrl()+"/mugiwara.json"; }
+function firebaseV2Url(){ return firebaseBaseUrl()+"/mugiwara-v2.json"; }
+function firebaseBackupUrl(){ return firebaseBaseUrl()+"/mugiwara-backup-20261225.json"; }
 function firebaseSaveState(extra){
   var st={}; try{ st=JSON.parse(localStorage.getItem(FIREBASE_STATE_KEY)||"{}"); }catch(e){}
   st.dirty=firebaseDirty; if(extra)for(var k in extra)st[k]=extra[k];
@@ -5117,6 +5176,449 @@ function isEditingField(){
   var a=document.activeElement;
   return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable));
 }
+function firebasePersistLocal(){
+  try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }catch(e){}
+}
+function firebaseRenderRemote(){
+  if(isEditingField()){ firebaseRenderPending=true; return; }
+  renderAll(); renderDraft();
+}
+
+// ----- DATA <-> itens separados -----
+function syncEncSeg(s){
+  return String(s==null?"":s).split("").map(function(ch){
+    return /[A-Za-z0-9_-]/.test(ch)?ch:"~"+ch.charCodeAt(0).toString(16)+"~";
+  }).join("")||"~vazio~";
+}
+function syncHashStr(s){
+  var h=5381; s=String(s);
+  for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;
+  return h.toString(36);
+}
+function ensureComboIds(d){
+  if(!d||!Array.isArray(d.combos))return d;
+  var seen={};
+  d.combos.forEach(function(c){
+    if(!c||typeof c!=="object")return;
+    if(!c.id){
+      var base="combo-"+syncHashStr((c.heroes||[]).map(function(h){return h&&h.n;}).join("|")+"#"+(c.note||""));
+      var id=base,k=2;
+      while(seen[id])id=base+"-"+(k++);
+      c.id=id;
+    }
+    seen[c.id]=true;
+  });
+  return d;
+}
+var SYNC_KNOWN_KEYS={pool:1,flex:1,combos:1,teams:1,counters:1,ranking:1,saTeams:1,players:1,sandbox:1,teamNotes:1,teamBoard:1};
+function flattenData(d){
+  var items={};
+  function add(path,obj){ obj=clone(obj||{}); obj._v=2; items[path]=obj; }
+  function marker(section){ add(section+"/__meta",{kind:"section"}); }
+  d=d||{};
+  // Hero Pool: estrutura + um item por herói em cada célula
+  var pool=Array.isArray(d.pool)?d.pool:[];
+  add("pool/__meta",{tiers:pool.map(function(t){
+    return {id:t.id,label:t.label||"",sub:t.sub||"",cls:t.cls||"",
+      roles:(t.roles||[]).map(function(r){return r.role;})};
+  })});
+  pool.forEach(function(t){
+    (t.roles||[]).forEach(function(r,ri){
+      (r.heroes||[]).forEach(function(h,hi){
+        if(h&&h.n)add("pool/"+syncEncSeg(t.id)+"/"+ri+"/"+syncEncSeg(norm(canon(h.n))),
+          {n:canon(h.n),t:h.t||"",ord:hi*1000});
+      });
+    });
+  });
+  // Blind: um item por herói
+  marker("blind");
+  var blind=(Array.isArray(d.flex)&&d.flex[0]&&Array.isArray(d.flex[0].heroes))?d.flex[0].heroes:[];
+  blind.forEach(function(h,hi){
+    if(h&&h.n)add("blind/"+syncEncSeg(norm(canon(h.n))),{n:canon(h.n),ord:hi*1000});
+  });
+  // Combos: um item por combo
+  marker("combos"); ensureComboIds(d);
+  (Array.isArray(d.combos)?d.combos:[]).forEach(function(c,ci){
+    if(c&&c.id)add("combos/"+syncEncSeg(c.id),
+      {id:c.id,heroes:clone(c.heroes||[]),note:c.note||"",ord:ci*1000});
+  });
+  // Equipes: meta do adversário + picks, bans e prints separados
+  marker("teams");
+  (Array.isArray(d.teams)?d.teams:[]).forEach(function(t,ti){
+    if(!t||!t.id)return;
+    var base="teams/"+syncEncSeg(t.id);
+    var extraCols=(t.cols||[]).slice(OPPONENT_ROLES.length);
+    add(base+"/__meta",{id:t.id,name:t.name||"",meta:t.meta||"",link:t.link||"",
+      kpis:clone(t.kpis||[]),extraCols:clone(extraCols),ord:ti*1000});
+    (t.cols||[]).slice(0,OPPONENT_ROLES.length).forEach(function(col,ri){
+      (col.picks||[]).forEach(function(h,hi){
+        if(h&&h.n)add(base+"/pick/"+ri+"/"+syncEncSeg(norm(canon(h.n))),
+          {n:canon(h.n),hot:h.hot?1:0,ord:hi*1000});
+      });
+    });
+    (t.bans||[]).forEach(function(h,hi){
+      if(h&&h.n)add(base+"/ban/"+syncEncSeg(norm(canon(h.n))),
+        {n:canon(h.n),hot:h.hot?1:0,ord:hi*1000});
+    });
+    (t.blocks||[]).forEach(function(b,bi){
+      if(b&&b.id)add(base+"/block/"+syncEncSeg(b.id),
+        {id:b.id,title:b.title||"",note:b.note||"",image:b.image||"",
+         expanded:!!b.expanded,createdAt:b.createdAt||0,updatedAt:b.updatedAt||0,ord:bi*1000});
+    });
+  });
+  // Counters e ranking: um item por herói
+  marker("counters");
+  (Array.isArray(d.counters)?d.counters:[]).forEach(function(c,ci){
+    if(c&&c.hero){ var o=clone(c); o.ord=ci*1000; add("counters/"+syncEncSeg(norm(canon(c.hero))),o); }
+  });
+  marker("ranking");
+  (Array.isArray(d.ranking)?d.ranking:[]).forEach(function(r,ri){
+    if(r&&r.n)add("ranking/"+syncEncSeg(norm(canon(r.n))),{n:r.n,s:clone(r.s||[]),ord:ri*1000});
+  });
+  marker("sateams");
+  (Array.isArray(d.saTeams)?d.saTeams:[]).forEach(function(name,ni){
+    if(name)add("sateams/"+syncEncSeg(norm(name)),{name:name,ord:ni*1000});
+  });
+  // Picks: um item por bloco
+  marker("sandbox");
+  (Array.isArray(d.sandbox)?d.sandbox:[]).forEach(function(b,bi){
+    if(b&&b.id){ var o=clone(b); o.ord=bi*1000; add("sandbox/"+syncEncSeg(b.id),o); }
+  });
+  // Anotações: meta do bloco + uma tarefa por item
+  marker("board");
+  (Array.isArray(d.teamBoard)?d.teamBoard:[]).forEach(function(b,bi){
+    if(!b||!b.id)return;
+    var base="board/"+syncEncSeg(b.id);
+    add(base+"/__meta",{id:b.id,title:b.title||"",type:b.type||"tasks",text:b.text||"",
+      createdAt:b.createdAt||0,updatedAt:b.updatedAt||0,ord:bi*1000});
+    (b.items||[]).forEach(function(n,ni){
+      if(n&&n.id)add(base+"/task/"+syncEncSeg(n.id),
+        {id:n.id,text:n.text||"",done:!!n.done,createdAt:n.createdAt||0,
+         updatedAt:n.updatedAt||0,ord:ni*1000});
+    });
+  });
+  // Players (oculto, preservado) e qualquer campo futuro
+  add("players/__all",{value:clone(d.players||[])});
+  Object.keys(d).forEach(function(k){
+    if(!SYNC_KNOWN_KEYS[k])add("misc/"+syncEncSeg(k),{key:k,value:clone(d[k])});
+  });
+  return items;
+}
+function syncSorted(list){
+  return list.sort(function(a,b){
+    var d=(a.ord||0)-(b.ord||0);
+    if(d)return d;
+    return String(a._key||"").localeCompare(String(b._key||""));
+  });
+}
+function unflattenData(items,base){
+  var d=clone(base||DEFAULT_DATA);
+  function entries(prefix){
+    var out=[];
+    Object.keys(items).forEach(function(p){
+      if(p.indexOf(prefix)===0){
+        var o=clone(items[p]); o._key=p; out.push(o);
+      }
+    });
+    return out;
+  }
+  function has(prefix){
+    return Object.keys(items).some(function(p){return p.indexOf(prefix)===0;});
+  }
+  // Hero Pool
+  if(has("pool/")){
+    var meta=items["pool/__meta"];
+    var tiers=(meta&&Array.isArray(meta.tiers)&&meta.tiers.length)?meta.tiers
+      :(d.pool||[]).map(function(t){return {id:t.id,label:t.label,sub:t.sub,cls:t.cls,
+          roles:(t.roles||[]).map(function(r){return r.role;})};});
+    d.pool=tiers.map(function(t){
+      return {id:t.id,label:t.label||"",sub:t.sub||"",cls:t.cls||"",
+        roles:(t.roles||[]).map(function(role,ri){
+          var heroes=entries("pool/"+syncEncSeg(t.id)+"/"+ri+"/");
+          return {role:role,heroes:syncSorted(heroes).map(function(h){
+            return {n:h.n,t:h.t||""}; })};
+        })};
+    });
+  }
+  if(has("blind/")){
+    var bh=entries("blind/").filter(function(h){return h.n;});
+    d.flex=[{title:"Blind",heroes:syncSorted(bh).map(function(h){
+      return {n:h.n,t:"B"}; })}];
+  }
+  if(has("combos/")){
+    var combos=entries("combos/").filter(function(c){return c.id;});
+    d.combos=syncSorted(combos).map(function(c){
+      return {id:c.id,heroes:c.heroes||[],note:c.note||""}; });
+  }
+  if(has("teams/")){
+    var teamIds={};
+    Object.keys(items).forEach(function(p){
+      var m=p.match(/^teams\/([^/]+)\//); if(m)teamIds[m[1]]=true;
+    });
+    var teams=Object.keys(teamIds).map(function(encId){
+      var base="teams/"+encId+"/";
+      var meta=items[base+"__meta"]||{};
+      var cols=OPPONENT_ROLES.map(function(role,ri){
+        var picks=entries(base+"pick/"+ri+"/").filter(function(h){return h.n;});
+        return {role:role,picks:syncSorted(picks).map(function(h){
+          var o={n:h.n}; if(h.hot)o.hot=1; return o; })};
+      }).concat(clone(meta.extraCols||[]));
+      var bans=entries(base+"ban/").filter(function(h){return h.n;});
+      var blocks=entries(base+"block/").filter(function(b){return b.id;});
+      return {id:meta.id||encId,name:meta.name||"Adversário",cols:cols,
+        bans:syncSorted(bans).map(function(h){
+          var o={n:h.n}; if(h.hot)o.hot=1; return o; }),
+        blocks:syncSorted(blocks).map(function(b){
+          var o={id:b.id,title:b.title||"",note:b.note||"",image:b.image||"",
+            createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||Date.now()};
+          if(b.expanded)o.expanded=true; return o; }),
+        meta:meta.meta||"",link:meta.link||"",kpis:meta.kpis||[],ord:meta.ord||0};
+    });
+    d.teams=syncSorted(teams).map(function(t){ delete t.ord; return t; });
+  }
+  if(has("counters/")){
+    var counters=entries("counters/").filter(function(c){return c.hero;});
+    d.counters=syncSorted(counters).map(function(c){
+      delete c._v; delete c.ord; delete c._key;
+      if(!Array.isArray(c.list))c.list=[];
+      return c; });
+  }
+  if(has("ranking/")){
+    var ranking=entries("ranking/").filter(function(r){return r.n;});
+    d.ranking=syncSorted(ranking).map(function(r){
+      return {n:r.n,s:Array.isArray(r.s)?r.s:[]}; });
+  }
+  if(has("sateams/")){
+    var sa=entries("sateams/").filter(function(x){return x.name;});
+    d.saTeams=syncSorted(sa).map(function(x){return x.name;});
+  }
+  if(has("sandbox/")){
+    var sb=entries("sandbox/").filter(function(b){return b.id;});
+    d.sandbox=syncSorted(sb).map(function(b){
+      delete b._v; delete b.ord; delete b._key; return b; });
+  }
+  if(has("board/")){
+    var blockIds={};
+    Object.keys(items).forEach(function(p){
+      var m=p.match(/^board\/([^/]+)\//); if(m)blockIds[m[1]]=true;
+    });
+    var blocks=Object.keys(blockIds).map(function(encId){
+      var base="board/"+encId+"/";
+      var meta=items[base+"__meta"]||{};
+      var tasks=entries(base+"task/").filter(function(n){return n.id;});
+      return {id:meta.id||encId,title:meta.title||"",
+        type:meta.type==="text"?"text":"tasks",text:meta.text||"",
+        items:syncSorted(tasks).map(function(n){
+          return {id:n.id,text:n.text||"",done:!!n.done,
+            createdAt:n.createdAt||Date.now(),updatedAt:n.updatedAt||Date.now()}; }),
+        createdAt:meta.createdAt||Date.now(),updatedAt:meta.updatedAt||Date.now(),
+        ord:meta.ord||0};
+    });
+    d.teamBoard=syncSorted(blocks).map(function(b){ delete b.ord; return b; });
+  }
+  if(items["players/__all"])d.players=clone(items["players/__all"].value||[]);
+  entries("misc/").forEach(function(o){ if(o.key)d[o.key]=clone(o.value); });
+  return migrateTierNames(d);
+}
+function diffItems(local,synced){
+  var patch={};
+  Object.keys(local).forEach(function(p){
+    if(JSON.stringify(local[p])!==JSON.stringify(synced[p]))patch[p]=local[p];
+  });
+  Object.keys(synced).forEach(function(p){
+    if(!(p in local))patch[p]=null;
+  });
+  return patch;
+}
+function applyPatchToItems(items,patch){
+  var out=clone(items||{});
+  Object.keys(patch||{}).forEach(function(p){
+    if(patch[p]===null)delete out[p]; else out[p]=clone(patch[p]);
+  });
+  return out;
+}
+function nestedFromItems(items){
+  var root={};
+  Object.keys(items).forEach(function(p){
+    var parts=p.split("/"),node=root;
+    for(var i=0;i<parts.length-1;i++){
+      if(!node[parts[i]]||typeof node[parts[i]]!=="object")node[parts[i]]={};
+      node=node[parts[i]];
+    }
+    node[parts[parts.length-1]]=clone(items[p]);
+  });
+  return root;
+}
+function itemsFromNested(node,prefix,out){
+  out=out||{}; prefix=prefix||"";
+  if(!node||typeof node!=="object")return out;
+  if(node._v){ if(prefix)out[prefix]=clone(node); return out; }
+  Object.keys(node).forEach(function(k){
+    itemsFromNested(node[k],prefix?prefix+"/"+k:k,out);
+  });
+  return out;
+}
+function firebaseFetchJson(url,opts){
+  opts=opts||{};
+  return fetch(url,opts).then(function(r){
+    return r.text().then(function(txt){
+      var json=null; try{ json=txt?JSON.parse(txt):null; }catch(e){}
+      return {status:r.status,ok:r.ok,json:json,etag:r.headers.get("ETag")};
+    });
+  });
+}
+function firebaseMeta(){ return {updatedAt:Date.now(),clientId:firebaseClientId,version:2}; }
+
+// ----- Envio por itens (formato novo) -----
+function firebasePushItems(){
+  if(firebaseMode!=="v2"||firebaseApplying)return Promise.resolve();
+  if(firebasePushInFlight){ firebasePushQueued=true; return Promise.resolve(); }
+  if(!navigator.onLine){
+    firebaseDirty=true; firebaseSaveState({});
+    setFirebaseStatus("Sem internet — edição salva neste aparelho e sobe quando a conexão voltar.","err");
+    return Promise.resolve();
+  }
+  var patch=diffItems(flattenData(DATA),firebaseItemsSynced);
+  if(!Object.keys(patch).length){
+    firebaseDirty=false; firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
+    setFirebaseStatus("✓ Sincronizado em tempo real","ok");
+    scheduleLegacyMirror();
+    return Promise.resolve();
+  }
+  firebasePushInFlight=true;
+  setFirebaseStatus("Enviando edição…","busy");
+  var body={meta:firebaseMeta()};
+  Object.keys(patch).forEach(function(p){ body["items/"+p]=patch[p]; });
+  return firebaseFetchJson(firebaseV2Url(),{method:"PATCH",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+  .then(function(res){
+    firebasePushInFlight=false;
+    if(res.status===401||res.status===403){
+      // Regras voltaram a negar o nó novo: cai para o formato antigo.
+      firebaseMode="legacy"; firebaseInitDone=true;
+      setFirebaseStatus("Sincronização antiga ativa — as regras do Firebase ainda não permitem o formato novo.","err");
+      startLegacyListener(); return firebasePushLegacy();
+    }
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    firebaseItemsSynced=applyPatchToItems(firebaseItemsSynced,patch);
+    firebaseItemsRemote=applyPatchToItems(firebaseItemsRemote,patch);
+    var still=diffItems(flattenData(DATA),firebaseItemsSynced);
+    firebaseDirty=!!Object.keys(still).length;
+    firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
+    if(firebaseDirty||firebasePushQueued){ firebasePushQueued=false; return firebasePushItems(); }
+    setFirebaseStatus("✓ Sincronizado em tempo real","ok");
+    scheduleLegacyMirror();
+  }).catch(function(err){
+    firebasePushInFlight=false; firebaseDirty=true; firebaseSaveState({});
+    setFirebaseStatus("Erro ao enviar ("+(err&&err.message?err.message:"sem conexão")+") — edição salva neste aparelho.","err");
+  });
+}
+function scheduleLegacyMirror(){
+  if(firebaseMode!=="v2")return;
+  if(firebaseMirrorTimer)clearTimeout(firebaseMirrorTimer);
+  firebaseMirrorTimer=setTimeout(function(){
+    var payload=JSON.stringify(DATA);
+    if(payload===firebaseLastLegacyPayload)return;
+    var itemsAtSend=flattenData(DATA);
+    firebaseFetchJson(firebaseUrl(),{method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({payload:payload,updatedAt:Date.now(),clientId:firebaseClientId})})
+    .then(function(res){
+      if(res.ok){ firebaseLastLegacyPayload=payload; firebaseLastLegacyItems=itemsAtSend; }
+    }).catch(function(){});
+  },700);
+}
+// ----- Recebimento por itens (formato novo) -----
+function applyRemoteItems(newRemote){
+  var pending=diffItems(flattenData(DATA),firebaseItemsSynced);
+  var merged=applyPatchToItems(newRemote,pending);
+  firebaseItemsRemote=clone(newRemote);
+  firebaseItemsSynced=clone(newRemote);
+  var newData=unflattenData(merged,DATA);
+  if(JSON.stringify(newData)!==JSON.stringify(DATA)){
+    DATA=newData; firebasePersistLocal(); firebaseRenderRemote();
+  }
+  firebaseDirty=!!Object.keys(pending).length;
+  firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
+  setFirebaseStatus("✓ Sincronizado em tempo real","ok");
+  if(firebaseDirty)firebasePushItems();
+  scheduleLegacyMirror();
+}
+function handleV2Event(ev){
+  var msg; try{ msg=JSON.parse(ev.data); }catch(e){ return; }
+  if(!msg||typeof msg.path!=="string")return;
+  var newRemote=clone(firebaseItemsRemote);
+  if(msg.path==="/"){
+    if(ev.type==="put"){
+      newRemote=itemsFromNested(msg.data&&msg.data.items);
+    }else{ // patch com chaves "items/..." e "meta"
+      var patch={};
+      Object.keys(msg.data||{}).forEach(function(k){
+        if(k.indexOf("items/")===0)patch[k.slice(6)]=msg.data[k];
+      });
+      newRemote=applyPatchToItems(newRemote,patch);
+    }
+  }else if(msg.path.indexOf("/items/")===0){
+    var prefix=msg.path.slice(7);
+    if(msg.data===null){
+      Object.keys(newRemote).forEach(function(p){
+        if(p===prefix||p.indexOf(prefix+"/")===0)delete newRemote[p];
+      });
+    }else if(msg.data&&msg.data._v){
+      newRemote[prefix]=clone(msg.data);
+    }else{
+      var sub=itemsFromNested(msg.data,prefix);
+      if(ev.type==="put"){
+        Object.keys(newRemote).forEach(function(p){
+          if(p===prefix||p.indexOf(prefix+"/")===0)delete newRemote[p];
+        });
+      }
+      Object.keys(sub).forEach(function(p){ newRemote[p]=sub[p]; });
+    }
+  }else{
+    return;
+  }
+  if(firebaseMode==="v2"&&firebaseInitDone)applyRemoteItems(newRemote);
+}
+function startV2Listener(){
+  if(firebaseSource)return;
+  try{
+    firebaseSource=new EventSource(firebaseV2Url());
+    firebaseSource.addEventListener("put",handleV2Event);
+    firebaseSource.addEventListener("patch",handleV2Event);
+    firebaseSource.onerror=function(){
+      if(firebaseMode==="v2")setFirebaseStatus("Reconectando à sincronização…","busy");
+    };
+  }catch(e){}
+}
+// Edição vinda de uma aba ainda na versão antiga (payload inteiro):
+// mescla só adições e alterações, nunca exclusões, para uma aba
+// desatualizada não apagar item criado no formato novo.
+function handleLegacyPayloadInV2(remote){
+  if(!remote||typeof remote.payload!=="string")return;
+  if(remote.clientId===firebaseClientId)return;
+  if(remote.payload===firebaseLastLegacyPayload)return;
+  var parsed; try{ parsed=JSON.parse(remote.payload); }catch(e){ return; }
+  if(!validateSyncData(parsed))return;
+  var incoming=flattenData(migrateTierNames(clone(parsed)));
+  var baseline=firebaseLastLegacyItems||firebaseItemsSynced;
+  var current=flattenData(DATA);
+  var changes={};
+  Object.keys(incoming).forEach(function(p){
+    if(JSON.stringify(incoming[p])!==JSON.stringify(baseline[p])
+        &&JSON.stringify(incoming[p])!==JSON.stringify(current[p]))
+      changes[p]=incoming[p];
+  });
+  firebaseLastLegacyItems=incoming;
+  firebaseLastLegacyPayload=remote.payload;
+  if(!Object.keys(changes).length)return;
+  var mergedItems=applyPatchToItems(flattenData(DATA),changes);
+  DATA=unflattenData(mergedItems,DATA);
+  firebasePersistLocal(); firebaseRenderRemote();
+  firebaseDirty=true; firebaseSaveState({});
+  firebasePushItems();
+}
+// ----- Formato antigo (fallback enquanto as regras não mudam) -----
 function applyFirebaseRemote(remote){
   if(!remote||typeof remote.payload!=="string")return;
   if(remote.clientId===firebaseClientId)return;
@@ -5130,71 +5632,263 @@ function applyFirebaseRemote(remote){
   preserveOpponentData(parsed,DATA);preserveTeamNotes(parsed,DATA);
   DATA=migrateTierNames(parsed);
   if(keepSandboxFb)DATA.sandbox=keepSandboxFb;
-  try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }catch(e){}
+  firebasePersistLocal();
   firebaseApplying=false; firebaseDirty=false; firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
   renderAll(); renderDraft();
   setFirebaseStatus("✓ Atualizado em tempo real","ok");
 }
-function firebasePushNow(){
+function firebasePushLegacy(){
   if(!firebaseConfigured()||firebaseApplying)return Promise.resolve();
   if(!navigator.onLine){ firebaseDirty=true; firebaseSaveState({}); setFirebaseStatus("Sem internet — edição salva neste aparelho e sobe quando a conexão voltar.","err"); return Promise.resolve(); }
   setFirebaseStatus("Enviando edição…","busy");
-  var body={payload:JSON.stringify(DATA),updatedAt:Date.now(),clientId:firebaseClientId};
-  return fetch(firebaseUrl(),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){
-    if(!r.ok)throw new Error("HTTP "+r.status);
+  var payload=JSON.stringify(DATA);
+  var body={payload:payload,updatedAt:Date.now(),clientId:firebaseClientId};
+  return firebaseFetchJson(firebaseUrl(),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(res){
+    if(!res.ok)throw new Error("HTTP "+res.status);
     firebaseDirty=false; firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
+    firebaseLastLegacyPayload=payload; firebaseLastLegacyItems=flattenData(DATA);
     setFirebaseStatus("✓ Sincronizado em tempo real","ok");
   }).catch(function(err){
     firebaseDirty=true; firebaseSaveState({});
     setFirebaseStatus("Erro ao enviar ("+(err&&err.message?err.message:"sem conexão")+") — edição salva neste aparelho.","err");
   });
 }
+function firebasePushNow(){
+  return firebaseMode==="v2"?firebasePushItems():firebasePushLegacy();
+}
+function startLegacyListener(){
+  if(firebaseLegacySource)return;
+  try{
+    firebaseLegacySource=new EventSource(firebaseUrl());
+    var onEvent=function(ev){
+      try{
+        var msg=JSON.parse(ev.data);
+        if(msg&&msg.data&&typeof msg.data==="object"&&typeof msg.data.payload==="string"){
+          if(firebaseMode==="v2")handleLegacyPayloadInV2(msg.data);
+          else applyFirebaseRemote(msg.data);
+        }
+      }catch(e){}
+    };
+    firebaseLegacySource.addEventListener("put",onEvent);
+    firebaseLegacySource.addEventListener("patch",onEvent);
+    firebaseLegacySource.onerror=function(){
+      if(firebaseMode==="legacy")setFirebaseStatus("Reconectando à sincronização…","busy");
+    };
+  }catch(e){}
+}
 function firebaseOnLocalSave(){
   if(!firebaseConfigured()||firebaseApplying)return;
   firebaseDirty=true; firebaseSaveState({});
   if(firebaseTimer)clearTimeout(firebaseTimer);
-  firebaseTimer=setTimeout(firebasePushNow,500);
+  firebaseTimer=setTimeout(function(){
+    if(firebaseMode==="v2")firebasePushItems();
+    else if(firebaseMode==="legacy")firebaseTryUpgradeOrPush();
+    else if(!firebaseInitializing)initFirebaseSync();
+  },450);
+}
+// ----- Entrada no formato novo / migração -----
+function enterV2Mode(remoteItems,forceDirtyMerge,metaUpdatedAt){
+  firebaseMode="v2";
+  firebaseItemsRemote=clone(remoteItems);
+  firebaseItemsSynced=clone(remoteItems);
+  var finish=function(){
+    firebaseInitDone=true; firebaseInitializing=false;
+    startV2Listener(); startLegacyListener();
+    setFirebaseStatus("✓ Sincronizado em tempo real","ok");
+    if(firebaseDirty)firebasePushItems();
+    scheduleLegacyMirror();
+  };
+  if(firebaseDirty){
+    // Edição local ainda não enviada: a base de comparação é o payload
+    // antigo, para só o que mudou aqui entrar por cima do formato novo.
+    return firebaseFetchJson(firebaseUrl()).then(function(res){
+      var baseline=null;
+      if(res.ok&&res.json&&typeof res.json.payload==="string"){
+        try{
+          var parsed=JSON.parse(res.json.payload);
+          if(validateSyncData(parsed)){
+            baseline=flattenData(migrateTierNames(clone(parsed)));
+            firebaseLastLegacyItems=baseline;
+            firebaseLastLegacyPayload=res.json.payload;
+          }
+        }catch(e){}
+      }
+      var pending=baseline?diffItems(flattenData(DATA),baseline):{};
+      var merged=applyPatchToItems(remoteItems,pending);
+      DATA=unflattenData(merged,DATA);
+      firebasePersistLocal(); renderAll(); renderDraft();
+      firebaseDirty=!!Object.keys(pending).length;
+      finish();
+    }).catch(function(){ finish(); });
+  }
+  // Sem edição local pendente: adota o formato novo. Exceção: se o nó
+  // antigo foi escrito DEPOIS da semeadura (edição feita numa aba da
+  // versão antiga), mescla adições/alterações dele, sem exclusões.
+  return firebaseFetchJson(firebaseUrl()).then(function(res){
+    var merged=remoteItems,legacyChanges={};
+    if(res.ok&&res.json&&typeof res.json.payload==="string"
+        &&(res.json.updatedAt||0)>(metaUpdatedAt||0)){
+      try{
+        var parsed=JSON.parse(res.json.payload);
+        if(validateSyncData(parsed)){
+          var incoming=flattenData(migrateTierNames(clone(parsed)));
+          Object.keys(incoming).forEach(function(p){
+            if(JSON.stringify(incoming[p])!==JSON.stringify(remoteItems[p]))
+              legacyChanges[p]=incoming[p];
+          });
+          firebaseLastLegacyItems=incoming;
+          firebaseLastLegacyPayload=res.json.payload;
+        }
+      }catch(e){}
+    }
+    if(Object.keys(legacyChanges).length)
+      merged=applyPatchToItems(remoteItems,legacyChanges);
+    DATA=unflattenData(merged,DATA);
+    firebasePersistLocal(); renderAll(); renderDraft();
+    firebaseDirty=!!Object.keys(legacyChanges).length;
+    if(!firebaseDirty)firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
+    finish();
+  }).catch(function(){
+    DATA=unflattenData(remoteItems,DATA);
+    firebasePersistLocal(); renderAll(); renderDraft();
+    firebaseDirty=false; finish();
+  });
+}
+function migrateToV2(etag){
+  return firebaseFetchJson(firebaseUrl()).then(function(res){
+    var legacyData=null,legacyPayload="";
+    if(res.ok&&res.json&&typeof res.json.payload==="string"){
+      legacyPayload=res.json.payload;
+      try{
+        var parsed=JSON.parse(legacyPayload);
+        if(validateSyncData(parsed))legacyData=migrateTierNames(clone(parsed));
+      }catch(e){}
+    }
+    // Backup antes de qualquer mudança de estrutura: local sempre, e
+    // tentativa no nó de backup do Firebase (se a regra permitir).
+    backupLocalData("antes da migração da sincronização por partes");
+    try{
+      localStorage.setItem(FIREBASE_BACKUP_LS_KEY,JSON.stringify({
+        ts:new Date().toLocaleString("pt-BR"),
+        payload:legacyPayload||JSON.stringify(DATA)}));
+    }catch(e){}
+    firebaseFetchJson(firebaseBackupUrl(),{method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({payload:legacyPayload||JSON.stringify(DATA),
+        updatedAt:Date.now(),clientId:firebaseClientId})}).catch(function(){});
+    var source;
+    if(legacyData){
+      if(!Array.isArray(legacyData.sandbox)&&Array.isArray(DATA.sandbox)&&DATA.sandbox.length)
+        legacyData.sandbox=clone(DATA.sandbox);
+      if(firebaseDirty){
+        var pending=diffItems(flattenData(DATA),flattenData(legacyData));
+        source=unflattenData(applyPatchToItems(flattenData(legacyData),pending),DATA);
+      }else{
+        source=legacyData;
+      }
+      firebaseLastLegacyItems=flattenData(legacyData);
+      firebaseLastLegacyPayload=legacyPayload;
+    }else{
+      source=DATA;
+    }
+    var items=flattenData(source);
+    var headers={"Content-Type":"application/json"};
+    if(etag)headers["If-Match"]=etag;
+    return firebaseFetchJson(firebaseV2Url(),{method:"PUT",headers:headers,
+      body:JSON.stringify({items:nestedFromItems(items),meta:firebaseMeta()})})
+    .then(function(putRes){
+      if(putRes.status===412){
+        // O amigo semeou primeiro: lê o formato novo e mescla.
+        return firebaseFetchJson(firebaseV2Url()).then(function(getRes){
+          if(getRes.ok&&getRes.json&&getRes.json.items)
+            return enterV2Mode(itemsFromNested(getRes.json.items),true,getRes.json.meta&&getRes.json.meta.updatedAt);
+          return enterLegacyMode();
+        });
+      }
+      if(putRes.status===401||putRes.status===403)return enterLegacyMode();
+      if(!putRes.ok)throw new Error("HTTP "+putRes.status);
+      DATA=source; firebasePersistLocal(); renderAll(); renderDraft();
+      firebaseDirty=false; firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
+      return enterV2Mode(items,false,Date.now());
+    });
+  });
+}
+function enterLegacyMode(){
+  firebaseMode="legacy"; firebaseInitDone=true; firebaseInitializing=false;
+  startLegacyListener();
+  return firebaseFetchJson(firebaseUrl()).then(function(res){
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    var remote=res.json;
+    if(!remote){ firebaseDirty=true; return firebasePushLegacy(); }
+    if(typeof remote.payload==="string"){
+      firebaseLastLegacyPayload=remote.payload;
+      try{
+        var parsed=JSON.parse(remote.payload);
+        if(validateSyncData(parsed))firebaseLastLegacyItems=flattenData(migrateTierNames(clone(parsed)));
+      }catch(e){}
+    }
+    if(firebaseDirty)return firebasePushLegacy();
+    applyFirebaseRemote(remote);
+    setFirebaseStatus("✓ Sincronizado em tempo real","ok");
+  }).catch(function(err){
+    setFirebaseStatus("Erro ao conectar ("+(err&&err.message?err.message:"sem conexão")+") — salvando neste aparelho.","err");
+  });
+}
+function firebaseTryUpgradeOrPush(){
+  var now=Date.now();
+  if(now-firebaseUpgradeLastTry<20000)return firebasePushLegacy();
+  firebaseUpgradeLastTry=now;
+  return firebaseFetchJson(firebaseV2Url(),{headers:{"X-Firebase-ETag":"true"}})
+  .then(function(res){
+    if(res.status===401||res.status===403)return firebasePushLegacy();
+    if(!res.ok)return firebasePushLegacy();
+    firebaseInitializing=true;
+    if(res.json&&res.json.items)return enterV2Mode(itemsFromNested(res.json.items),true,res.json.meta&&res.json.meta.updatedAt);
+    return migrateToV2(res.etag);
+  }).catch(function(){ return firebasePushLegacy(); });
 }
 function initFirebaseSync(){
   if(!firebaseConfigured()){
     setFirebaseStatus("Aguardando a configuração do Firebase — por enquanto, salvando só neste aparelho.");
     return;
   }
+  if(firebaseInitializing||firebaseInitDone)return;
+  firebaseInitializing=true;
   setFirebaseStatus("Conectando à sincronização em tempo real…","busy");
-  fetch(firebaseUrl()).then(function(r){
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    return r.json();
-  }).then(function(remote){
-    if(!remote){
-      // Banco vazio: semeia com os dados deste aparelho (primeira abertura no PC do Victor).
-      firebaseDirty=true; return firebasePushNow();
+  firebaseFetchJson(firebaseV2Url(),{headers:{"X-Firebase-ETag":"true"}})
+  .then(function(res){
+    if(res.status===401||res.status===403){
+      // Regras ainda não permitem o nó novo: formato antigo, como antes.
+      return enterLegacyMode();
     }
-    if(firebaseDirty){ return firebasePushNow(); } // última escrita vence
-    applyFirebaseRemote(remote);
-    setFirebaseStatus("✓ Sincronizado em tempo real","ok");
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    if(res.json&&res.json.items)
+      return enterV2Mode(itemsFromNested(res.json.items),false,res.json.meta&&res.json.meta.updatedAt);
+    return migrateToV2(res.etag);
   }).catch(function(err){
+    firebaseInitializing=false;
     setFirebaseStatus("Erro ao conectar ("+(err&&err.message?err.message:"sem conexão")+") — salvando neste aparelho.","err");
   });
-  try{
-    firebaseSource=new EventSource(firebaseUrl());
-    var onEvent=function(ev){
-      try{
-        var msg=JSON.parse(ev.data);
-        if(msg&&msg.data&&typeof msg.data==="object"&&typeof msg.data.payload==="string")applyFirebaseRemote(msg.data);
-        else if(msg&&msg.path==="/"&&msg.data===null){ /* apagado remotamente: mantém local */ }
-      }catch(e){}
-    };
-    firebaseSource.addEventListener("put",onEvent);
-    firebaseSource.addEventListener("patch",onEvent);
-    firebaseSource.onerror=function(){ if(firebaseConfigured())setFirebaseStatus("Reconectando à sincronização…","busy"); };
-  }catch(e){}
-  window.addEventListener("online",function(){ if(firebaseDirty)firebasePushNow(); });
-  document.addEventListener("focusout",function(){
-    setTimeout(function(){
-      if(firebasePendingRemote&&!isEditingField()){ var r=firebasePendingRemote; firebasePendingRemote=null; applyFirebaseRemote(r); }
-    },50);
-  });
 }
+window.addEventListener("online",function(){
+  if(!firebaseConfigured())return;
+  if(!firebaseInitDone&&!firebaseInitializing)initFirebaseSync();
+  else if(firebaseDirty)firebasePushNow();
+});
+document.addEventListener("focusout",function(){
+  setTimeout(function(){
+    if(firebasePendingRemote&&!isEditingField()){
+      var r=firebasePendingRemote; firebasePendingRemote=null; applyFirebaseRemote(r);
+    }
+    if(firebaseRenderPending&&!isEditingField()){
+      firebaseRenderPending=false; renderAll(); renderDraft();
+    }
+  },50);
+});
+window.__cgSync={mode:function(){return firebaseMode;},
+  data:function(){return DATA;},
+  items:function(){return flattenData(DATA);}};
+
 
 // ---------- Ganchos nos renders/salvamentos existentes ----------
 (function(){
