@@ -1736,6 +1736,13 @@ body:not(.editing) .team-board-actions .team-board-add-btn{display:none!importan
 .team-note:hover{background:rgba(127,168,201,.07)}
 .team-note-check{width:16px;height:16px;min-height:16px;margin:5px 0 0;accent-color:#7FA8C9;cursor:pointer}
 .team-note-check:disabled{cursor:default;opacity:.75}
+/* Lista de recordação (26/12/2026): itens sem caixinha, só marcador,
+   pra não parecer tarefa. Mesmo texto inteiro das tarefas. */
+.team-list-marker{color:#7FA8C9;font-size:15px;line-height:1;text-align:center;margin-top:7px;user-select:none}
+.team-block-convert{flex:0 0 auto;margin-top:2px;height:26px;min-height:26px;padding:0 8px;
+  border:1px solid rgba(148,184,201,.25);border-radius:999px;background:transparent;
+  color:var(--muted);font-family:inherit;font-size:10.5px;font-weight:750;cursor:pointer;white-space:nowrap}
+.team-block-convert:hover{background:rgba(127,168,201,.16);color:#fff}
 .team-note-text,.team-note-label{min-width:0;width:100%;box-sizing:border-box;font-size:13px;line-height:1.25;color:var(--text)}
 .team-note-text{height:auto;min-height:27px;padding:3px 6px;border:1px solid transparent;border-radius:7px;background:transparent;font-family:inherit;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .team-note-text:hover{border-color:rgba(148,184,201,.18);background:rgba(255,255,255,.025)}
@@ -1832,11 +1839,12 @@ body:not(.editing) .team-block-add{display:none!important}
      <div class="team-board-head">
        <div>
          <h2 id="teamNotesTitle">Anotações do time</h2>
-         <p>Quadro livre do time: tarefas, ideias e lembretes — tudo editável direto e sincronizado.</p>
+         <p>Quadro livre do time: tarefas, listas pra recordar, ideias e lembretes — tudo editável direto e sincronizado.</p>
        </div>
        <div class="team-board-actions">
          <span class="team-board-count" id="teamNotesCount"></span>
          <button class="team-board-add-btn" id="addTeamTaskBlock" type="button">+ Lista de tarefas</button>
+         <button class="team-board-add-btn" id="addTeamListBlock" type="button">+ Lista</button>
          <button class="team-board-add-btn" id="addTeamTextBlock" type="button">+ Nota livre</button>
        </div>
      </div>
@@ -2401,7 +2409,8 @@ function preserveOpponentData(incoming,local){
 }
 
 // Anotações do time (25/12/2026): quadro livre no header, em várias
-// colunas de blocos (lista de tarefas ou nota de texto livre),
+// colunas de blocos (lista de tarefas, lista de recordação sem
+// caixinha ou nota de texto livre),
 // sincronizado junto com o restante de DATA. A lista única anterior
 // (DATA.teamNotes) migra para um bloco de tarefas, sem perder nada,
 // e continua espelhada no payload para rollback compatível.
@@ -2429,9 +2438,9 @@ function normalizeTeamBoard(d){
       var id=String(b.id||("board-"+i+"-"+Date.now()));
       if(seenBlocks[id])id=id+"-"+i;
       seenBlocks[id]=true;
-      var type=(b.type==="text")?"text":"tasks";
+      var type=(b.type==="text"||b.type==="list")?b.type:"tasks";
       return {id:id,title:String(b.title||"").slice(0,TEAM_BLOCK_TITLE_MAX),type:type,
-        items:type==="tasks"?normalizeTeamNoteItems(b.items):[],
+        items:type!=="text"?normalizeTeamNoteItems(b.items):[],
         text:String(b.text||"").slice(0,TEAM_BLOCK_TEXT_MAX),
         createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};
     }).slice(0,TEAM_BOARD_MAX);
@@ -3289,17 +3298,17 @@ function renderTeamNotes(){
       ? blocks.length+(blocks.length===1?" bloco":" blocos")+(totalTasks?" • "+doneTasks+" de "+totalTasks+" tarefas feitas":"")
       : "";
   }
-  ["addTeamTaskBlock","addTeamTextBlock"].forEach(function(id){
+  ["addTeamTaskBlock","addTeamListBlock","addTeamTextBlock"].forEach(function(id){
     var btn=document.getElementById(id);
     if(btn)btn.disabled=blocks.length>=TEAM_BOARD_MAX;
   });
   if(!blocks.length){
     grid.innerHTML='<div class="team-board-empty"><b>Nenhum bloco ainda.</b><br>'
-      +(editing?'Use “+ Lista de tarefas” ou “+ Nota livre” acima para montar o quadro do time.':'')
+      +(editing?'Use “+ Lista de tarefas”, “+ Lista” ou “+ Nota livre” acima para montar o quadro do time.':'')
       +'</div>';
   }else{
     grid.innerHTML=blocks.map(function(b){
-      var titleLabel=esc(b.title||(b.type==="text"?"Nota livre":"Lista de tarefas"));
+      var titleLabel=esc(b.title||(b.type==="text"?"Nota livre":b.type==="list"?"Lista":"Lista de tarefas"));
       var head=editing
         ? '<textarea class="team-block-title" rows="1" maxlength="'+TEAM_BLOCK_TITLE_MAX+'" placeholder="Título do bloco…" data-team-block-title="'+esc(b.id)+'" aria-label="Título do bloco">'+esc(b.title)+'</textarea>'
         : '<span class="team-block-title-label">'+titleLabel+'</span>';
@@ -3309,28 +3318,34 @@ function renderTeamNotes(){
           ? '<textarea class="team-block-text" rows="1" maxlength="'+TEAM_BLOCK_TEXT_MAX+'" placeholder="Escreva livre aqui: ideias, lembretes, combinados do time…" data-team-block-text="'+esc(b.id)+'" aria-label="Texto da nota livre">'+esc(b.text)+'</textarea>'
           : '<div class="team-block-text-view'+(b.text?"":" empty")+'">'+esc(b.text||"Nota vazia.")+'</div>';
       }else{
+        var isList=b.type==="list";
+        var noun=isList?"item":"tarefa",nounCap=isList?"Item":"Tarefa";
         var items=b.items.length?b.items.map(function(n){
           var text=editing
-            ? '<textarea class="team-note-text" rows="1" maxlength="'+TEAM_NOTE_TEXT_MAX+'" data-team-note-text="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" aria-label="Editar tarefa">'+esc(n.text)+'</textarea>'
-            : '<span class="team-note-label">'+esc(n.text||"Tarefa sem texto")+'</span>';
-          return '<div class="team-note'+(n.done?' done':'')+'" data-team-note-id="'+esc(n.id)+'">'
-            +'<input class="team-note-check" type="checkbox" data-team-note-done="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" '+(n.done?'checked ':'')+(editing?'':'disabled ')+'aria-label="Marcar tarefa como feita">'
+            ? '<textarea class="team-note-text" rows="1" maxlength="'+TEAM_NOTE_TEXT_MAX+'" data-team-note-text="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" aria-label="Editar '+noun+'">'+esc(n.text)+'</textarea>'
+            : '<span class="team-note-label">'+esc(n.text||(nounCap+" sem texto"))+'</span>';
+          var lead=isList
+            ? '<span class="team-list-marker" aria-hidden="true">•</span>'
+            : '<input class="team-note-check" type="checkbox" data-team-note-done="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" '+(n.done?'checked ':'')+(editing?'':'disabled ')+'aria-label="Marcar tarefa como feita">';
+          return '<div class="team-note'+(!isList&&n.done?' done':'')+'" data-team-note-id="'+esc(n.id)+'">'
+            +lead
             +text
-            +(editing?'<button class="team-note-delete" type="button" data-team-note-delete="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" aria-label="Remover tarefa" title="Remover tarefa">×</button>':'<span></span>')
+            +(editing?'<button class="team-note-delete" type="button" data-team-note-delete="'+esc(n.id)+'" data-team-block-id="'+esc(b.id)+'" aria-label="Remover '+noun+'" title="Remover '+noun+'">×</button>':'<span></span>')
             +'</div>';
-        }).join(""):'<p class="team-block-empty">Nenhuma tarefa ainda.'+(editing?' Adicione abaixo.':'')+'</p>';
+        }).join(""):'<p class="team-block-empty">Nenhum'+(isList?" item":"a tarefa")+' ainda.'+(editing?' Adicione abaixo.':'')+'</p>';
         var full=b.items.length>=TEAM_BLOCK_ITEMS_MAX;
         body='<div class="team-block-list" data-team-block-list="'+esc(b.id)+'">'+items+'</div>'
           +(editing
             ? '<form class="team-block-add" data-team-block-add="'+esc(b.id)+'">'
-              +'<textarea rows="1" maxlength="'+TEAM_NOTE_TEXT_MAX+'" placeholder="'+(full?'Limite de '+TEAM_BLOCK_ITEMS_MAX+' tarefas atingido':'Nova tarefa…')+'" autocomplete="off" aria-label="Nova tarefa" '+(full?'disabled':'')+'></textarea>'
-              +'<button type="submit" aria-label="Adicionar tarefa" title="Adicionar tarefa" '+(full?'disabled':'')+'>+</button>'
+              +'<textarea rows="1" maxlength="'+TEAM_NOTE_TEXT_MAX+'" placeholder="'+(full?'Limite de '+TEAM_BLOCK_ITEMS_MAX+' '+(isList?"itens":"tarefas")+' atingido':(isList?"Novo item…":"Nova tarefa…"))+'" autocomplete="off" aria-label="'+(isList?"Novo item":"Nova tarefa")+'" '+(full?'disabled':'')+'></textarea>'
+              +'<button type="submit" aria-label="Adicionar '+noun+'" title="Adicionar '+noun+'" '+(full?'disabled':'')+'>+</button>'
               +'</form>'
             : '');
       }
       return '<article class="team-block" data-team-block="'+esc(b.id)+'">'
         +'<div class="team-block-head">'+head
-        +'<span class="team-block-badge">'+(b.type==="text"?"Nota":"Tarefas")+'</span>'
+        +'<span class="team-block-badge">'+(b.type==="text"?"Nota":b.type==="list"?"Lista":"Tarefas")+'</span>'
+        +(editing&&b.type!=="text"?'<button class="team-block-convert" type="button" data-team-block-convert="'+esc(b.id)+'" title="'+(b.type==="list"?"Transformar em lista de tarefas, com caixinha":"Transformar em lista pra recordar, sem caixinha")+'">'+(b.type==="list"?"Virar tarefas":"Virar lista")+'</button>':'')
         +(editing?'<button class="team-block-delete" type="button" data-team-block-delete="'+esc(b.id)+'" aria-label="Excluir bloco" title="Excluir bloco">×</button>':'')
         +'</div>'+body+'</article>';
     }).join("");
@@ -3356,7 +3371,7 @@ function renderTeamNotes(){
     var block={id:teamBoardNewId("board"),title:"",type:type,items:[],text:"",
       createdAt:Date.now(),updatedAt:Date.now()};
     DATA.teamBoard.push(block);
-    saveData(type==="text"?"Nota livre criada":"Lista de tarefas criada");
+    saveData(type==="text"?"Nota livre criada":type==="list"?"Lista criada":"Lista de tarefas criada");
     renderTeamNotes();
     var title=document.querySelector('[data-team-block-title="'+block.id+'"]');
     if(title){title.focus();title.select();}
@@ -3364,8 +3379,10 @@ function renderTeamNotes(){
     if(card&&card.scrollIntoView)card.scrollIntoView({block:"nearest"});
   }
   var addTasks=document.getElementById("addTeamTaskBlock");
+  var addList=document.getElementById("addTeamListBlock");
   var addText=document.getElementById("addTeamTextBlock");
   if(addTasks)addTasks.addEventListener("click",function(){addBlock("tasks");});
+  if(addList)addList.addEventListener("click",function(){addBlock("list");});
   if(addText)addText.addEventListener("click",function(){addBlock("text");});
   grid.addEventListener("submit",function(e){
     var form=e.target.closest("[data-team-block-add]");if(!form)return;
@@ -3375,11 +3392,11 @@ function renderTeamNotes(){
     var field=form.querySelector("textarea");
     var text=field?field.value.trim().slice(0,TEAM_NOTE_TEXT_MAX):"";
     if(!text){if(field)field.focus();return;}
-    if(block.items.length>=TEAM_BLOCK_ITEMS_MAX){toast("Limite de "+TEAM_BLOCK_ITEMS_MAX+" tarefas neste bloco");return;}
+    if(block.items.length>=TEAM_BLOCK_ITEMS_MAX){toast("Limite de "+TEAM_BLOCK_ITEMS_MAX+(block.type==="list"?" itens":" tarefas")+" neste bloco");return;}
     block.items.push({id:teamBoardNewId("note"),text:text,done:false,createdAt:Date.now(),updatedAt:Date.now()});
     block.updatedAt=Date.now();
     if(field)field.value=""; // enviado: não restaurar como rascunho no re-render
-    saveData("Tarefa adicionada");
+    saveData(block.type==="list"?"Item adicionado":"Tarefa adicionada");
     renderTeamNotes();
     var next=document.querySelector('[data-team-block-add="'+block.id+'"] textarea');
     if(next)next.focus();
@@ -3451,10 +3468,21 @@ function renderTeamNotes(){
   });
   grid.addEventListener("click",function(e){
     if(!editing)return;
+    var conv=e.target.closest("[data-team-block-convert]");
+    if(conv){
+      var cblock=teamBlockFind(conv.getAttribute("data-team-block-convert"));if(!cblock||cblock.type==="text")return;
+      // Só troca o tipo no meta do bloco: itens, ids e ordem ficam
+      // iguais, então a sincronização item por item não se complica
+      // e converter de volta restaura as caixinhas como estavam.
+      cblock.type=cblock.type==="list"?"tasks":"list";
+      cblock.updatedAt=Date.now();
+      saveData(cblock.type==="list"?"Bloco virou lista":"Bloco virou tarefas");
+      renderTeamNotes();return;
+    }
     var delBlock=e.target.closest("[data-team-block-delete]");
     if(delBlock){
       var block=teamBlockFind(delBlock.getAttribute("data-team-block-delete"));if(!block)return;
-      var name=block.title||(block.type==="text"?"Nota livre":"Lista de tarefas");
+      var name=block.title||(block.type==="text"?"Nota livre":block.type==="list"?"Lista":"Lista de tarefas");
       askConfirm("Excluir bloco?",
         "O bloco “"+name+"” será apagado para todo mundo na sincronização. Essa ação não tem desfazer.",
         function(){
@@ -3468,7 +3496,7 @@ function renderTeamNotes(){
     var id=btn.getAttribute("data-team-note-delete");
     blk.items=blk.items.filter(function(n){return n.id!==id;});
     blk.updatedAt=Date.now();
-    saveData("Tarefa removida");renderTeamNotes();
+    saveData(blk.type==="list"?"Item removido":"Tarefa removida");renderTeamNotes();
   });
 }
 function renderAll(){renderPool();renderTeams();renderCounters();renderRanking();renderSandbox();renderTeamNotes();buildIndexes();applyUnavailable();}
@@ -5305,7 +5333,9 @@ function flattenData(d){
   (Array.isArray(d.sandbox)?d.sandbox:[]).forEach(function(b,bi){
     if(b&&b.id){ var o=clone(b); o.ord=bi*1000; add("sandbox/"+syncEncSeg(b.id),o); }
   });
-  // Anotações: meta do bloco + uma tarefa por item
+  // Anotações: meta do bloco (tipo tasks/list/text) + um item por
+  // tarefa ou item de lista, no mesmo caminho task/ — converter
+  // tarefas<->lista muda só o meta, itens não se movem.
   marker("board");
   (Array.isArray(d.teamBoard)?d.teamBoard:[]).forEach(function(b,bi){
     if(!b||!b.id)return;
@@ -5428,7 +5458,7 @@ function unflattenData(items,base){
       var meta=items[base+"__meta"]||{};
       var tasks=entries(base+"task/").filter(function(n){return n.id;});
       return {id:meta.id||encId,title:meta.title||"",
-        type:meta.type==="text"?"text":"tasks",text:meta.text||"",
+        type:(meta.type==="text"||meta.type==="list")?meta.type:"tasks",text:meta.text||"",
         items:syncSorted(tasks).map(function(n){
           return {id:n.id,text:n.text||"",done:!!n.done,
             createdAt:n.createdAt||Date.now(),updatedAt:n.updatedAt||Date.now()}; }),
