@@ -1880,6 +1880,146 @@ body:not(.editing) .team-block-add{display:none!important}
   .guide-title{font-size:15.5px}.guide-add-link{flex-direction:column}.guide-add-link button{width:100%}
   .bottom-nav a{font-size:8.5px}.bottom-nav a span{font-size:15px}
 }
+
+/* ===== Seletor de heróis em grade igual à do Dota (27/12/2026) =====
+   Quatro colunas por atributo, retratos verticais densos e sem nome
+   fixo na foto. O nome aparece só no hover, foco ou toque. */
+.picker-overlay{align-items:center;padding:14px}
+.picker{width:min(1380px,100%);max-width:1380px;max-height:min(94vh,980px);padding:16px 18px 18px;gap:11px;
+  background:linear-gradient(180deg,rgba(35,43,52,.98),rgba(23,27,34,.99));border-color:rgba(148,184,201,.24)}
+.picker-list{display:block;overflow-y:auto;overflow-x:hidden;min-height:0;padding:2px 4px 4px 0;scrollbar-width:thin;
+  scrollbar-color:rgba(143,166,194,.55) transparent}
+.picker>div:first-child>div{min-width:0}
+.picker>div:first-child>button{flex:0 0 auto;white-space:nowrap}
+.picker-attrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start}
+.picker-attrs.searching{grid-template-columns:repeat(4,minmax(0,1fr))}
+.picker-attr{min-width:0}
+.picker-attr-head{position:sticky;top:-2px;z-index:8;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:34px;margin:0 0 9px;padding:5px 4px 8px;text-align:center;text-transform:uppercase;
+  font-family:"Sora",sans-serif;font-size:15px;font-weight:900;letter-spacing:.11em;line-height:1.1;
+  background:linear-gradient(180deg,#222A34 78%,rgba(34,42,52,0));text-shadow:0 2px 8px rgba(0,0,0,.65)}
+.picker-attr-head svg{width:22px;height:22px;flex:0 0 auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+.picker-attr[data-attr="str"] .picker-attr-head{color:#F06A5E}
+.picker-attr[data-attr="agi"] .picker-attr-head{color:#63D77A}
+.picker-attr[data-attr="int"] .picker-attr-head{color:#55BFF2}
+.picker-attr[data-attr="uni"] .picker-attr-head{color:#D58BE8}
+.picker-attr-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.picker-hero{position:relative;display:block;width:100%;min-width:0;aspect-ratio:.72;padding:0;margin:0;
+  border:1px solid rgba(0,0,0,.88);border-radius:3px;background:#10141A;color:#fff;text-align:center;
+  overflow:visible;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:border-color .12s,box-shadow .12s,transform .12s,filter .12s}
+.picker-hero:hover:not(:disabled),.picker-hero:focus-visible:not(:disabled),.picker-hero.show-name{
+  border-color:#E8EEF5;background:#10141A;z-index:12;transform:translateY(-1px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.72),0 8px 18px rgba(0,0,0,.48)}
+.picker-hero:focus-visible{outline:2px solid #D8C39C;outline-offset:2px}
+.picker-portrait{position:absolute;inset:0;display:block;overflow:hidden;border-radius:2px;background:#151B23}
+.picker-portrait::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -18px 24px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.045);
+  pointer-events:none}
+.picker-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 19%;
+  transform:scale(1.08);pointer-events:none;user-select:none}
+.picker-portrait-init{position:absolute;inset:0;display:grid;place-items:center;color:#AAB4C2;
+  font-family:"Sora",sans-serif;font-size:13px;font-weight:900;letter-spacing:.04em}
+.picker-hero-name{position:absolute;left:0;right:0;bottom:0;z-index:30;
+  padding:24px 4px 5px;border-radius:0 0 2px 2px;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.88) 42%,rgba(0,0,0,.96));
+  color:#fff;font-size:11px;font-weight:850;line-height:1.12;text-shadow:0 1px 4px #000;
+  text-align:center;white-space:normal;overflow-wrap:anywhere;opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(4px);transition:opacity .12s,transform .12s,visibility .12s}
+.picker-hero:hover:not(:disabled) .picker-hero-name,.picker-hero:focus-visible:not(:disabled) .picker-hero-name,
+.picker-hero.show-name .picker-hero-name{opacity:1;visibility:visible;transform:none}
+.picker-hero.current{border-color:#E4C87F;box-shadow:0 0 0 2px rgba(228,200,127,.88),0 0 18px rgba(199,174,134,.42)}
+.picker-current{position:absolute;top:3px;right:3px;z-index:4;width:19px;height:19px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.72);border-radius:999px;background:#C7AE86;color:#211B10;
+  font-size:12px;font-weight:950;line-height:1;box-shadow:0 3px 9px rgba(0,0,0,.5)}
+.picker-hero:disabled{opacity:.3;filter:grayscale(.88);cursor:not-allowed;box-shadow:none}
+.picker-used{position:absolute;left:3px;right:3px;bottom:3px;z-index:4;padding:2px 3px;border-radius:999px;
+  background:rgba(0,0,0,.78);color:#F3C6C6;font-size:8px;font-weight:900;letter-spacing:.04em;
+  line-height:1.1;text-transform:uppercase;pointer-events:none}
+.picker-empty{color:var(--muted);font-size:13.5px;margin:8px 2px}
+.picker-attr-empty{color:#778291;font-size:18px;text-align:center;padding:12px 0}
+/* Com busca ativa, o resultado mostra o nome junto do retrato pra
+   confirmar quem é quem. Sem busca, a grade fica só com as fotos. */
+.picker-attrs.searching .picker-attr-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}
+.picker-attrs.searching .picker-hero-name{left:0;right:0;bottom:0;max-width:none;padding:24px 5px 6px;
+  border:0;border-radius:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.88) 42%,rgba(0,0,0,.96));
+  box-shadow:none;font-size:11.5px;text-shadow:0 1px 4px #000;opacity:1;visibility:visible;transform:none}
+.picker-attrs.searching .picker-used{left:3px;right:auto;bottom:auto;top:3px;padding:2px 5px}
+@media(max-width:1180px){
+  .picker-attr-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .picker-attrs{gap:16px}
+}
+@media(max-width:900px){
+  .picker-overlay{align-items:flex-end;padding:0}
+  .picker{width:100%;max-width:none;max-height:94dvh;padding:13px 12px calc(13px + env(safe-area-inset-bottom,0px));
+    border-radius:18px 18px 0 0;gap:9px}
+  .picker-attrs{gap:10px}
+  .picker-attrs.searching{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+  .picker-attrs.searching .picker-attr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .picker-attr-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .picker-attr-head{font-size:11px;letter-spacing:.055em;gap:4px;min-height:30px;padding-bottom:6px}
+  .picker-attr-head svg{width:17px;height:17px}
+}
+@media(max-width:560px){
+  .picker{padding-left:9px;padding-right:9px}
+  .picker-attrs{gap:7px}
+  .picker-attr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .picker-attr-head{font-size:9.5px;letter-spacing:.025em;gap:3px}
+  .picker-attr-head svg{width:15px;height:15px}
+  .picker-hero-name{font-size:9.5px;padding:18px 2px 4px;overflow-wrap:break-word}
+  .picker-attrs.searching .picker-hero-name{font-size:11px;padding:22px 4px 5px}
+  .picker-used{font-size:7px;left:2px;right:2px}
+}
+@media(hover:none){.picker-hero:hover:not(:disabled){transform:none}}
+
+/* ===== Abas maiores e mais modernas (27/12/2026) =====
+   A navegação ganha uma linha própria no desktop, com botões altos,
+   espaçamento refinado e ativa bem destacada nas cores calmas do site. */
+html,body{overflow-x:clip}
+section{scroll-margin-top:172px}
+.topbar-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,380px);
+  align-items:center;gap:11px 20px;padding-top:12px;padding-bottom:12px}
+.topbar-inner .logo{grid-column:1;min-width:0}
+.topbar-inner .global-search-wrap{grid-column:2;justify-self:end;width:100%;max-width:380px}
+.nav{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:7px;width:100%;min-width:0;padding:6px;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border:1px solid rgba(148,184,201,.18);
+  border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 28px rgba(0,0,0,.2)}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:1 1 0;min-width:max-content;min-height:49px;display:flex;align-items:center;justify-content:center;
+  padding:11px 16px;border:1px solid transparent;border-radius:13px;color:#B8C6D3;
+  font-size:15px;font-weight:780;line-height:1.1;letter-spacing:.008em;text-align:center;
+  transition:background .16s,color .16s,border-color .16s,box-shadow .16s,transform .16s}
+.nav a:hover{background:rgba(127,168,201,.15);color:#fff;border-color:rgba(148,184,201,.16);transform:translateY(-1px)}
+.nav a.active{background:linear-gradient(135deg,#35698A,#5B9DB8);color:#fff;
+  border-color:rgba(190,225,240,.38);
+  box-shadow:0 9px 22px rgba(53,105,138,.38),inset 0 1px 0 rgba(255,255,255,.22)}
+.nav a:focus-visible,.bottom-nav a:focus-visible{outline:2px solid #9CC8DC;outline-offset:2px}
+@media(max-width:1180px){
+  .nav a{min-height:46px;padding:10px 13px;font-size:14px}
+}
+@media(max-width:900px){
+  section{scroll-margin-top:128px}
+  .topbar-inner{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-top:9px;padding-bottom:10px}
+  .topbar-inner .global-search-wrap{max-width:none}
+  .topbar .nav{display:none}
+  body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav{display:flex;justify-content:flex-start;gap:7px;overflow-x:auto;overflow-y:hidden;
+    padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    scrollbar-width:none;background:rgba(11,18,25,.94);border-top:1px solid rgba(148,184,201,.2);
+    box-shadow:0 -14px 34px rgba(0,0,0,.42)}
+  .bottom-nav::-webkit-scrollbar{display:none}
+  .bottom-nav a{flex:0 0 69px;min-width:69px;min-height:65px;gap:3px;padding:8px 4px;
+    border:1px solid transparent;border-radius:16px;color:#A9BAC8;font-size:11px;font-weight:780;line-height:1.08;
+    transition:background .16s,color .16s,border-color .16s,box-shadow .16s,transform .16s}
+  .bottom-nav a span{font-size:21px;line-height:1}
+  .bottom-nav a:active{transform:scale(.97)}
+  .bottom-nav a.active{background:linear-gradient(135deg,#35698A,#5B9DB8);color:#fff;
+    border-color:rgba(190,225,240,.38);
+    box-shadow:0 8px 20px rgba(53,105,138,.4),inset 0 1px 0 rgba(255,255,255,.2)}
+}
+@media(max-width:380px){
+  .bottom-nav a{flex-basis:66px;min-width:66px;min-height:63px}
+}
+@media(hover:none){.nav a:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -4158,7 +4298,7 @@ function initGuides(){
     if(!editing||!guide)return;
     if(act==="hero"){
       openHeroPicker({title:"Herói do guia",sub:"Opcional — escolha o herói deste guia ou limpe para deixar só por função.",
-        source:"full",
+        source:"full",current:guide.hero||"",clearLabel:"Deixar sem herói",
         onPick:function(name){
           guide.hero=canon(name);guide.updatedAt=Date.now();
           saveData("Guia marcado para "+guide.hero);renderGuides();
@@ -4600,25 +4740,118 @@ var overlay=document.getElementById("pickerOverlay"),pickerList=document.getElem
 var pickerCfg=null;
 function openHeroPicker(cfg){
   pickerCfg=cfg;pickerTitle.textContent=cfg.title;pickerSub.textContent=cfg.sub||"";pickerSearch.value="";
+  pickerClearBtn.textContent=cfg.clearLabel||"Limpar este slot";
   pickerClearBtn.style.display=cfg.onClear?"":"none";
   var ex=document.getElementById("pickerExtra");
   if(ex){if(cfg.extraHTML){ex.innerHTML=cfg.extraHTML;ex.style.display="";if(cfg.extraBind)cfg.extraBind(ex);}else{ex.innerHTML="";ex.style.display="none";}}
   renderPickerList("");overlay.classList.add("open");setTimeout(function(){pickerSearch.focus();},50);
 }
 function closePicker(){overlay.classList.remove("open");pickerCfg=null;var ex=document.getElementById("pickerExtra");if(ex){ex.innerHTML="";ex.style.display="none";}try{draftEditTurn=null;}catch(e){}}
-function renderPickerList(q){
-  if(!pickerCfg)return;q=norm(q||"");
+var PICKER_ATTRS=[
+  {key:"str",label:"Força"},
+  {key:"agi",label:"Agilidade"},
+  {key:"int",label:"Inteligência"},
+  {key:"uni",label:"Universais"}
+];
+function pickerAttrIcon(key){
+  if(key==="str")return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.2 3.2h3.1v3H7.2zM11.1 2.6h3.1v3.6h-3.1zM15 3.2h3.1v3H15zM4.8 6.1c1.6-.7 3.2-.3 4.4.8l1.1-1h5.4l1.1 1c1.2-1.1 2.8-1.5 4.4-.8v5.2c0 3.4-1.8 5.5-4.7 6.2l-1.1 3.9h-4.8l-1.1-3.9c-2.9-.7-4.7-2.8-4.7-6.2z"/></svg>';
+  if(key==="agi")return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.8 3.1c-5.9.5-10.4 3.1-13.4 7.8L3 20.8l2.2.7 3.4-6.1c1.6.5 3.5.5 5.4-.2-2.2-.5-3.9-1.5-5-3.1 1.7 1 3.7 1.4 5.8 1.2-2-.7-3.6-1.9-4.7-3.6 1.6.9 3.5 1.2 5.4.9-1.7-.7-3-1.8-3.9-3.3 2.5 1 5.6.8 9.2-.6z"/></svg>';
+  if(key==="int")return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8 18.6 8 15.9 21.5H8.1L5.4 8zm0 3.2L8.1 8.7l1.5 9.6h4.8l1.5-9.6zm0 3.1 2.2 2.5-1 6.2h-2.4l-1-6.2z"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 1 1-9.8 9.8A9.8 9.8 0 0 1 12 2.2zm0 3.1a6.7 6.7 0 1 0 6.7 6.7A6.7 6.7 0 0 0 12 5.3zm0 3.2a3.5 3.5 0 1 1-3.5 3.5A3.5 3.5 0 0 1 12 8.5z"/><path fill="currentColor" opacity=".72" d="M12 2.2v6.3a3.5 3.5 0 0 1 3.5 3.5h6.3A9.8 9.8 0 0 0 12 2.2zM2.2 12h6.3a3.5 3.5 0 0 1 3.5 3.5v6.3A9.8 9.8 0 0 1 2.2 12z"/></svg>';
+}
+function pickerNorm(s){
+  return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+}
+function pickerHeroAttr(h){
+  var attr=(typeof HERO_ATTR!=="undefined"&&HERO_ATTR)?HERO_ATTR[canon(h)]:null;
+  return PICKER_ATTRS.some(function(a){return a.key===attr;})?attr:"uni";
+}
+function pickerMatches(h,q,attrLabel){
+  if(!q)return true;
+  var name=pickerNorm(h),canonical=pickerNorm(canon(h));
+  if(name.indexOf(q)>-1||canonical.indexOf(q)>-1||pickerNorm(attrLabel).indexOf(q)>-1)return true;
+  return Object.keys(ALIASES).some(function(alias){
+    return pickerNorm(ALIASES[alias])===canonical&&pickerNorm(alias).indexOf(q)>-1;
+  });
+}
+function pickerHeroButton(h,isDisabled,isCurrent){
+  var b=document.createElement("button");
+  b.type="button";
+  b.className="picker-hero"+(isCurrent?" current":"");
+  b.setAttribute("data-picker-hero",h);
+  b.setAttribute("aria-label",h+(isCurrent?" (atual)":"")+(isDisabled?" (já usado)":""));
+  b.title=h+(isDisabled?" — já usado":"");
+  if(isCurrent)b.setAttribute("aria-current","true");
+  var url=heroImg(h);
+  b.innerHTML='<span class="picker-portrait"><span class="picker-portrait-init">'+esc(initials(h))+'</span>'+
+    (url?'<img src="'+url+'" data-cdn="'+heroImgCDN(h)+'" alt="" loading="lazy" onerror="imgFallback(this)">':"")+
+    '</span>'+
+    (isCurrent?'<span class="picker-current" aria-hidden="true">✓</span>':"")+
+    (isDisabled?'<span class="picker-used">Já usado</span>':"")+
+    '<span class="picker-hero-name">'+esc(h)+'</span>';
+  if(isDisabled){
+    b.disabled=true;
+  }else{
+    b.addEventListener("pointerdown",function(){
+      pickerList.querySelectorAll(".picker-hero.show-name").forEach(function(x){x.classList.remove("show-name");});
+      b.classList.add("show-name");
+    });
+    b.addEventListener("click",function(){
+      var cb=pickerCfg&&pickerCfg.onPick;
+      closePicker();
+      if(cb)cb(h);
+    });
+  }
+  return b;
+}
+function renderPickerList(rawQ){
+  if(!pickerCfg)return;
+  var q=pickerNorm(rawQ||"");
   var src=pickerCfg.source==="full"?FULL_HEROES:ALL_SITE_HEROES;
   var disabled=pickerCfg.disabled||{};
+  var current=pickerCfg.current?pickerNorm(canon(pickerCfg.current)):"";
   pickerList.innerHTML="";
-  src.filter(function(h){return !q||norm(h).indexOf(q)>-1||norm(canon(h)).indexOf(q)>-1;}).forEach(function(h){
-    var b=document.createElement("button");b.type="button";b.className="picker-hero";
-    b.innerHTML=faceHTML(h,"sm")+"<span>"+esc(h)+"</span>";
-    if(disabled[norm(h)]||disabled[norm(canon(h))]){b.disabled=true;b.innerHTML+= '<span style="color:var(--muted)">• já usado</span>';}
-    b.addEventListener("click",function(){var cb=pickerCfg&&pickerCfg.onPick;closePicker();if(cb)cb(h);});
-    pickerList.appendChild(b);
+  var groups=PICKER_ATTRS.map(function(attr){
+    return {
+      attr:attr,
+      heroes:src.filter(function(h){
+        return pickerHeroAttr(h)===attr.key&&pickerMatches(h,q,attr.label);
+      })
+    };
   });
-  if(!pickerList.children.length)pickerList.innerHTML='<p style="color:var(--muted);font-size:13px">Nenhum herói bate com essa busca.</p>';
+  var total=groups.reduce(function(sum,g){return sum+g.heroes.length;},0);
+  if(!total){
+    pickerList.innerHTML='<p class="picker-empty">Nenhum herói bate com essa busca.</p>';
+    return;
+  }
+  var wrap=document.createElement("div");
+  wrap.className="picker-attrs"+(q?" searching":"");
+  groups.forEach(function(group){
+    if(q&&!group.heroes.length)return;
+    var section=document.createElement("section");
+    section.className="picker-attr";
+    section.setAttribute("data-attr",group.attr.key);
+    section.setAttribute("aria-label",group.attr.label);
+    var head=document.createElement("h4");
+    head.className="picker-attr-head";
+    head.innerHTML=pickerAttrIcon(group.attr.key)+"<span>"+esc(group.attr.label)+"</span>";
+    section.appendChild(head);
+    var grid=document.createElement("div");
+    grid.className="picker-attr-grid";
+    if(!group.heroes.length){
+      grid.innerHTML='<div class="picker-attr-empty" aria-hidden="true">—</div>';
+    }else{
+      group.heroes.forEach(function(h){
+        var isDisabled=!!(disabled[norm(h)]||disabled[norm(canon(h))]);
+        var isCurrent=!!current&&pickerNorm(canon(h))===current;
+        grid.appendChild(pickerHeroButton(h,isDisabled,isCurrent));
+      });
+    }
+    section.appendChild(grid);
+    wrap.appendChild(section);
+  });
+  pickerList.appendChild(wrap);
+  pickerList.scrollTop=0;
 }
 pickerSearch.addEventListener("input",function(e){renderPickerList(e.target.value);});
 document.getElementById("pickerClose").addEventListener("click",closePicker);
@@ -4745,7 +4978,7 @@ document.addEventListener("click",function(e){
   if(loc==="combo"){var _sc=DATA.combos[+chip.getAttribute("data-c")];if(_sc)(_sc.heroes||[]).forEach(function(x,xi){if(xi!==+chip.getAttribute("data-idx"))_swapDisabled[norm(canon(x.n))]=true;});}
   if(loc==="blind")blindHeroes().forEach(function(x,xi){if(xi!==+chip.getAttribute("data-idx"))_swapDisabled[norm(canon(x.n))]=true;});
   if(loc==="team"||loc==="teamban"){(getList(chip)||[]).forEach(function(x,xi){if(xi!==+chip.getAttribute("data-idx"))_swapDisabled[norm(canon(x.n))]=true;});}
-  openHeroPicker({title:"Trocar herói",sub:"Atual: "+curName+" — busque e toque no novo herói, ou use “Limpar este slot” para remover.",source:"full",disabled:_swapDisabled,extraHTML:extraHTML,extraBind:extraBind,
+  openHeroPicker({title:"Trocar herói",sub:"Atual: "+curName+" — busque e toque no novo herói, ou use “Limpar este slot” para remover.",source:"full",current:curName,disabled:_swapDisabled,extraHTML:extraHTML,extraBind:extraBind,
     onPick:function(name){replaceTarget(chip,name);},
     onClear:function(){removeTarget(chip);}});
 });
@@ -5153,6 +5386,10 @@ function activateTab(id,opts){
     a.classList.toggle("active",on);
     if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
+  var activeBottom=document.querySelector('.bottom-nav [data-tab-link="'+id+'"]');
+  if(activeBottom&&activeBottom.scrollIntoView&&window.matchMedia("(max-width:900px)").matches){
+    try{activeBottom.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});}catch(e){}
+  }
   try{localStorage.setItem(TAB_LS_KEY,id);}catch(e){}
   if(id==="counters")setTimeout(function(){if(typeof loadAutoCounters==="function")loadAutoCounters(false);},0);
   if(opts.push){
