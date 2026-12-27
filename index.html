@@ -1793,6 +1793,28 @@ body:not(.editing) .team-block-add{display:none!important}
   .team-block-text,.team-block-text-view{min-height:90px}
 }
 
+
+/* Histórico de alterações (27/12/2026) */
+.change-log-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.change-log-actor{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.change-log-actor b{color:var(--text)}
+.change-log-list{display:grid;gap:0;margin-top:10px;max-height:520px;overflow:auto;scrollbar-width:thin}
+.change-log-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:11px 2px;border-top:1px solid var(--line)}
+.change-log-item:first-child{border-top:0}
+.change-log-main{min-width:0;color:var(--text);font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.change-log-main b{font-weight:800}
+.change-log-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.change-log-area{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:2px 7px;font-weight:800}
+.change-log-empty{color:var(--muted);font-size:13.5px;padding:12px 2px 4px}
+.actor-overlay{position:fixed;inset:0;z-index:260;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.64)}
+.actor-overlay.open{display:flex}
+.actor-card{width:100%;max-width:430px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.actor-card h3{margin:0 0 6px;font-size:19px}
+.actor-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.actor-card label{display:block;margin:16px 0 6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.actor-card input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:11px;padding:11px 12px;font:inherit;font-size:15px}
+.actor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:640px){.change-log-item{grid-template-columns:minmax(0,1fr)}.change-log-meta{white-space:normal}.actor-actions .ebtn{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -2098,6 +2120,19 @@ body:not(.editing) .team-block-add{display:none!important}
         <button class="ebtn" id="siteLockAgain" type="button" style="border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 14px;border-radius:999px;font-weight:700;cursor:pointer">Bloquear neste aparelho</button>
       </div>
     </div>
+    <div class="sync-card" id="changeLogCard">
+      <div class="change-log-head">
+        <div>
+          <h3>Histórico de alterações</h3>
+          <p>Quem mudou o quê no site, do mais recente para o mais antigo. Fica só aqui dentro, atrás da senha, e sincroniza para todo mundo.</p>
+        </div>
+        <div class="change-log-actor">
+          <span>Você neste aparelho: <b id="changeLogActorName">Alguém</b></span>
+          <button class="ebtn" id="changeLogRename" type="button" style="border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:7px 11px;border-radius:999px;font-weight:700;cursor:pointer">Trocar nome</button>
+        </div>
+      </div>
+      <div class="change-log-list" id="changeLogList" aria-live="polite"></div>
+    </div>
     <details class="sync-card">
       <summary style="cursor:pointer;font-weight:800">Backup avançado via GitHub (opcional)</summary>
       <div id="syncPanel">
@@ -2152,6 +2187,19 @@ body:not(.editing) .team-block-add{display:none!important}
   <a href="#meta" data-tab-link="meta"><span>📊</span>Meta</a>
   <a href="#sync" data-tab-link="sync"><span>☁</span>Sync</a>
 </nav>
+
+<div class="actor-overlay" id="actorOverlay" role="dialog" aria-modal="true" aria-labelledby="actorTitle">
+  <form class="actor-card" id="actorForm">
+    <h3 id="actorTitle">Quem está editando neste aparelho?</h3>
+    <p>É só para o histórico mostrar quem mudou o quê. O nome fica guardado neste aparelho, sem conta e sem cadastro. Se preferir, continue sem informar.</p>
+    <label for="actorNameInput">Seu nome ou apelido</label>
+    <input id="actorNameInput" type="text" maxlength="40" autocomplete="name" placeholder="Ex.: Victor">
+    <div class="actor-actions">
+      <button class="ebtn on" type="submit" style="border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer">Salvar nome</button>
+      <button class="ebtn" id="actorSkip" type="button" style="border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 14px;border-radius:999px;font-weight:700;cursor:pointer">Agora não</button>
+    </div>
+  </form>
+</div>
 
 <div class="picker-overlay" id="pickerOverlay" role="dialog" aria-modal="true" aria-label="Escolher herói">
   <div class="picker">
@@ -2281,7 +2329,8 @@ players:[
 ],
 sandbox:[],
 teamNotes:[],
-teamBoard:[]
+teamBoard:[],
+changeLog:[]
 };
 
 // ============ State / persistence (this browser only) ============
@@ -2490,7 +2539,338 @@ function preserveTeamNotes(incoming,local){
   }
   return incoming;
 }
-function migrateTierNames(d){if(!d||!Array.isArray(d.pool))return d;normalizeBlindList(d);normalizeOpponentData(d);normalizeTeamNotes(d);d.pool.forEach(function(t){if(t.id==="Polir")t.id="Treinar";if(t.label)t.label=String(t.label).replace(/Polir/g,"Treinar");});if(!Array.isArray(d.players))d.players=clone(DEFAULT_DATA.players);if(Array.isArray(d.combos))d.combos=d.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});if(!Array.isArray(d.sandbox))d.sandbox=[];d.sandbox=d.sandbox.filter(function(b){return b&&typeof b==="object";}).map(function(b,i){return {id:String(b.id||("sb-"+i+"-"+Date.now())),title:String(b.title||""),note:String(b.note||""),image:(typeof b.image==="string"&&b.image.indexOf("data:image/")===0)?b.image:"",createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};});return d;}
+
+// Histórico de alterações (27/12/2026, pedido do Victor: "pra a gente
+// ver quem mudou o que"). A senha continua igual para todos; o "quem"
+// é só um nome guardado neste aparelho, pedido uma vez e trocável na
+// aba Sync. Cada ação local concluída vira uma entrada compartilhada,
+// sincronizada item por item como o resto. Mudança que chega pela
+// sincronização não gera entrada nova aqui: quem fez já registrou lá.
+var CHANGE_LOG_MAX=200;
+var ACTOR_NAME_KEY="cross-guild-actor-name-v1";
+var ACTOR_PROMPT_KEY="cross-guild-actor-prompt-v1";
+function actorName(){
+  try{ return String(localStorage.getItem(ACTOR_NAME_KEY)||"").trim().slice(0,40); }catch(e){ return ""; }
+}
+function actorDisplayName(){ return actorName()||"Alguém"; }
+function normalizeChangeLog(d){
+  if(!d||typeof d!=="object")return d;
+  var seen={};
+  d.changeLog=(Array.isArray(d.changeLog)?d.changeLog:[]).filter(function(e){
+    return e&&typeof e==="object"&&e.id&&e.action;
+  }).map(function(e){
+    return {id:String(e.id),actor:String(e.actor||"Alguém").slice(0,40),
+      action:String(e.action||"").slice(0,600),area:String(e.area||"Site").slice(0,40),
+      at:Number(e.at)||0};
+  }).filter(function(e){
+    if(seen[e.id])return false; seen[e.id]=true; return true;
+  }).sort(function(a,b){return b.at-a.at;}).slice(0,CHANGE_LOG_MAX);
+  return d;
+}
+function preserveChangeLog(incoming,local){
+  if(!incoming||typeof incoming!=="object")return incoming;
+  var localLog=(local&&Array.isArray(local.changeLog))?local.changeLog:[];
+  if(!Array.isArray(incoming.changeLog)){
+    incoming.changeLog=clone(localLog);
+  }else if(localLog.length){
+    // Payload antigo/importado não apaga o histórico: mescla por id.
+    var byId={};
+    localLog.concat(incoming.changeLog).forEach(function(e){ if(e&&e.id)byId[e.id]=e; });
+    incoming.changeLog=Object.keys(byId).map(function(id){return byId[id];});
+  }
+  return normalizeChangeLog(incoming);
+}
+function changeLogTime(at){
+  var d=new Date(at||0),now=new Date();
+  if(isNaN(d.getTime()))return "";
+  var hh=("0"+d.getHours()).slice(-2),mm=("0"+d.getMinutes()).slice(-2);
+  var sameDay=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
+  var yesterday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1);
+  var isYesterday=d.getFullYear()===yesterday.getFullYear()&&d.getMonth()===yesterday.getMonth()&&d.getDate()===yesterday.getDate();
+  if(sameDay)return "hoje às "+hh+":"+mm;
+  if(isYesterday)return "ontem às "+hh+":"+mm;
+  return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()+" às "+hh+":"+mm;
+}
+function renderChangeLog(){
+  var nameEl=document.getElementById("changeLogActorName");
+  if(nameEl)nameEl.textContent=actorDisplayName();
+  var list=document.getElementById("changeLogList");
+  if(!list)return;
+  normalizeChangeLog(DATA);
+  if(!DATA.changeLog.length){
+    list.innerHTML='<div class="change-log-empty">Nenhuma alteração registrada ainda. A próxima edição feita no site aparece aqui.</div>';
+    return;
+  }
+  list.innerHTML=DATA.changeLog.map(function(e){
+    return '<div class="change-log-item"><div class="change-log-main"><b>'+esc(e.actor)+'</b> '+esc(e.action)+'</div>'
+      +'<div class="change-log-meta"><span class="change-log-area">'+esc(e.area)+'</span><span>'+esc(changeLogTime(e.at))+'</span></div></div>';
+  }).join("");
+}
+function showActorPrompt(force){
+  var overlay=document.getElementById("actorOverlay");
+  if(!overlay)return;
+  if(!force){
+    if(actorName())return;
+    try{ if(localStorage.getItem(ACTOR_PROMPT_KEY)==="1")return; }catch(e){}
+    var lock=document.getElementById("siteLock");
+    if(lock&&!lock.classList.contains("hidden"))return;
+  }
+  var input=document.getElementById("actorNameInput");
+  if(input)input.value=actorName();
+  overlay.classList.add("open");
+  if(input)setTimeout(function(){input.focus();input.select();},40);
+}
+function hideActorPrompt(){
+  var overlay=document.getElementById("actorOverlay");
+  if(overlay)overlay.classList.remove("open");
+}
+(function initActorPrompt(){
+  var form=document.getElementById("actorForm");
+  if(form)form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var input=document.getElementById("actorNameInput");
+    var name=String(input?input.value:"").trim().slice(0,40);
+    try{
+      if(name){ localStorage.setItem(ACTOR_NAME_KEY,name); localStorage.removeItem(ACTOR_PROMPT_KEY); }
+      else localStorage.setItem(ACTOR_PROMPT_KEY,"1");
+    }catch(e){}
+    hideActorPrompt(); renderChangeLog();
+    if(name)toast("Nome salvo neste aparelho: "+name);
+  });
+  var skip=document.getElementById("actorSkip");
+  if(skip)skip.addEventListener("click",function(){
+    try{ localStorage.setItem(ACTOR_PROMPT_KEY,"1"); }catch(e){}
+    hideActorPrompt();
+  });
+  var rename=document.getElementById("changeLogRename");
+  if(rename)rename.addEventListener("click",function(){ showActorPrompt(true); });
+})();
+
+// Comparação antes/depois de cada salvamento local. Usar os mesmos
+// itens da sincronização cobre Hero Pool, Blind, Combos, Equipes,
+// Counters, Funções, Picks e Anotações sem espalhar chamadas por
+// todas as telas. Digitação (saveSilent) espera a pessoa parar ou
+// sair do campo, então registra o texto final uma vez só.
+var changeLogSnapshot=null,changeLogTimer=null;
+function changeLogSanitize(value){
+  if(Array.isArray(value))return value.map(changeLogSanitize);
+  if(value&&typeof value==="object"){
+    var out={};
+    Object.keys(value).forEach(function(k){
+      if(k==="image"&&typeof value[k]==="string"&&value[k].indexOf("data:image/")===0){
+        var h=0; for(var i=0;i<value[k].length;i+=97)h=((h<<5)+h+value[k].charCodeAt(i))>>>0;
+        out[k]="imagem:"+value[k].length+":"+h.toString(36);
+      }else out[k]=changeLogSanitize(value[k]);
+    });
+    return out;
+  }
+  return value;
+}
+function changeLogDataClone(d){
+  var c=clone(d||{}); delete c.changeLog;
+  return changeLogSanitize(c);
+}
+function changeLogItems(d){
+  if(typeof flattenData!=="function")return null;
+  var items=flattenData(changeLogDataClone(d));
+  Object.keys(items).forEach(function(path){
+    if(path.indexOf("changelog/")===0||path.indexOf("players/")===0||path.indexOf("misc/")===0)
+      delete items[path];
+    else items[path]=changeLogSanitize(items[path]);
+  });
+  return items;
+}
+function resetChangeLogSnapshot(){
+  var items=changeLogItems(DATA);
+  changeLogSnapshot=items?{data:changeLogDataClone(DATA),items:items}:null;
+}
+function changeLogQuote(text){
+  text=String(text||"").trim();
+  if(text.length>90)text=text.slice(0,87)+"…";
+  return "“"+(text||"sem texto")+"”";
+}
+function changeLogBoard(data,encId){
+  var found=null;
+  (data&&Array.isArray(data.teamBoard)?data.teamBoard:[]).forEach(function(b){
+    if(!found&&typeof syncEncSeg==="function"&&syncEncSeg(b.id)===encId)found=b;
+  });
+  return found;
+}
+function changeLogTeam(data,encId){
+  var found=null;
+  (data&&Array.isArray(data.teams)?data.teams:[]).forEach(function(t){
+    if(!found&&typeof syncEncSeg==="function"&&syncEncSeg(t.id)===encId)found=t;
+  });
+  return found;
+}
+function changeLogMeaningful(obj){
+  if(!obj)return null;
+  var c=clone(obj);
+  delete c._v; delete c.ord; delete c.updatedAt; delete c.createdAt; delete c.expanded;
+  return c;
+}
+function changeLogDescribe(path,before,after,oldData,newData){
+  var parts=path.split("/"),root=parts[0];
+  if(parts[1]==="__meta"&&root!=="board"&&root!=="teams")return null;
+  var added=!before&&!!after,removed=!!before&&!after,item=after||before||{};
+  function done(area,text){return {area:area,text:text};}
+  if(root==="pool"){
+    var tier=parts[1]==="Treinar"?"Treinar":"Tier "+parts[1];
+    var role=(ROLES[Number(parts[2])]||"").split("•")[0].trim();
+    var where=tier+(role?" "+role:"");
+    if(added)return done("Hero Pool","adicionou "+item.n+" ao Hero Pool ("+where+")");
+    if(removed)return done("Hero Pool","removeu "+item.n+" do Hero Pool ("+where+")");
+    return done("Hero Pool","editou "+item.n+" no Hero Pool ("+where+")");
+  }
+  if(root==="blind"){
+    return done("Blind",(added?"adicionou ":removed?"removeu ":"editou ")+item.n+(added?" ao Blind":removed?" do Blind":" no Blind"));
+  }
+  if(root==="combos"){
+    var names=(item.heroes||[]).map(function(h){return h&&h.n;}).filter(Boolean).join(" + ");
+    if(added)return done("Combos","criou o combo "+(names||"novo"));
+    if(removed)return done("Combos","excluiu o combo "+(names||""));
+    if(JSON.stringify(before.heroes)!==JSON.stringify(after.heroes))
+      return done("Combos","editou o combo "+(names||""));
+    return done("Combos","editou a nota do combo "+(names||"")+" para "+changeLogQuote(after.note));
+  }
+  if(root==="teams"){
+    var team=changeLogTeam(newData,parts[1])||changeLogTeam(oldData,parts[1]);
+    var teamName=team?team.name:(item.name||"adversário");
+    if(parts[2]==="__meta"){
+      if(added)return done("Equipes","criou o adversário "+teamName);
+      if(removed)return done("Equipes","excluiu o adversário "+teamName);
+      if(before.name!==after.name)return done("Equipes","renomeou o adversário "+changeLogQuote(before.name)+" para "+changeLogQuote(after.name));
+      return done("Equipes","editou as informações de "+teamName);
+    }
+    if(parts[2]==="pick"){
+      var prole=OPPONENT_ROLES[Number(parts[3])]||"posição";
+      return done("Equipes",(added?"adicionou ":removed?"removeu ":"editou ")+item.n+(added?" como "+prole+" de "+teamName:removed?" de "+prole+" de "+teamName:" em "+teamName));
+    }
+    if(parts[2]==="ban"){
+      return done("Equipes",(added?"adicionou ":removed?"removeu ":"editou ")+item.n+(added?" aos bans de "+teamName:removed?" dos bans de "+teamName:" nos bans de "+teamName));
+    }
+    if(parts[2]==="block"){
+      var ptitle=item.title?changeLogQuote(item.title):"sem título";
+      if(added)return done("Equipes","adicionou um print em "+teamName+" ("+ptitle+")");
+      if(removed)return done("Equipes","excluiu um print de "+teamName+" ("+ptitle+")");
+      if(before.image!==after.image)return done("Equipes",(after.image?"trocou":"removeu")+" a imagem de um print de "+teamName+" ("+ptitle+")");
+      return done("Equipes","editou um print de "+teamName+" ("+ptitle+")");
+    }
+  }
+  if(root==="counters"){
+    if(added)return done("Counters","criou o card de counters de "+item.hero);
+    if(removed)return done("Counters","excluiu o card de counters de "+item.hero);
+    var oldList=before.list||[],newList=after.list||[];
+    var plus=newList.filter(function(x){return oldList.indexOf(x)<0;});
+    var minus=oldList.filter(function(x){return newList.indexOf(x)<0;});
+    if(plus.length&&!minus.length)return done("Counters","adicionou "+plus.join(", ")+" aos counters anotados de "+item.hero);
+    if(minus.length&&!plus.length)return done("Counters","removeu "+minus.join(", ")+" dos counters anotados de "+item.hero);
+    return done("Counters","editou os counters anotados de "+item.hero);
+  }
+  if(root==="ranking"){
+    if(added)return done("Funções","adicionou "+item.n+" às Funções");
+    if(removed)return done("Funções","removeu "+item.n+" das Funções");
+    return done("Funções","editou as notas de "+item.n+" em Funções");
+  }
+  if(root==="sateams"){
+    return done("Equipes",(added?"adicionou a equipe ":removed?"removeu a equipe ":"editou a equipe ")+item.name);
+  }
+  if(root==="sandbox"){
+    var stitle=item.title?changeLogQuote(item.title):"sem título";
+    if(added)return done("Picks","adicionou um bloco em Picks ("+stitle+")");
+    if(removed)return done("Picks","excluiu um bloco de Picks ("+stitle+")");
+    if(before.image!==after.image)return done("Picks",(after.image?"adicionou/trocou":"removeu")+" a imagem de um bloco de Picks ("+stitle+")");
+    if(before.title!==after.title)return done("Picks","renomeou um bloco de Picks para "+changeLogQuote(after.title));
+    return done("Picks","editou a anotação de um bloco de Picks ("+stitle+")");
+  }
+  if(root==="board"){
+    var board=changeLogBoard(newData,parts[1])||changeLogBoard(oldData,parts[1]);
+    var btitle=board&&board.title?board.title:"sem título";
+    var btype=board?board.type:(item.type||"tasks");
+    var bkind=btype==="text"?"nota livre":btype==="list"?"lista":"lista de tarefas";
+    if(parts[2]==="__meta"){
+      if(added)return done("Anotações","criou a "+bkind+" "+changeLogQuote(btitle)+" nas Anotações");
+      if(removed)return done("Anotações","excluiu a "+bkind+" "+changeLogQuote(btitle)+" das Anotações");
+      if(before.type!==after.type)return done("Anotações","converteu "+changeLogQuote(btitle)+" para "+(after.type==="list"?"lista pra recordar":"lista de tarefas"));
+      if(before.title!==after.title)return done("Anotações","renomeou um bloco das Anotações para "+changeLogQuote(after.title));
+      if(before.text!==after.text)return done("Anotações","editou a nota livre "+changeLogQuote(btitle));
+      return null;
+    }
+    if(parts[2]==="task"){
+      var noun=btype==="list"?"item":"tarefa";
+      if(added)return done("Anotações","adicionou "+(btype==="list"?"o item ":"a tarefa ")+changeLogQuote(item.text)+" em "+changeLogQuote(btitle));
+      if(removed)return done("Anotações","removeu "+(btype==="list"?"o item ":"a tarefa ")+changeLogQuote(item.text)+" de "+changeLogQuote(btitle));
+      if(before.done!==after.done)return done("Anotações",(after.done?"marcou como feita":"desmarcou")+" a tarefa "+changeLogQuote(item.text)+" em "+changeLogQuote(btitle));
+      if(before.text!==after.text)return done("Anotações","editou "+(btype==="list"?"o item ":"a tarefa ")+"para "+changeLogQuote(after.text)+" em "+changeLogQuote(btitle));
+      return null;
+    }
+  }
+  return null;
+}
+function captureChangeLog(hint){
+  var currentItems=changeLogItems(DATA);
+  if(!currentItems)return null;
+  if(!changeLogSnapshot){
+    changeLogSnapshot={data:changeLogDataClone(DATA),items:currentItems};
+    return null;
+  }
+  var oldData=changeLogSnapshot.data,oldItems=changeLogSnapshot.items;
+  var paths={};
+  Object.keys(oldItems).forEach(function(p){paths[p]=true;});
+  Object.keys(currentItems).forEach(function(p){paths[p]=true;});
+  var found=[];
+  Object.keys(paths).sort().forEach(function(path){
+    var before=changeLogMeaningful(oldItems[path]);
+    var after=changeLogMeaningful(currentItems[path]);
+    if(JSON.stringify(before)===JSON.stringify(after))return;
+    var described=changeLogDescribe(path,oldItems[path],currentItems[path],oldData,DATA);
+    if(described&&found.indexOf(described.text)<0)found.push(described);
+  });
+  changeLogSnapshot={data:changeLogDataClone(DATA),items:currentItems};
+  if(!found.length)return null;
+  var areas={}; found.forEach(function(x){areas[x.area]=true;});
+  var area=Object.keys(areas).length===1?found[0].area:"Site";
+  var action;
+  if(found.length>6&&hint){
+    action=String(hint).replace(/\s+/g," ").trim();
+    action=action.charAt(0).toLowerCase()+action.slice(1);
+  }else{
+    var shown=found.slice(0,3).map(function(x){return x.text;});
+    action=shown.join("; ");
+    if(found.length>shown.length)action+="; e mais "+(found.length-shown.length)+" alterações";
+  }
+  normalizeChangeLog(DATA);
+  var entry={id:"log-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9),
+    actor:actorDisplayName(),action:action,area:area,at:Date.now()};
+  DATA.changeLog.unshift(entry);
+  normalizeChangeLog(DATA);
+  renderChangeLog();
+  return entry;
+}
+function flushChangeLog(){
+  if(changeLogTimer){clearTimeout(changeLogTimer);changeLogTimer=null;}
+  var entry=captureChangeLog();
+  if(!entry)return null;
+  try{localStorage.setItem(LS_KEY,JSON.stringify(DATA));}catch(e){}
+  if(typeof syncOnLocalSave==="function")syncOnLocalSave();
+  if(typeof firebaseOnLocalSave==="function")firebaseOnLocalSave();
+  return entry;
+}
+function scheduleChangeLog(){
+  if(changeLogTimer)clearTimeout(changeLogTimer);
+  changeLogTimer=setTimeout(flushChangeLog,1400);
+}
+document.addEventListener("focusout",function(){
+  setTimeout(function(){
+    var active=document.activeElement;
+    if(!active||!(active.matches&&active.matches("input,textarea,select")))flushChangeLog();
+  },60);
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)flushChangeLog();
+});
+
+function migrateTierNames(d){if(!d||!Array.isArray(d.pool))return d;normalizeBlindList(d);normalizeOpponentData(d);normalizeTeamNotes(d);normalizeChangeLog(d);d.pool.forEach(function(t){if(t.id==="Polir")t.id="Treinar";if(t.label)t.label=String(t.label).replace(/Polir/g,"Treinar");});if(!Array.isArray(d.players))d.players=clone(DEFAULT_DATA.players);if(Array.isArray(d.combos))d.combos=d.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});if(!Array.isArray(d.sandbox))d.sandbox=[];d.sandbox=d.sandbox.filter(function(b){return b&&typeof b==="object";}).map(function(b,i){return {id:String(b.id||("sb-"+i+"-"+Date.now())),title:String(b.title||""),note:String(b.note||""),image:(typeof b.image==="string"&&b.image.indexOf("data:image/")===0)?b.image:"",createdAt:b.createdAt||Date.now(),updatedAt:b.updatedAt||b.createdAt||Date.now()};});return d;}
 var DATA=clone(DEFAULT_DATA);
 try{
   var savedRaw=localStorage.getItem(LS_KEY);
@@ -2536,14 +2916,17 @@ function markSaved(){
   el.classList.remove("saved-flash");void el.offsetWidth;el.classList.add("saved-flash");
 }
 function pruneEmptyCombos(){if(Array.isArray(DATA.combos))DATA.combos=DATA.combos.filter(function(c){return c&&Array.isArray(c.heroes)&&c.heroes.length>0;});}
-function saveData(msg){pruneEmptyCombos();normalizeBlindList(DATA);normalizeOpponentData(DATA);normalizeTeamNotes(DATA);
+function saveData(msg){pruneEmptyCombos();normalizeBlindList(DATA);normalizeOpponentData(DATA);normalizeTeamNotes(DATA);normalizeChangeLog(DATA);
+  if(changeLogTimer){clearTimeout(changeLogTimer);changeLogTimer=null;}
+  captureChangeLog(msg);
   try{localStorage.setItem(LS_KEY,JSON.stringify(DATA));}catch(e){}
   markSaved();
   if(msg)toast(msg);
 }
 function saveSilent(){ // digitação: grava na hora, sem toast e sem re-render (não perde o foco)
-  pruneEmptyCombos();normalizeBlindList(DATA);normalizeOpponentData(DATA);normalizeTeamNotes(DATA);
+  pruneEmptyCombos();normalizeBlindList(DATA);normalizeOpponentData(DATA);normalizeTeamNotes(DATA);normalizeChangeLog(DATA);
   try{localStorage.setItem(LS_KEY,JSON.stringify(DATA));}catch(e){}
+  scheduleChangeLog();
   markSaved();buildIndexes();
 }
 var toastTimer=null;
@@ -3499,7 +3882,7 @@ function renderTeamNotes(){
     saveData(blk.type==="list"?"Item removido":"Tarefa removida");renderTeamNotes();
   });
 }
-function renderAll(){renderPool();renderTeams();renderCounters();renderRanking();renderSandbox();renderTeamNotes();buildIndexes();applyUnavailable();}
+function renderAll(){renderPool();renderTeams();renderCounters();renderRanking();renderSandbox();renderTeamNotes();renderChangeLog();buildIndexes();applyUnavailable();}
 
 // ============ Indexes (search / draft) ============
 var POOL_INDEX=[],TEAM_INDEX=[],PLAYER_INDEX=[],ALL_SITE_HEROES=[];
@@ -3784,13 +4167,13 @@ document.getElementById("importBtn").addEventListener("click",function(){documen
 document.getElementById("importFile").addEventListener("change",function(){
   var f=this.files&&this.files[0];if(!f)return;
   var reader=new FileReader();
-  reader.onload=function(){try{var parsed=JSON.parse(reader.result);if(!parsed||!parsed.pool||!parsed.counters||!parsed.ranking||!parsed.players)throw new Error("formato");preserveOpponentData(parsed,DATA);preserveTeamNotes(parsed,DATA);if(parsed.ranking.some(function(r){return !r||!Array.isArray(r.s);})){parsed.ranking=clone(DEFAULT_DATA.ranking);}var _keepSandbox=Array.isArray(parsed.sandbox)?null:clone(DATA.sandbox||[]);DATA=migrateTierNames(parsed);if(_keepSandbox)DATA.sandbox=_keepSandbox;saveData("Dados importados e salvos neste navegador");renderAll();}catch(e){toast("Arquivo inválido — nada foi alterado");}};
+  reader.onload=function(){try{var parsed=JSON.parse(reader.result);if(!parsed||!parsed.pool||!parsed.counters||!parsed.ranking||!parsed.players)throw new Error("formato");preserveOpponentData(parsed,DATA);preserveTeamNotes(parsed,DATA);preserveChangeLog(parsed,DATA);if(parsed.ranking.some(function(r){return !r||!Array.isArray(r.s);})){parsed.ranking=clone(DEFAULT_DATA.ranking);}var _keepSandbox=Array.isArray(parsed.sandbox)?null:clone(DATA.sandbox||[]);DATA=migrateTierNames(parsed);if(_keepSandbox)DATA.sandbox=_keepSandbox;saveData("Dados importados e salvos neste navegador");renderAll();}catch(e){toast("Arquivo inválido — nada foi alterado");}};
   reader.readAsText(f);this.value="";
 });
 document.getElementById("resetBtn").addEventListener("click",function(){
   askConfirm("Restaurar dados originais?","Isso apaga todas as suas edições salvas neste navegador e volta aos dados originais da planilha. Se quiser guardar suas edições, exporte o JSON antes.",function(){
     try{localStorage.removeItem(LS_KEY);}catch(e){}
-    DATA=clone(DEFAULT_DATA);activeTeam=0;saveData("Dados originais restaurados");renderAll();
+    var _keepChangeLog=clone(DATA.changeLog||[]);DATA=clone(DEFAULT_DATA);DATA.changeLog=_keepChangeLog;activeTeam=0;saveData("Dados originais restaurados");renderAll();
   });
 });
 // Section searches
@@ -4852,8 +5235,8 @@ function downloadJSON(obj,filename){
 function applyRemoteData(remote){
   syncApplying=true;
   var keepSandbox=Array.isArray(remote&&remote.sandbox)?null:clone(DATA.sandbox||[]);
-  preserveOpponentData(remote,DATA);preserveTeamNotes(remote,DATA);
-  DATA=migrateTierNames(remote);
+  preserveOpponentData(remote,DATA);preserveTeamNotes(remote,DATA);preserveChangeLog(remote,DATA);
+  DATA=migrateTierNames(remote);resetChangeLogSnapshot();
   if(keepSandbox)DATA.sandbox=keepSandbox;
   try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }catch(e){}
   syncApplying=false; syncDirty=false;
@@ -5141,6 +5524,7 @@ function lockSite(){
   var lock=document.getElementById("siteLock");
   if(lock)lock.classList.remove("hidden");
   document.body.classList.add("site-locked");
+  hideActorPrompt();
   var input=document.getElementById("siteLockPassword");
   if(input){ input.value=""; setTimeout(function(){input.focus();},50); }
 }
@@ -5149,6 +5533,7 @@ function unlockSite(){
   var lock=document.getElementById("siteLock");
   if(lock)lock.classList.add("hidden");
   document.body.classList.remove("site-locked");
+  setTimeout(function(){showActorPrompt(false);},250);
 }
 (function initSiteLock(){
   var form=document.getElementById("siteLockForm");
@@ -5259,7 +5644,7 @@ function ensureComboIds(d){
   });
   return d;
 }
-var SYNC_KNOWN_KEYS={pool:1,flex:1,combos:1,teams:1,counters:1,ranking:1,saTeams:1,players:1,sandbox:1,teamNotes:1,teamBoard:1};
+var SYNC_KNOWN_KEYS={pool:1,flex:1,combos:1,teams:1,counters:1,ranking:1,saTeams:1,players:1,sandbox:1,teamNotes:1,teamBoard:1,changeLog:1};
 function flattenData(d){
   var items={};
   function add(path,obj){ obj=clone(obj||{}); obj._v=2; items[path]=obj; }
@@ -5347,6 +5732,14 @@ function flattenData(d){
         {id:n.id,text:n.text||"",done:!!n.done,createdAt:n.createdAt||0,
          updatedAt:n.updatedAt||0,ord:ni*1000});
     });
+  });
+  // Histórico: uma entrada por item, para os dois registrarem ao
+  // mesmo tempo sem um apagar a entrada do outro. A poda das mais
+  // antigas acontece na normalização, no limite de CHANGE_LOG_MAX.
+  marker("changelog"); normalizeChangeLog(d);
+  d.changeLog.forEach(function(e){
+    add("changelog/"+syncEncSeg(e.id),
+      {id:e.id,actor:e.actor,action:e.action,area:e.area,at:e.at,ord:-e.at});
   });
   // Players (oculto, preservado) e qualquer campo futuro
   add("players/__all",{value:clone(d.players||[])});
@@ -5467,6 +5860,16 @@ function unflattenData(items,base){
     });
     d.teamBoard=syncSorted(blocks).map(function(b){ delete b.ord; return b; });
   }
+  if(has("changelog/")){
+    var logEntries=entries("changelog/").filter(function(e){return e.id&&e.action;});
+    if(logEntries.length){
+      d.changeLog=logEntries.map(function(e){
+        return {id:e.id,actor:e.actor||"Alguém",action:e.action,area:e.area||"Site",at:Number(e.at)||0};
+      });
+    }
+    // Só o marcador (versão antiga/primeira semeadura): preserva o
+    // histórico que já está neste aparelho, nunca apaga por ausência.
+  }
   if(items["players/__all"])d.players=clone(items["players/__all"].value||[]);
   entries("misc/").forEach(function(o){ if(o.key)d[o.key]=clone(o.value); });
   return migrateTierNames(d);
@@ -5581,13 +5984,14 @@ function scheduleLegacyMirror(){
 }
 // ----- Recebimento por itens (formato novo) -----
 function applyRemoteItems(newRemote){
+  if(changeLogTimer)flushChangeLog();
   var pending=diffItems(flattenData(DATA),firebaseItemsSynced);
   var merged=applyPatchToItems(newRemote,pending);
   firebaseItemsRemote=clone(newRemote);
   firebaseItemsSynced=clone(newRemote);
   var newData=unflattenData(merged,DATA);
   if(JSON.stringify(newData)!==JSON.stringify(DATA)){
-    DATA=newData; firebasePersistLocal(); firebaseRenderRemote();
+    DATA=newData; resetChangeLogSnapshot(); firebasePersistLocal(); firebaseRenderRemote();
   }
   firebaseDirty=!!Object.keys(pending).length;
   firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
@@ -5646,6 +6050,7 @@ function startV2Listener(){
 // mescla só adições e alterações, nunca exclusões, para uma aba
 // desatualizada não apagar item criado no formato novo.
 function handleLegacyPayloadInV2(remote){
+  if(changeLogTimer)flushChangeLog();
   if(!remote||typeof remote.payload!=="string")return;
   if(remote.clientId===firebaseClientId)return;
   if(remote.payload===firebaseLastLegacyPayload)return;
@@ -5664,7 +6069,7 @@ function handleLegacyPayloadInV2(remote){
   firebaseLastLegacyPayload=remote.payload;
   if(!Object.keys(changes).length)return;
   var mergedItems=applyPatchToItems(flattenData(DATA),changes);
-  DATA=unflattenData(mergedItems,DATA);
+  DATA=unflattenData(mergedItems,DATA);resetChangeLogSnapshot();
   firebasePersistLocal(); firebaseRenderRemote();
   firebaseDirty=true; firebaseSaveState({});
   firebasePushItems();
@@ -5680,8 +6085,8 @@ function applyFirebaseRemote(remote){
   backupLocalData("antes de aplicar versão do Firebase");
   firebaseApplying=true;
   var keepSandboxFb=Array.isArray(parsed.sandbox)?null:clone(DATA.sandbox||[]);
-  preserveOpponentData(parsed,DATA);preserveTeamNotes(parsed,DATA);
-  DATA=migrateTierNames(parsed);
+  preserveOpponentData(parsed,DATA);preserveTeamNotes(parsed,DATA);preserveChangeLog(parsed,DATA);
+  DATA=migrateTierNames(parsed);resetChangeLogSnapshot();
   if(keepSandboxFb)DATA.sandbox=keepSandboxFb;
   firebasePersistLocal();
   firebaseApplying=false; firebaseDirty=false; firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
@@ -5766,7 +6171,7 @@ function enterV2Mode(remoteItems,forceDirtyMerge,metaUpdatedAt){
       }
       var pending=baseline?diffItems(flattenData(DATA),baseline):{};
       var merged=applyPatchToItems(remoteItems,pending);
-      DATA=unflattenData(merged,DATA);
+      DATA=unflattenData(merged,DATA);resetChangeLogSnapshot();
       firebasePersistLocal(); renderAll(); renderDraft();
       firebaseDirty=!!Object.keys(pending).length;
       finish();
@@ -5794,7 +6199,7 @@ function enterV2Mode(remoteItems,forceDirtyMerge,metaUpdatedAt){
     }
     if(Object.keys(legacyChanges).length)
       merged=applyPatchToItems(remoteItems,legacyChanges);
-    DATA=unflattenData(merged,DATA);
+    DATA=unflattenData(merged,DATA);resetChangeLogSnapshot();
     firebasePersistLocal(); renderAll(); renderDraft();
     firebaseDirty=!!Object.keys(legacyChanges).length;
     if(!firebaseDirty)firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
@@ -5858,7 +6263,7 @@ function migrateToV2(etag){
       }
       if(putRes.status===401||putRes.status===403)return enterLegacyMode();
       if(!putRes.ok)throw new Error("HTTP "+putRes.status);
-      DATA=source; firebasePersistLocal(); renderAll(); renderDraft();
+      DATA=source; resetChangeLogSnapshot(); firebasePersistLocal(); renderAll(); renderDraft();
       firebaseDirty=false; firebaseSaveState({lastSync:new Date().toLocaleString("pt-BR")});
       return enterV2Mode(items,false,Date.now());
     });
@@ -5956,8 +6361,10 @@ window.__cgSync={mode:function(){return firebaseMode;},
   var _saveSilent=saveSilent;
   saveSilent=function(){ _saveSilent(); syncOnLocalSave(); firebaseOnLocalSave(); };
 })();
+resetChangeLogSnapshot();
 initSyncPanel();
 initFirebaseSync();
+setTimeout(function(){showActorPrompt(false);},350);
 initScouting();
 renderAll();
 renderDraft();
