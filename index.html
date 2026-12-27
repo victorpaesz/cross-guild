@@ -1904,7 +1904,7 @@ body:not(.editing) .team-block-add{display:none!important}
 .picker-attr[data-attr="int"] .picker-attr-head{color:#55BFF2}
 .picker-attr[data-attr="uni"] .picker-attr-head{color:#D58BE8}
 .picker-attr-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.picker-hero{position:relative;display:block;width:100%;min-width:0;aspect-ratio:.72;padding:0;margin:0;
+.picker-hero{position:relative;display:block;width:100%;min-width:0;aspect-ratio:.864;padding:0;margin:0;
   border:1px solid rgba(0,0,0,.88);border-radius:3px;background:#10141A;color:#fff;text-align:center;
   overflow:visible;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:border-color .12s,box-shadow .12s,transform .12s,filter .12s}
 .picker-hero:hover:not(:disabled),.picker-hero:focus-visible:not(:disabled),.picker-hero.show-name{
@@ -1914,8 +1914,10 @@ body:not(.editing) .team-block-add{display:none!important}
 .picker-portrait{position:absolute;inset:0;display:block;overflow:hidden;border-radius:2px;background:#151B23}
 .picker-portrait::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -18px 24px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.045);
   pointer-events:none}
-.picker-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 19%;
-  transform:scale(1.08);pointer-events:none;user-select:none}
+.picker-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  pointer-events:none;user-select:none}
+/* Fallback paisagem (herói sem retrato vertical no CDN): enquadra no rosto sem zoom extra */
+.picker-portrait img.picker-fallback{object-position:center 26%}
 .picker-portrait-init{position:absolute;inset:0;display:grid;place-items:center;color:#AAB4C2;
   font-family:"Sora",sans-serif;font-size:13px;font-weight:900;letter-spacing:.04em}
 .picker-hero-name{position:absolute;left:0;right:0;bottom:0;z-index:30;
@@ -1970,36 +1972,55 @@ body:not(.editing) .team-block-add{display:none!important}
 }
 @media(hover:none){.picker-hero:hover:not(:disabled){transform:none}}
 
-/* ===== Abas maiores e mais modernas (27/12/2026) =====
-   A navegação ganha uma linha própria no desktop, com botões altos,
-   espaçamento refinado e ativa bem destacada nas cores calmas do site. */
+/* ===== Topo em linha única (27/12/2026) =====
+   Logo, abas e busca na mesma linha no desktop: botões modernos e
+   proporcionais numa cápsula segmentada, ativa destacada nas cores
+   calmas do site. No celular a barra inferior continua como estava. */
 html,body{overflow-x:clip}
-section{scroll-margin-top:172px}
-.topbar-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,380px);
-  align-items:center;gap:11px 20px;padding-top:12px;padding-bottom:12px}
-.topbar-inner .logo{grid-column:1;min-width:0}
-.topbar-inner .global-search-wrap{grid-column:2;justify-self:end;width:100%;max-width:380px}
-.nav{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:7px;width:100%;min-width:0;padding:6px;
-  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border:1px solid rgba(148,184,201,.18);
-  border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 28px rgba(0,0,0,.2)}
+section{scroll-margin-top:96px}
+.topbar-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:18px;padding-top:10px;padding-bottom:10px}
+.topbar-inner .logo{grid-column:1;grid-row:1;min-width:0;gap:10px;font-size:17px;white-space:nowrap}
+.topbar-inner .brand-logo-header{width:54px;height:47px;flex:0 0 auto}
+.topbar-inner .global-search-wrap{grid-column:3;grid-row:1;justify-self:end;
+  width:250px;max-width:250px;min-width:0;flex:none}
+.topbar-inner .global-search{padding-top:9px;padding-bottom:9px;font-size:13.5px}
+.nav{grid-column:2;grid-row:1;justify-self:center;display:flex;flex-wrap:nowrap;gap:3px;
+  max-width:100%;min-width:0;padding:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  border:1px solid rgba(148,184,201,.18);border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px rgba(0,0,0,.18)}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:1 1 0;min-width:max-content;min-height:49px;display:flex;align-items:center;justify-content:center;
-  padding:11px 16px;border:1px solid transparent;border-radius:13px;color:#B8C6D3;
-  font-size:15px;font-weight:780;line-height:1.1;letter-spacing:.008em;text-align:center;
+.nav a{flex:0 1 auto;min-width:max-content;min-height:38px;display:flex;align-items:center;justify-content:center;
+  padding:8px 14px;border:1px solid transparent;border-radius:999px;color:#B8C6D3;
+  font-size:13.5px;font-weight:760;line-height:1.1;letter-spacing:.008em;text-align:center;white-space:nowrap;
   transition:background .16s,color .16s,border-color .16s,box-shadow .16s,transform .16s}
-.nav a:hover{background:rgba(127,168,201,.15);color:#fff;border-color:rgba(148,184,201,.16);transform:translateY(-1px)}
+.nav a:hover{background:rgba(127,168,201,.15);color:#fff;border-color:rgba(148,184,201,.16)}
 .nav a.active{background:linear-gradient(135deg,#35698A,#5B9DB8);color:#fff;
   border-color:rgba(190,225,240,.38);
-  box-shadow:0 9px 22px rgba(53,105,138,.38),inset 0 1px 0 rgba(255,255,255,.22)}
+  box-shadow:0 6px 16px rgba(53,105,138,.38),inset 0 1px 0 rgba(255,255,255,.22)}
 .nav a:focus-visible,.bottom-nav a:focus-visible{outline:2px solid #9CC8DC;outline-offset:2px}
-@media(max-width:1180px){
-  .nav a{min-height:46px;padding:10px 13px;font-size:14px}
+@media(max-width:1280px){
+  .topbar-inner{gap:12px}
+  .nav a{padding:8px 11px;font-size:13px}
+  .topbar-inner .global-search-wrap{width:210px;max-width:210px}
+}
+@media(max-width:1100px){
+  .topbar-inner{gap:10px}
+  .topbar-inner .logo{font-size:15.5px;gap:8px}
+  .topbar-inner .brand-logo-header{width:46px;height:40px}
+  .logo small{display:none}
+  .nav{gap:2px;padding:3px}
+  .nav a{min-height:36px;padding:7px 9px;font-size:12.5px}
+  .topbar-inner .global-search-wrap{width:160px;max-width:160px}
+  .topbar-inner .global-search-wrap kbd{display:none}
+  .topbar-inner .global-search{padding-right:14px}
 }
 @media(max-width:900px){
-  section{scroll-margin-top:128px}
+  section{scroll-margin-top:132px}
   .topbar-inner{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-top:9px;padding-bottom:10px}
-  .topbar-inner .global-search-wrap{max-width:none}
+  .topbar-inner .global-search-wrap{width:100%;max-width:none}
+  .logo small{display:block}
   .topbar .nav{display:none}
   body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottom-nav{display:flex;justify-content:flex-start;gap:7px;overflow-x:auto;overflow-y:hidden;
@@ -2464,7 +2485,8 @@ var FULL_HEROES=Object.keys(SLUGS).sort(function(a,b){return a.localeCompare(b)}
 function canon(name){var n=(name||"").trim();return ALIASES[n]||n;}
 function heroImg(name){var c=canon(name);var s=SLUGS[c];if(!s)return "";return HERO_IMG_DATA[s]||heroImgCDN(name);}
 function heroImgCDN(name){var c=canon(name);var s=SLUGS[c];return s?("https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/"+s+".png"):"";}
-function imgFallback(img){var cdn=img.getAttribute("data-cdn");if(cdn&&img.src.indexOf("steamstatic.com")<0){img.src=cdn;}else{img.remove();}}
+function heroVertCDN(name){var c=canon(name);var s=SLUGS[c];return s?("https://cdn.cloudflare.steamstatic.com/apps/dota2/images/heroes/"+s+"_vert.jpg"):"";}
+function imgFallback(img){var fb=img.getAttribute("data-fallback");if(fb){img.removeAttribute("data-fallback");img.classList.add("picker-fallback");img.src=fb;return;}var cdn=img.getAttribute("data-cdn");if(cdn&&img.src.indexOf("steamstatic.com")<0){img.src=cdn;}else{img.remove();}}
 function initials(name){var c=canon(name);return c.split(/\s+/).map(function(w){return w.charAt(0)}).join("").slice(0,3).toUpperCase();}
 function faceHTML(name,cls){var url=heroImg(name);return '<span class="face '+(cls||"")+'" aria-hidden="true"><span class="face-init">'+initials(name)+'</span>'+(url?'<img src="'+url+'" data-cdn="'+heroImgCDN(name)+'" alt="" loading="lazy" onerror="imgFallback(this)">':"")+'</span>';}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -4782,9 +4804,9 @@ function pickerHeroButton(h,isDisabled,isCurrent){
   b.setAttribute("aria-label",h+(isCurrent?" (atual)":"")+(isDisabled?" (já usado)":""));
   b.title=h+(isDisabled?" — já usado":"");
   if(isCurrent)b.setAttribute("aria-current","true");
-  var url=heroImg(h);
+  var url=heroImg(h),vert=heroVertCDN(h);
   b.innerHTML='<span class="picker-portrait"><span class="picker-portrait-init">'+esc(initials(h))+'</span>'+
-    (url?'<img src="'+url+'" data-cdn="'+heroImgCDN(h)+'" alt="" loading="lazy" onerror="imgFallback(this)">':"")+
+    (vert?'<img src="'+vert+'" data-fallback="'+url+'" data-cdn="'+heroImgCDN(h)+'" alt="" loading="lazy" onerror="imgFallback(this)">':(url?'<img class="picker-fallback" src="'+url+'" data-cdn="'+heroImgCDN(h)+'" alt="" loading="lazy" onerror="imgFallback(this)">':""))+
     '</span>'+
     (isCurrent?'<span class="picker-current" aria-hidden="true">✓</span>':"")+
     (isDisabled?'<span class="picker-used">Já usado</span>':"")+
