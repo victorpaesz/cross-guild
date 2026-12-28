@@ -2050,6 +2050,39 @@ section{scroll-margin-top:96px}
   .bottom-nav a{flex-basis:66px;min-width:66px;min-height:63px}
 }
 @media(hover:none){.nav a:hover{transform:none}}
+
+/* ===== Arrastar heróis na Hero Pool (28/12/2026) =====
+   Pedido do Victor: pegar o herói e arrastar pra outro tier,
+   outra posição ou outra ordem na mesma célula. Mouse arrasta
+   direto; no celular é segurar e arrastar, sem brigar com a
+   rolagem. Clique normal continua abrindo o menu de trocar. */
+.sheet-cell{position:relative}
+body.editing #poolWrap .chip[data-loc="pool"]{cursor:grab;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  touch-action:pan-y}
+body.pool-dragging,body.pool-dragging *{cursor:grabbing!important}
+body.pool-dragging{-webkit-user-select:none;user-select:none}
+.pool-drag-ghost{position:fixed;z-index:400;pointer-events:none;margin:0;
+  display:flex;align-items:center;gap:7px;padding:6px 9px 6px 6px;
+  background:#2B303C;border:1px solid rgba(143,166,194,.75);border-radius:11px;
+  box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 0 1px rgba(143,166,194,.25);
+  color:#E4E6EA;font-size:12.5px;font-weight:600;line-height:1.15;
+  transform:rotate(-1.2deg) scale(1.03);opacity:.97}
+.pool-drag-ghost .face{width:36px;height:25px;flex:0 0 36px;border-radius:5px}
+.pool-drag-ghost .face img{width:100%;height:100%;object-fit:cover;display:block}
+.pool-drag-ghost .cname{display:block;flex:1 1 auto;min-width:0;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;color:#DFE2E8;font-size:11px}
+.pool-drag-ghost .cname .tag{display:none}
+.pool-drag-ghost .xbtn,.pool-drag-ghost .info-btn{display:none}
+#poolWrap .sheet-line.pool-drag-src{opacity:.32}
+#poolWrap .sheet-cell.pool-drop-ok{box-shadow:inset 0 0 0 2px rgba(143,166,194,.85);
+  background:rgba(143,166,194,.10)}
+#poolWrap .sheet-cell.pool-drop-no{box-shadow:inset 0 0 0 2px rgba(206,154,154,.85);
+  background:rgba(206,154,154,.10)}
+.pool-drop-line{position:absolute;left:4px;right:4px;height:3px;margin-top:-2px;
+  border-radius:999px;background:#A9C2DE;box-shadow:0 0 8px rgba(143,166,194,.9);
+  pointer-events:none;z-index:6}
+.pool-drop-line.pool-drop-line-no{background:#D8A0A0;box-shadow:0 0 8px rgba(206,154,154,.9)}
 </style>
 </head>
 <body>
@@ -2109,7 +2142,7 @@ section{scroll-margin-top:96px}
    </section>
   </div>
     <div class="sec-head"><div><h2>Hero Pool</h2><p>No formato da planilha: funções nas colunas, tiers nas linhas. Tier S é o núcleo do draft; Tier A completa as opções.</p></div></div>
-    <p class="edit-hint">✎ Planilha editável: clique num <strong>herói</strong> para trocar, remover ou mover de tier/função — os símbolos <strong>F</strong> (Flex) e <strong>B</strong> (Blind) aparecem sozinhos aqui conforme as listas ao lado; o Flex é automático para herói em 2+ posições (ex.: Flex 1/4) • clique num <strong>espaço vazio</strong> para adicionar • ✕ remove direto. Salva na hora.</p>
+    <p class="edit-hint">✎ Planilha editável: <strong>arraste um herói</strong> para outro tier, outra função ou outra ordem na célula (no celular, segure e arraste) • clique num <strong>herói</strong> para trocar, remover ou mover de tier/função — os símbolos <strong>F</strong> (Flex) e <strong>B</strong> (Blind) aparecem sozinhos aqui conforme as listas ao lado; o Flex é automático para herói em 2+ posições (ex.: Flex 1/4) • clique num <strong>espaço vazio</strong> para adicionar • ✕ remove direto. Salva na hora.</p>
     <div class="tier-legend" aria-label="Legenda de tiers e tags"><span class="lg-s">S — Verde</span><span class="lg-a">A — Amarelo</span><span class="lg-b">B — Vermelho</span><span class="lg-p">Treinar — Azul</span><span style="background:var(--surface2);color:var(--text);border:1px solid var(--line)">B = Blind <span class="tag tag-b">B</span></span><span style="background:var(--surface2);color:var(--text);border:1px solid var(--line)">F = Flex <span class="tag tag-f">F</span></span></div>
     <div class="sheet-layout">
       <div class="sheet-main"><div id="poolWrap"></div></div>
@@ -3063,6 +3096,11 @@ function hideActorPrompt(){
 // mesma pessoa atualizam a mesma entrada: o log guarda o texto final
 // uma vez só, sem entrada por letra ou por pausa curta.
 var changeLogSnapshot=null,changeLogTimer=null;
+// Texto pronto de uma ação que a comparação antes/depois não descreve
+// sozinha (reordenar dentro da célula só muda a ordem dos itens).
+// Quem arrasta um herói na Hero Pool deixa o texto aqui e o próximo
+// salvamento registra exatamente essa entrada, uma vez só.
+var changeLogPendingText="";
 function changeLogSanitize(value){
   if(Array.isArray(value))return value.map(changeLogSanitize);
   if(value&&typeof value==="object"){
@@ -3256,6 +3294,7 @@ function captureChangeLog(hint){
   if(!currentItems)return null;
   if(!changeLogSnapshot){
     changeLogSnapshot={data:changeLogDataClone(DATA),items:currentItems};
+    changeLogPendingText="";
     return null;
   }
   var oldData=changeLogSnapshot.data,oldItems=changeLogSnapshot.items;
@@ -3263,14 +3302,48 @@ function captureChangeLog(hint){
   Object.keys(oldItems).forEach(function(p){paths[p]=true;});
   Object.keys(currentItems).forEach(function(p){paths[p]=true;});
   var found=[];
+  var diffs=[];
   Object.keys(paths).sort().forEach(function(path){
     var before=changeLogMeaningful(oldItems[path]);
     var after=changeLogMeaningful(currentItems[path]);
     if(JSON.stringify(before)===JSON.stringify(after))return;
-    var described=changeLogDescribe(path,oldItems[path],currentItems[path],oldData,DATA);
-    if(described&&found.indexOf(described.text)<0)found.push(described);
+    diffs.push({path:path,before:oldItems[path],after:currentItems[path]});
+  });
+  // Mover herói na Hero Pool (arrastando ou pelo menu "mover p/…")
+  // aparece na comparação como remoção numa célula + adição em outra.
+  // Junta o par numa entrada só: "moveu X de Tier S HC para Tier A MID".
+  function poolWhereFromPath(path){
+    var pp=path.split("/");
+    var tier=pp[1]==="Treinar"?"Treinar":"Tier "+pp[1];
+    var role=(ROLES[Number(pp[2])]||"").split("•")[0].trim();
+    return tier+(role?" "+role:"");
+  }
+  var poolRemoved=diffs.filter(function(d){
+    return d.path.indexOf("pool/")===0&&d.before&&!d.after&&d.before.n;});
+  poolRemoved.forEach(function(rem){
+    var addIdx=-1;
+    for(var di=0;di<diffs.length;di++){
+      var d=diffs[di];
+      if(d.path.indexOf("pool/")===0&&!d.before&&d.after&&d.after.n
+        &&norm(canon(d.after.n))===norm(canon(rem.before.n))){addIdx=di;break;}
+    }
+    if(addIdx<0)return;
+    var add=diffs[addIdx];
+    diffs.splice(diffs.indexOf(rem),1);
+    diffs.splice(diffs.indexOf(add),1);
+    found.push({area:"Hero Pool",key:"",
+      text:"moveu "+canon(rem.before.n)+" de "+poolWhereFromPath(rem.path)
+        +" para "+poolWhereFromPath(add.path)});
+  });
+  diffs.forEach(function(d){
+    var described=changeLogDescribe(d.path,d.before,d.after,oldData,DATA);
+    if(described&&!found.some(function(x){return x.text===described.text;}))found.push(described);
   });
   changeLogSnapshot={data:changeLogDataClone(DATA),items:currentItems};
+  if(changeLogPendingText){
+    found=[{area:"Hero Pool",text:changeLogPendingText,key:""}];
+    changeLogPendingText="";
+  }
   if(!found.length)return null;
   var areas={}; found.forEach(function(x){areas[x.area]=true;});
   var area=Object.keys(areas).length===1?found[0].area:"Site";
@@ -3471,10 +3544,10 @@ function renderPool(){
     var label=(tier.id==="Treinar"||tier.id==="Polir")?"TREINAR":"TIER "+tier.id;
     html+='<div class="sheet-tier-label sheet-label-'+tier.cls+'">'+esc(label)+'</div>';
     tier.roles.forEach(function(role,ri){
-      html+='<div class="sheet-cell sheet-cell-'+tier.cls+'">';
+      html+='<div class="sheet-cell sheet-cell-'+tier.cls+'" data-ti="'+ti+'" data-ri="'+ri+'">';
       for(var li=0;li<rows;li++){
         var h=role.heroes[li];
-        if(h){html+='<div class="sheet-line shade'+(li%2)+'">'+heroChip(h,'data-loc="pool" data-ti="'+ti+'" data-ri="'+ri+'" data-idx="'+li+'"',{tag:true,markers:fbMarkers[norm(canon(h.n))]||{},move:moveSelHTML("pool",ti+":"+ri,poolMoveOptions())})+'</div>';}
+        if(h){html+='<div class="sheet-line shade'+(li%2)+'">'+heroChip(h,'data-loc="pool" data-ti="'+ti+'" data-ri="'+ri+'" data-idx="'+li+'" title="Arraste para mover • clique para trocar"',{tag:true,markers:fbMarkers[norm(canon(h.n))]||{},move:moveSelHTML("pool",ti+":"+ri,poolMoveOptions())})+'</div>';}
         else{html+='<div class="sheet-line shade'+(li%2)+' sheet-blank sheet-blank-add" data-act="add" data-loc="pool" data-ti="'+ti+'" data-ri="'+ri+'" title="Adicionar herói aqui" role="button" tabindex="0"><span class="blank-plus ed">+ herói</span></div>';}
       }
       html+='<button type="button" class="addbtn ed" data-act="add" data-loc="pool" data-ti="'+ti+'" data-ri="'+ri+'">+ Adicionar herói</button></div>';
@@ -3564,6 +3637,198 @@ function renderPool(){
   });
   cw.innerHTML=ch;
 }
+
+// ============ Arrastar heróis na Hero Pool (28/12/2026) ============
+// Pedido do Victor: pegar o herói e arrastar pra outro tier, outra
+// posição ou outra ordem na mesma célula, em vez de só clicar e
+// escolher no menu. Mouse arrasta direto ao mover; no celular é
+// segurar um instante e arrastar, pra não brigar com a rolagem da
+// página. Clique/toque curto continua abrindo o menu de trocar.
+// Soltar fora de uma célula cancela sem mexer em nada; soltar onde
+// o herói já está não duplica. O movimento salva pelo caminho de
+// sempre (saveData), então sincroniza item por item, o Flex e os
+// selinhos F/B recalculam na renderização e o Histórico registra
+// uma entrada só, de onde pra onde.
+(function(){
+  var cand=null;   // toque/clique ainda virando arrasto
+  var drag=null;   // arrasto ativo
+  var suppressClickUntil=0;
+  var LONG_PRESS_MS=350,MOUSE_THRESHOLD=6,TOUCH_SLOP=12;
+
+  function poolWhereText(ti,ri){
+    var tier=DATA.pool[ti];
+    var label=!tier?"":(tier.id==="Treinar"||tier.id==="Polir")?"Treinar":"Tier "+tier.id;
+    return label+" "+shortRole(ROLES[ri]||"");
+  }
+  function clearCand(){
+    if(cand&&cand.timer)clearTimeout(cand.timer);
+    cand=null;
+  }
+  function clearDropMarks(){
+    document.querySelectorAll("#poolWrap .sheet-cell.pool-drop-ok,#poolWrap .sheet-cell.pool-drop-no")
+      .forEach(function(c){c.classList.remove("pool-drop-ok","pool-drop-no");});
+    document.querySelectorAll("#poolWrap .pool-drop-line")
+      .forEach(function(l){l.remove();});
+  }
+  function activateDrag(){
+    if(!cand||drag)return;
+    var chip=cand.chip;
+    if(!chip.isConnected){clearCand();return;}
+    var rect=chip.getBoundingClientRect();
+    var ghost=chip.cloneNode(true);
+    ghost.classList.add("pool-drag-ghost");
+    ghost.removeAttribute("data-loc");
+    ghost.style.width=Math.max(rect.width,120)+"px";
+    document.body.appendChild(ghost);
+    var line=chip.closest(".sheet-line");
+    if(line)line.classList.add("pool-drag-src");
+    document.body.classList.add("pool-dragging");
+    drag={ti:cand.ti,ri:cand.ri,idx:cand.idx,name:cand.name,key:cand.key,
+      pointerId:cand.pointerId,ghost:ghost,line:line,target:null,
+      dx:cand.lastX-rect.left,dy:cand.lastY-rect.top,
+      lastX:cand.lastX,lastY:cand.lastY,scrollTimer:null};
+    clearCand();
+    try{chip.setPointerCapture(drag.pointerId);}catch(e){}
+    if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)
+      try{navigator.vibrate(15);}catch(e){}
+    // Rolagem automática perto da borda, pra alcançar tier longe
+    drag.scrollTimer=setInterval(function(){
+      if(!drag)return;
+      var y=drag.lastY,h=window.innerHeight,step=0;
+      if(y<72)step=-Math.ceil((72-y)/3);
+      else if(y>h-72)step=Math.ceil((y-(h-72))/3);
+      if(step){window.scrollBy(0,step);updateDrag(drag.lastX,drag.lastY);}
+    },30);
+    updateDrag(drag.lastX,drag.lastY);
+  }
+  function updateDrag(x,y){
+    if(!drag)return;
+    drag.lastX=x;drag.lastY=y;
+    drag.ghost.style.left=(x-drag.dx)+"px";
+    drag.ghost.style.top=(y-drag.dy)+"px";
+    var el=document.elementFromPoint(x,y);
+    var cell=el&&el.closest?el.closest("#poolWrap .sheet-cell"):null;
+    clearDropMarks();
+    drag.target=null;
+    if(!cell)return;
+    var ti=+cell.getAttribute("data-ti"),ri=+cell.getAttribute("data-ri");
+    if(!DATA.pool[ti]||!DATA.pool[ti].roles[ri])return;
+    var heroes=DATA.pool[ti].roles[ri].heroes;
+    var lines=cell.querySelectorAll(".sheet-line");
+    var insertIdx=heroes.length;
+    for(var i=0;i<lines.length;i++){
+      var r=lines[i].getBoundingClientRect();
+      if(y<r.top+r.height/2){insertIdx=Math.min(i,heroes.length);break;}
+    }
+    var sameCell=(ti===drag.ti&&ri===drag.ri);
+    var dup=!sameCell&&heroes.some(function(h){return norm(canon(h.n))===drag.key;});
+    drag.target={ti:ti,ri:ri,insertIdx:insertIdx,sameCell:sameCell,dup:dup};
+    cell.classList.add(dup?"pool-drop-no":"pool-drop-ok");
+    var mark=document.createElement("div");
+    mark.className="pool-drop-line"+(dup?" pool-drop-line-no":"");
+    var top;
+    if(insertIdx<lines.length)top=lines[insertIdx].offsetTop;
+    else if(lines.length)top=lines[lines.length-1].offsetTop+lines[lines.length-1].offsetHeight;
+    else top=0;
+    mark.style.top=top+"px";
+    cell.appendChild(mark);
+  }
+  function finishDrag(drop){
+    if(!drag)return;
+    var d=drag;drag=null;
+    if(d.scrollTimer)clearInterval(d.scrollTimer);
+    if(d.ghost)d.ghost.remove();
+    if(d.line)d.line.classList.remove("pool-drag-src");
+    document.body.classList.remove("pool-dragging");
+    clearDropMarks();
+    // O clique que nasce ao soltar não pode abrir o menu de trocar
+    // nem o seletor de adicionar do espaço onde soltou.
+    suppressClickUntil=Date.now()+400;
+    if(!drop||!d.target)return;
+    if(d.target.dup){toast(d.name+" já está nessa célula");return;}
+    var srcList=DATA.pool[d.ti].roles[d.ri].heroes;
+    var item=srcList[d.idx];
+    // Se a sincronização mexeu nos dados no meio do arrasto e o
+    // herói não está mais ali, cancela sem tocar em nada.
+    if(!item||norm(canon(item.n))!==d.key){renderAll();return;}
+    var dstList=DATA.pool[d.target.ti].roles[d.target.ri].heroes;
+    var insertIdx=d.target.insertIdx;
+    if(d.target.sameCell){
+      if(insertIdx===d.idx||insertIdx===d.idx+1)return; // mesmo lugar
+      srcList.splice(d.idx,1);
+      if(insertIdx>d.idx)insertIdx--;
+      srcList.splice(insertIdx,0,item);
+      changeLogPendingText="reordenou "+canon(item.n)+" no "+poolWhereText(d.ti,d.ri);
+    }else{
+      srcList.splice(d.idx,1);
+      dstList.splice(Math.min(insertIdx,dstList.length),0,item);
+      changeLogPendingText="moveu "+canon(item.n)+" de "+poolWhereText(d.ti,d.ri)
+        +" para "+poolWhereText(d.target.ti,d.target.ri);
+    }
+    saveData(canon(item.n)+" movido");
+    renderAll();
+  }
+  document.addEventListener("pointerdown",function(e){
+    if(drag||cand||!editing)return;
+    if(e.button!==undefined&&e.button!==0)return;
+    if(!e.target.closest)return;
+    var chip=e.target.closest('#poolWrap .chip[data-loc="pool"]');
+    if(!chip)return;
+    if(e.target.closest("button,select,input,textarea,a"))return;
+    var ti=+chip.getAttribute("data-ti"),ri=+chip.getAttribute("data-ri"),
+        idx=+chip.getAttribute("data-idx");
+    var item=DATA.pool[ti]&&DATA.pool[ti].roles[ri]&&DATA.pool[ti].roles[ri].heroes[idx];
+    if(!item)return;
+    cand={chip:chip,ti:ti,ri:ri,idx:idx,name:canon(item.n),key:norm(canon(item.n)),
+      pointerId:e.pointerId,pointerType:e.pointerType||"mouse",
+      startX:e.clientX,startY:e.clientY,lastX:e.clientX,lastY:e.clientY,timer:null};
+    if(cand.pointerType!=="mouse")
+      cand.timer=setTimeout(activateDrag,LONG_PRESS_MS);
+  });
+  document.addEventListener("pointermove",function(e){
+    if(drag){
+      if(e.pointerId!==drag.pointerId)return;
+      e.preventDefault();
+      updateDrag(e.clientX,e.clientY);
+      return;
+    }
+    if(!cand||e.pointerId!==cand.pointerId)return;
+    cand.lastX=e.clientX;cand.lastY=e.clientY;
+    var dist=Math.hypot(e.clientX-cand.startX,e.clientY-cand.startY);
+    if(cand.pointerType==="mouse"){
+      if(dist>MOUSE_THRESHOLD)activateDrag();
+    }else if(dist>TOUCH_SLOP){
+      clearCand(); // mexeu antes de segurar: é rolagem da página
+    }
+  });
+  document.addEventListener("pointerup",function(e){
+    if(drag&&e.pointerId===drag.pointerId){finishDrag(true);return;}
+    if(cand&&e.pointerId===cand.pointerId)clearCand();
+  });
+  document.addEventListener("pointercancel",function(e){
+    if(drag&&e.pointerId===drag.pointerId){finishDrag(false);return;}
+    if(cand&&e.pointerId===cand.pointerId)clearCand();
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){clearCand();finishDrag(false);}
+  });
+  // Enquanto arrasta no celular, a página não rola junto
+  document.addEventListener("touchmove",function(e){
+    if(drag)e.preventDefault();
+  },{passive:false});
+  // Segurar no celular não abre menu do navegador nem arrasta a foto
+  document.addEventListener("contextmenu",function(e){
+    if((cand||drag)&&e.target.closest&&e.target.closest('#poolWrap .chip[data-loc="pool"]'))
+      e.preventDefault();
+  });
+  document.addEventListener("dragstart",function(e){
+    if(e.target.closest&&e.target.closest('#poolWrap .chip[data-loc="pool"]'))
+      e.preventDefault();
+  });
+  document.addEventListener("click",function(e){
+    if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}
+  },true);
+})();
 // ============ Render: Equipes / dossiê de adversários ============
 var activeTeam=0;
 var opponentActiveBlockId="";
