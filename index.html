@@ -2914,6 +2914,8 @@ function guideImageChars(){
 // sincronizada item por item como o resto. Mudança que chega pela
 // sincronização não gera entrada nova aqui: quem fez já registrou lá.
 var CHANGE_LOG_MAX=200;
+var CHANGE_LOG_IDLE_MS=8000; // parado de verdade antes de registrar digitação
+var CHANGE_LOG_COALESCE_MS=3*60*1000; // mesmo campo/pessoa: junta numa entrada só
 var ACTOR_NAME_KEY="cross-guild-actor-name-v1";
 var ACTOR_PROMPT_KEY="cross-guild-actor-prompt-v1";
 function actorName(){
@@ -2926,9 +2928,11 @@ function normalizeChangeLog(d){
   d.changeLog=(Array.isArray(d.changeLog)?d.changeLog:[]).filter(function(e){
     return e&&typeof e==="object"&&e.id&&e.action;
   }).map(function(e){
-    return {id:String(e.id),actor:String(e.actor||"Alguém").slice(0,40),
+    var out={id:String(e.id),actor:String(e.actor||"Alguém").slice(0,40),
       action:String(e.action||"").slice(0,600),area:String(e.area||"Site").slice(0,40),
       at:Number(e.at)||0};
+    if(e.key)out.key=String(e.key).slice(0,240);
+    return out;
   }).filter(function(e){
     if(seen[e.id])return false; seen[e.id]=true; return true;
   }).sort(function(a,b){return b.at-a.at;}).slice(0,CHANGE_LOG_MAX);
@@ -2958,6 +2962,44 @@ function changeLogTime(at){
   if(isYesterday)return "ontem às "+hh+":"+mm;
   return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()+" às "+hh+":"+mm;
 }
+// Entradas antigas (antes da junção por campo) podem vir em sequência
+// com o texto crescendo letra a letra. Na exibição, junta as seguidas
+// da mesma pessoa, mesma área e mesmo molde de frase quando os textos
+// entre aspas são um prefixo do outro, mostrando só a mais recente.
+// Nada é apagado dos dados; é só a leitura que fica limpa.
+function changeLogQuotes(action){
+  var out=[],re=/“([^”]*)”/g,m;
+  while((m=re.exec(String(action||""))))out.push(m[1]);
+  return out;
+}
+function changeLogSameTyping(newer,older){
+  if(!newer||!older||newer.actor!==older.actor||newer.area!==older.area)return false;
+  if(Math.abs((newer.at||0)-(older.at||0))>15*60*1000)return false;
+  if(newer.action===older.action)return true;
+  var tmpl=function(a){return String(a||"").replace(/“[^”]*”/g,"“…”");};
+  if(tmpl(newer.action)!==tmpl(older.action))return false;
+  var qa=changeLogQuotes(newer.action),qb=changeLogQuotes(older.action);
+  if(!qa.length||qa.length!==qb.length)return false;
+  var progressed=false;
+  for(var i=0;i<qa.length;i++){
+    var a=qa[i],b=qb[i];
+    if(a===b)continue;
+    if(a.indexOf(b)===0||b.indexOf(a)===0){progressed=true;continue;}
+    return false;
+  }
+  return progressed;
+}
+function changeLogDisplayList(){
+  var out=[];
+  (DATA.changeLog||[]).forEach(function(e){
+    var prev=out[out.length-1];
+    // Lista é do mais recente pro mais antigo: a entrada anterior na
+    // tela é a mais nova; se a atual é etapa da mesma digitação, some.
+    if(prev&&changeLogSameTyping(prev,e))return;
+    out.push(e);
+  });
+  return out;
+}
 function renderChangeLog(){
   var nameEl=document.getElementById("changeLogActorName");
   if(nameEl)nameEl.textContent=actorDisplayName();
@@ -2968,7 +3010,7 @@ function renderChangeLog(){
     list.innerHTML='<div class="change-log-empty">Nenhuma alteração registrada ainda. A próxima edição feita no site aparece aqui.</div>';
     return;
   }
-  list.innerHTML=DATA.changeLog.map(function(e){
+  list.innerHTML=changeLogDisplayList().map(function(e){
     return '<div class="change-log-item"><div class="change-log-main"><b>'+esc(e.actor)+'</b> '+esc(e.action)+'</div>'
       +'<div class="change-log-meta"><span class="change-log-area">'+esc(e.area)+'</span><span>'+esc(changeLogTime(e.at))+'</span></div></div>';
   }).join("");
@@ -3016,8 +3058,10 @@ function hideActorPrompt(){
 // Comparação antes/depois de cada salvamento local. Usar os mesmos
 // itens da sincronização cobre Hero Pool, Blind, Combos, Equipes,
 // Counters, Funções, Picks, Guias e Anotações sem espalhar chamadas por
-// todas as telas. Digitação (saveSilent) espera a pessoa parar ou
-// sair do campo, então registra o texto final uma vez só.
+// todas as telas. Digitação (saveSilent) espera a pessoa sair do campo
+// ou ficar parada de verdade, e edições seguidas do mesmo campo pela
+// mesma pessoa atualizam a mesma entrada: o log guarda o texto final
+// uma vez só, sem entrada por letra ou por pausa curta.
 var changeLogSnapshot=null,changeLogTimer=null;
 function changeLogSanitize(value){
   if(Array.isArray(value))return value.map(changeLogSanitize);
@@ -3087,7 +3131,7 @@ function changeLogDescribe(path,before,after,oldData,newData){
   var parts=path.split("/"),root=parts[0];
   if(parts[1]==="__meta"&&root!=="board"&&root!=="teams")return null;
   var added=!before&&!!after,removed=!!before&&!after,item=after||before||{};
-  function done(area,text){return {area:area,text:text};}
+  function done(area,text,key){return {area:area,text:text,key:key||""};}
   if(root==="pool"){
     var tier=parts[1]==="Treinar"?"Treinar":"Tier "+parts[1];
     var role=(ROLES[Number(parts[2])]||"").split("•")[0].trim();
@@ -3105,7 +3149,7 @@ function changeLogDescribe(path,before,after,oldData,newData){
     if(removed)return done("Combos","excluiu o combo "+(names||""));
     if(JSON.stringify(before.heroes)!==JSON.stringify(after.heroes))
       return done("Combos","editou o combo "+(names||""));
-    return done("Combos","editou a nota do combo "+(names||"")+" para "+changeLogQuote(after.note));
+    return done("Combos","editou a nota do combo "+(names||"")+" para "+changeLogQuote(after.note),path+":note");
   }
   if(root==="teams"){
     var team=changeLogTeam(newData,parts[1])||changeLogTeam(oldData,parts[1]);
@@ -3113,8 +3157,8 @@ function changeLogDescribe(path,before,after,oldData,newData){
     if(parts[2]==="__meta"){
       if(added)return done("Equipes","criou o adversário "+teamName);
       if(removed)return done("Equipes","excluiu o adversário "+teamName);
-      if(before.name!==after.name)return done("Equipes","renomeou o adversário "+changeLogQuote(before.name)+" para "+changeLogQuote(after.name));
-      return done("Equipes","editou as informações de "+teamName);
+      if(before.name!==after.name)return done("Equipes","renomeou o adversário "+changeLogQuote(before.name)+" para "+changeLogQuote(after.name),path+":name");
+      return done("Equipes","editou as informações de "+teamName,path+":meta");
     }
     if(parts[2]==="pick"){
       var prole=OPPONENT_ROLES[Number(parts[3])]||"posição";
@@ -3128,7 +3172,8 @@ function changeLogDescribe(path,before,after,oldData,newData){
       if(added)return done("Equipes","adicionou um print em "+teamName+" ("+ptitle+")");
       if(removed)return done("Equipes","excluiu um print de "+teamName+" ("+ptitle+")");
       if(before.image!==after.image)return done("Equipes",(after.image?"trocou":"removeu")+" a imagem de um print de "+teamName+" ("+ptitle+")");
-      return done("Equipes","editou um print de "+teamName+" ("+ptitle+")");
+      if(before.title!==after.title)return done("Equipes","renomeou um print de "+teamName+" para "+changeLogQuote(after.title),path+":title");
+      return done("Equipes","editou um print de "+teamName+" ("+ptitle+")",path+":note");
     }
   }
   if(root==="counters"){
@@ -3144,7 +3189,7 @@ function changeLogDescribe(path,before,after,oldData,newData){
   if(root==="ranking"){
     if(added)return done("Funções","adicionou "+item.n+" às Funções");
     if(removed)return done("Funções","removeu "+item.n+" das Funções");
-    return done("Funções","editou as notas de "+item.n+" em Funções");
+    return done("Funções","editou as notas de "+item.n+" em Funções",path+":notas");
   }
   if(root==="sateams"){
     return done("Equipes",(added?"adicionou a equipe ":removed?"removeu a equipe ":"editou a equipe ")+item.name);
@@ -3154,8 +3199,8 @@ function changeLogDescribe(path,before,after,oldData,newData){
     if(added)return done("Picks","adicionou um bloco em Picks ("+stitle+")");
     if(removed)return done("Picks","excluiu um bloco de Picks ("+stitle+")");
     if(before.image!==after.image)return done("Picks",(after.image?"adicionou/trocou":"removeu")+" a imagem de um bloco de Picks ("+stitle+")");
-    if(before.title!==after.title)return done("Picks","renomeou um bloco de Picks para "+changeLogQuote(after.title));
-    return done("Picks","editou a anotação de um bloco de Picks ("+stitle+")");
+    if(before.title!==after.title)return done("Picks","renomeou um bloco de Picks para "+changeLogQuote(after.title),path+":title");
+    return done("Picks","editou a anotação de um bloco de Picks ("+stitle+")",path+":note");
   }
 
   if(root==="guides"){
@@ -3165,10 +3210,10 @@ function changeLogDescribe(path,before,after,oldData,newData){
     if(parts[2]==="__meta"){
       if(added)return done("Guias","criou o guia "+changeLogQuote(gtitle)+" ("+gwhere+")");
       if(removed)return done("Guias","excluiu o guia "+changeLogQuote(gtitle)+" ("+gwhere+")");
-      if(before.title!==after.title)return done("Guias","renomeou um guia para "+changeLogQuote(after.title));
+      if(before.title!==after.title)return done("Guias","renomeou um guia para "+changeLogQuote(after.title),path+":title");
       if(before.role!==after.role||before.hero!==after.hero)
         return done("Guias","mudou o guia "+changeLogQuote(gtitle)+" para "+(after.hero?after.hero+" • ":"")+after.role);
-      if(before.note!==after.note)return done("Guias","editou a anotação do guia "+changeLogQuote(gtitle));
+      if(before.note!==after.note)return done("Guias","editou a anotação do guia "+changeLogQuote(gtitle),path+":note");
       return null;
     }
     if(parts[2]==="item"){
@@ -3177,8 +3222,8 @@ function changeLogDescribe(path,before,after,oldData,newData){
       if(added)return done("Guias","adicionou "+(isImage?"uma imagem":"um link")+" ao guia "+changeLogQuote(gtitle)+" ("+iname+")");
       if(removed)return done("Guias","removeu "+(isImage?"uma imagem":"um link")+" do guia "+changeLogQuote(gtitle)+" ("+iname+")");
       if(before.image!==after.image)return done("Guias","trocou uma imagem do guia "+changeLogQuote(gtitle));
-      if(before.url!==after.url)return done("Guias","editou um link do guia "+changeLogQuote(gtitle)+" ("+iname+")");
-      if(before.caption!==after.caption)return done("Guias","editou a legenda de um item do guia "+changeLogQuote(gtitle)+" para "+changeLogQuote(after.caption));
+      if(before.url!==after.url)return done("Guias","editou um link do guia "+changeLogQuote(gtitle)+" ("+iname+")",path+":url");
+      if(before.caption!==after.caption)return done("Guias","editou a legenda de um item do guia "+changeLogQuote(gtitle)+" para "+changeLogQuote(after.caption),path+":caption");
       return null;
     }
   }
@@ -3191,8 +3236,8 @@ function changeLogDescribe(path,before,after,oldData,newData){
       if(added)return done("Anotações","criou a "+bkind+" "+changeLogQuote(btitle)+" nas Anotações");
       if(removed)return done("Anotações","excluiu a "+bkind+" "+changeLogQuote(btitle)+" das Anotações");
       if(before.type!==after.type)return done("Anotações","converteu "+changeLogQuote(btitle)+" para "+(after.type==="list"?"lista pra recordar":"lista de tarefas"));
-      if(before.title!==after.title)return done("Anotações","renomeou um bloco das Anotações para "+changeLogQuote(after.title));
-      if(before.text!==after.text)return done("Anotações","editou a nota livre "+changeLogQuote(btitle));
+      if(before.title!==after.title)return done("Anotações","renomeou um bloco das Anotações para "+changeLogQuote(after.title),path+":title");
+      if(before.text!==after.text)return done("Anotações","editou a nota livre "+changeLogQuote(btitle),path+":text");
       return null;
     }
     if(parts[2]==="task"){
@@ -3200,7 +3245,7 @@ function changeLogDescribe(path,before,after,oldData,newData){
       if(added)return done("Anotações","adicionou "+(btype==="list"?"o item ":"a tarefa ")+changeLogQuote(item.text)+" em "+changeLogQuote(btitle));
       if(removed)return done("Anotações","removeu "+(btype==="list"?"o item ":"a tarefa ")+changeLogQuote(item.text)+" de "+changeLogQuote(btitle));
       if(before.done!==after.done)return done("Anotações",(after.done?"marcou como feita":"desmarcou")+" a tarefa "+changeLogQuote(item.text)+" em "+changeLogQuote(btitle));
-      if(before.text!==after.text)return done("Anotações","editou "+(btype==="list"?"o item ":"a tarefa ")+"para "+changeLogQuote(after.text)+" em "+changeLogQuote(btitle));
+      if(before.text!==after.text)return done("Anotações","editou "+(btype==="list"?"o item ":"a tarefa ")+"para "+changeLogQuote(after.text)+" em "+changeLogQuote(btitle),path+":text");
       return null;
     }
   }
@@ -3239,8 +3284,30 @@ function captureChangeLog(hint){
     if(found.length>shown.length)action+="; e mais "+(found.length-shown.length)+" alterações";
   }
   normalizeChangeLog(DATA);
+  // Digitação no mesmo campo, pela mesma pessoa, em intervalo curto,
+  // atualiza a entrada que já existe (mesmo id, texto final, hora nova)
+  // em vez de empilhar uma entrada por pausa. Só vale quando a edição
+  // é de um campo de texto só; ação estrutural sempre entra nova.
+  var coalesceKey=(found.length===1&&found[0].key)?found[0].key:"";
+  if(coalesceKey){
+    var actor=actorDisplayName(),nowMs=Date.now();
+    for(var li=0;li<DATA.changeLog.length;li++){
+      var prevEntry=DATA.changeLog[li];
+      if(prevEntry.key!==coalesceKey)continue;
+      if(prevEntry.actor===actor&&nowMs-(prevEntry.at||0)<=CHANGE_LOG_COALESCE_MS){
+        DATA.changeLog.splice(li,1);
+        prevEntry.action=action; prevEntry.area=area; prevEntry.at=nowMs;
+        DATA.changeLog.unshift(prevEntry);
+        normalizeChangeLog(DATA);
+        renderChangeLog();
+        return prevEntry;
+      }
+      break; // a mais recente desse campo é de outra pessoa ou antiga
+    }
+  }
   var entry={id:"log-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9),
     actor:actorDisplayName(),action:action,area:area,at:Date.now()};
+  if(coalesceKey)entry.key=coalesceKey;
   DATA.changeLog.unshift(entry);
   normalizeChangeLog(DATA);
   renderChangeLog();
@@ -3257,7 +3324,7 @@ function flushChangeLog(){
 }
 function scheduleChangeLog(){
   if(changeLogTimer)clearTimeout(changeLogTimer);
-  changeLogTimer=setTimeout(flushChangeLog,1400);
+  changeLogTimer=setTimeout(flushChangeLog,CHANGE_LOG_IDLE_MS);
 }
 document.addEventListener("focusout",function(){
   setTimeout(function(){
@@ -6741,8 +6808,9 @@ function flattenData(d){
   // antigas acontece na normalização, no limite de CHANGE_LOG_MAX.
   marker("changelog"); normalizeChangeLog(d);
   d.changeLog.forEach(function(e){
-    add("changelog/"+syncEncSeg(e.id),
-      {id:e.id,actor:e.actor,action:e.action,area:e.area,at:e.at,ord:-e.at});
+    var logItem={id:e.id,actor:e.actor,action:e.action,area:e.area,at:e.at,ord:-e.at};
+    if(e.key)logItem.key=e.key;
+    add("changelog/"+syncEncSeg(e.id),logItem);
   });
   // Players (oculto, preservado) e qualquer campo futuro
   add("players/__all",{value:clone(d.players||[])});
@@ -6891,7 +6959,9 @@ function unflattenData(items,base){
     var logEntries=entries("changelog/").filter(function(e){return e.id&&e.action;});
     if(logEntries.length){
       d.changeLog=logEntries.map(function(e){
-        return {id:e.id,actor:e.actor||"Alguém",action:e.action,area:e.area||"Site",at:Number(e.at)||0};
+        var out={id:e.id,actor:e.actor||"Alguém",action:e.action,area:e.area||"Site",at:Number(e.at)||0};
+        if(e.key)out.key=String(e.key);
+        return out;
       });
     }
     // Só o marcador (versão antiga/primeira semeadura): preserva o
